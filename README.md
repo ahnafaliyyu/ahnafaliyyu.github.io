@@ -66,6 +66,8 @@ Semua entri punya kolom **Tautan** (sampai 6, tiap tautan punya tulisan sendiri)
 | Album dan pembesar foto | `Album.astro`, `Lihat.astro`, `src/lib/foto.js` |
 | Aturan pemeriksaan data | `src/lib/data.js` |
 | Versi ringkas, halaman dokumentasi | `src/pages/ringkas.astro`, `dokumentasi.astro` |
+| Halaman untuk alamat yang salah | `src/pages/404.astro` |
+| Gambar saat tautan dibagikan | `public/pratinjau.png`, atau ganti lewat admin di **Judul dan tulisan** |
 | Formulir admin | `public/admin/config.yml` |
 | Terjemahan admin | `scripts/bahasa-admin.json` |
 

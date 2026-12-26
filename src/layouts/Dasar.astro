@@ -1,7 +1,11 @@
 ---
 import { Font } from 'astro:assets';
-import { alamat } from '../lib/data.js';
-const { judul, ket } = Astro.props;
+import { alamat, tampilan } from '../lib/data.js';
+import { pratinjau } from '../lib/foto.js';
+// rahasia: halaman yang tidak perlu muncul di mesin pencari.
+const { judul, ket, rahasia = false } = Astro.props;
+// Gambar yang muncul saat tautan dibagikan. Bisa diganti di admin; bawaannya public/pratinjau.png.
+const gambar = new URL(await pratinjau(tampilan.seo.gambar) || alamat('pratinjau.png'), Astro.site);
 ---
 <!doctype html>
 <html lang="id">
@@ -14,7 +18,14 @@ const { judul, ket } = Astro.props;
     <meta property="og:description" content={ket} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
-    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:site_name" content={tampilan.seo.judul} />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:image" content={gambar} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={tampilan.seo.judul} />
+    <meta name="twitter:card" content="summary_large_image" />
+    {rahasia ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />}
     <meta name="theme-color" content="#1f2a30" />
     <link rel="icon" type="image/svg+xml" href={alamat('favicon.svg')} />
     <Font cssVariable="--hand" preload />

@@ -281,12 +281,13 @@ singletons:
     file: src/data/tampilan.json
     fields:
       - name: seo
-        label: Judul di Google dan tab browser
+        label: Judul di Google dan saat dibagikan
         widget: object
         collapsed: true
         fields:
           - { name: judul, label: Judul }
           - { name: ket, label: Deskripsi, widget: text }
+          - { name: gambar, label: Gambar pratinjau, widget: image, required: false, choose_url: false, accept: 'image/jpeg,image/png,image/webp,image/avif', hint: 'Muncul saat tautan situs dibagikan ke WhatsApp atau LinkedIn. Paling pas 1200 × 630. Kosong berarti memakai gambar lab' }
       - name: lab
         label: Laboratorium (awal)
         widget: object

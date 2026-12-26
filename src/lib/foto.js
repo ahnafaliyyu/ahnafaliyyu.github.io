@@ -17,6 +17,12 @@ export const kecil = async (alamat, lebar, tinggi) => {
   return src ? (await getImage({ src, width: lebar * 2, height: tinggi * 2, fit: 'cover', position: 'attention', format: 'webp', quality: 68 })).src : '';
 };
 
+// Gambar saat tautan situs dibagikan. JPEG, karena sebagian aplikasi belum menampilkan WebP.
+export const pratinjau = async alamat => {
+  const src = alamat && cari(alamat);
+  return src ? (await getImage({ src, width: 1200, height: 630, fit: 'cover', position: 'attention', format: 'jpeg', quality: 80 })).src : '';
+};
+
 // Satu album: foto pertama dapat versi kecil, semuanya dapat versi besar yang baru diunduh saat dibuka.
 export const album = async (daftar, lebar, tinggi, semua = false) => Promise.all(
   daftar.filter(f => cari(f.gambar)).map(async (f, i) => {

@@ -115,9 +115,9 @@ const pesut = `<g class="badan"><path d="M-104 62L-150 66L-122 86L-126 118L-88 8
 .kabin{margin:0 7%;background:var(--cream);border-top:18px solid var(--sea);padding:14px}
 .kabin p{font-size:14px;margin-bottom:12px}
 .boxes{display:grid;grid-template-columns:1.35fr repeat(var(--n),1fr);gap:10px;font-size:13px}
-.boxes a{border:1px solid var(--ink)}
+.boxes a{border:1px solid var(--ink);display:flex;flex-direction:column}
 .boxes a>*{display:block;padding:11px 6px;transition:background .15s,color .15s;overflow-wrap:anywhere}
-.boxes span{background:#fff}
+.boxes span{background:#fff;flex:1;display:grid;place-content:center}
 .boxes b{font-weight:500;background:var(--ink);color:#fff}
 .boxes a:hover b{background:#fff;color:var(--ink)}
 .boxes a:hover span{background:var(--ink);color:#fff}

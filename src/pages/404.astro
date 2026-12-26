@@ -1,0 +1,29 @@
+---
+// GitHub Pages menampilkan halaman ini untuk setiap alamat yang tidak ada.
+import Dasar from '../layouts/Dasar.astro';
+import '../styles/kota.css';
+import Latar from '../components/Latar.astro';
+import { bus } from '../lib/gambar.js';
+import { profil, alamat } from '../lib/data.js';
+---
+<Dasar judul={`Halaman tidak ditemukan, ${profil.nama}`} ket="Alamat ini tidak ada di Kota Tepian." rahasia>
+  <main id="nyasar" class="sc live">
+    <Latar jauh="#e08a6c" dekat="#c0604e" jendela="#f2c9a0" />
+    <h1>Halte ini tidak ada</h1>
+    <p>Alamatnya salah ketik atau halamannya sudah dipindah.</p>
+    <div class="pilihan">
+      <a class="btn" href={alamat('/')}>Kembali ke kota</a>
+      <a class="btn" href={alamat('ringkas/')}>Versi ringkas</a>
+    </div>
+    <svg class="bus" viewBox="-4 -300 530 305" aria-hidden="true" set:html={bus('Pulang')} />
+  </main>
+</Dasar>
+
+<style is:global>
+#nyasar{min-height:100svh;background:linear-gradient(#f5b48a,#ee9c78)}
+#nyasar h1{font:400 clamp(40px,6vw,72px)/1 var(--hand);text-transform:uppercase}
+#nyasar p{margin-top:12px}
+#nyasar .pilihan{margin-top:10px}
+#nyasar .bus{width:min(440px,78vw);height:auto;margin:auto auto -84px;z-index:3;animation:tiba 2s cubic-bezier(.16,.8,.3,1) backwards}
+@keyframes tiba{from{transform:translateX(-100vw)}}
+</style>

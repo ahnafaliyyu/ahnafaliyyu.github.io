@@ -37,7 +37,7 @@ export const tentang = satu('tentang', { isi: z.array(teks).min(1), tautan, foto
 export const desa = satu('desa', { nama: teks, ket: teks, tautan, foto });
 const bagian = z.object({ menu: teks, judul: teks }), poster = z.object({ judul: teks, kecil: teks });
 export const tampilan = satu('tampilan', {
-  seo: z.object({ judul: teks, ket: teks }),
+  seo: z.object({ judul: teks, ket: teks, gambar: bebas }),
   lab: z.object({ sapaan: teks, papan: teks }),
   karya: bagian, prestasi: bagian, peran: bagian, desa: z.object({ menu: teks }),
   riwayat: bagian.extend({ ket: bebas }), dokumentasi: bagian.extend({ ket: bebas }),
