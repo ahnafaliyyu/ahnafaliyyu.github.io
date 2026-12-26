@@ -1,12 +1,13 @@
 ---
 import Dasar from '../layouts/Dasar.astro';
-import { profil, kategori, prestasi, riwayat, poster, alamat } from '../lib/data.js';
-const { utama, piala } = prestasi;
+import { profil, kategori, prestasi, riwayat, publikasi, dokumentasi, tampilan, alamat } from '../lib/data.js';
+import { kecil } from '../lib/foto.js';
+const potret = await kecil(profil.foto, 120, 120);
 const pendek = url => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
-const publikasi = poster.filter(p => p.gambar === 'kertas').flatMap(p => p.isi);
 ---
 <Dasar judul={`${profil.nama}, versi ringkas`} ket={`Ringkasan karya, prestasi, dan riwayat ${profil.nama}.`}>
   <aside>
+    {potret && <img id="potret" src={potret} width="120" height="120" alt={`Foto ${profil.nama}`} />}
     <h1>{profil.nama}</h1>
     <p>{profil.peran.join('. ')}</p>
     <p>{profil.status}</p>
@@ -15,23 +16,22 @@ const publikasi = poster.filter(p => p.gambar === 'kertas').flatMap(p => p.isi);
       {profil.tautan.map(t => <li><a href={t.url} target="_blank" rel="noopener">{pendek(t.url)}</a></li>)}
       <li>{profil.lokasi}</li>
     </ul>
-    <div class="aksi"><button onclick="print()">Cetak atau simpan PDF</button><a href={alamat('/')}>Kembali ke kota</a></div>
+    <div class="aksi"><button onclick="print()">Cetak atau simpan PDF</button><a href={alamat('/')}>Kembali ke kota</a>{dokumentasi.length > 0 && <a href={alamat('dokumentasi/')}>{tampilan.dokumentasi.judul}</a>}</div>
     <h2>Pendidikan</h2><p>{profil.studi.join(', ')}</p>
     <h2>Keahlian</h2><p>{profil.keahlian.join(', ')}</p>
   </aside>
   <main>
     <h2>Karya</h2>
     <ul id="kar">
-      {kategori[0].karya.map(k => <li style={`--c:${k.warna}`}><b>{k.nama}</b>{k.ket}{k.link && <Fragment>{' '}<a href={k.link} target="_blank" rel="noopener">Buka karya</a></Fragment>}</li>)}
+      {(kategori[0]?.karya ?? []).map(k => <li style={`--c:${k.warna}`}><b>{k.nama}</b>{k.ket}{k.tautan.map(t => <Fragment>{' '}<a href={t.url} target="_blank" rel="noopener">{t.teks}</a></Fragment>)}</li>)}
     </ul>
     <h2>Prestasi</h2>
     <ul class="t">
-      <li><b>{utama.gelar}</b><span>{utama.lomba}{utama.tautan.map(t => <Fragment>, <a href={t.url} target="_blank" rel="noopener">{t.teks}</a></Fragment>)}</span><span></span></li>
-      {piala.map(p => <li><b>Juara {p.juara}</b><span>{p.lomba}</span><span>{p.ket}</span></li>)}
+      {prestasi.map(p => <li><b>{p.gelar}</b><span>{p.lomba}{p.tautan.map(t => <Fragment>, <a href={t.url} target="_blank" rel="noopener">{t.teks}</a></Fragment>)}</span><span>{p.waktu}</span></li>)}
     </ul>
     <h2>Riwayat</h2>
-    <ul class="t">{riwayat.map(r => <li><b>{r.peran}</b><span>{r.tempat}</span><span>{r.waktu}</span></li>)}</ul>
-    {publikasi.length > 0 && <Fragment><h2>Publikasi</h2><ul id="pub">{publikasi.map(t => <li>{t}</li>)}</ul></Fragment>}
+    <ul class="t">{riwayat.map(r => <li><b>{r.peran}</b><span>{r.tempat}{r.tautan.map(t => <Fragment>, <a href={t.url} target="_blank" rel="noopener">{t.teks}</a></Fragment>)}</span><span>{r.waktu}</span></li>)}</ul>
+    {publikasi.length > 0 && <Fragment><h2>Publikasi</h2><ul id="pub">{publikasi.map(p => <li>{[p.judul, p.terbit, p.posisi].filter(Boolean).join('. ')}.{p.tautan.map(t => <Fragment>{' '}<a href={t.url} target="_blank" rel="noopener">{t.teks}</a></Fragment>)}</li>)}</ul></Fragment>}
   </main>
 </Dasar>
 
@@ -45,6 +45,7 @@ p{margin:0}a{color:inherit;text-underline-offset:3px}a:hover{color:#b23a1e}
 aside{background:#fff1d0;border-right:2px solid #1b1a19;padding:48px 32px}
 aside p{margin-top:12px}
 main{padding:12px clamp(20px,5vw,72px) 56px;max-width:1080px}
+#potret{display:block;border:5px solid #fff;outline:1px solid #1b1a19;margin-bottom:20px}
 ul{list-style:none;margin:0;padding:0}
 #kon{margin-top:24px;font-size:14px}#kon li{padding:3px 0;overflow-wrap:anywhere}
 .aksi{display:grid;gap:12px;margin-top:28px}

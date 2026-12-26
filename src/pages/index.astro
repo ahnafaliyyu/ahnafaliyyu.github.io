@@ -10,9 +10,10 @@ import Peran from '../components/Peran.astro';
 import Sangkima from '../components/Sangkima.astro';
 import Riwayat from '../components/Riwayat.astro';
 import Kontak from '../components/Kontak.astro';
-import { profil } from '../lib/data.js';
+import Lihat from '../components/Lihat.astro';
+import { tampilan } from '../lib/data.js';
 ---
-<Dasar judul={`${profil.nama}, sehari di Kota Tepian`} ket={`Portofolio ${profil.nama}. ${profil.peran.join('. ')}.`}>
+<Dasar judul={tampilan.seo.judul} ket={tampilan.seo.ket}>
   <Langit />
   <Kepala />
   <main>
@@ -24,5 +25,6 @@ import { profil } from '../lib/data.js';
     <Riwayat />
     <Kontak />
   </main>
+  <Lihat />
 </Dasar>
 <script>import '../scripts/kota.js';</script>

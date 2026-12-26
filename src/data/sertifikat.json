@@ -1,0 +1,32 @@
+[
+  {
+    "nama": "Python Fundamental",
+    "penerbit": "Great Learning",
+    "tautan": [],
+    "foto": []
+  },
+  {
+    "nama": "Fundamental SQL",
+    "penerbit": "DQLab",
+    "tautan": [],
+    "foto": []
+  },
+  {
+    "nama": "Belajar Machine Learning untuk Pemula",
+    "penerbit": "",
+    "tautan": [],
+    "foto": []
+  },
+  {
+    "nama": "Asisten Laboratorium",
+    "penerbit": "Algoritma dan Pemrograman Dasar",
+    "tautan": [],
+    "foto": []
+  },
+  {
+    "nama": "Pelatih Debat",
+    "penerbit": "",
+    "tautan": [],
+    "foto": []
+  }
+]

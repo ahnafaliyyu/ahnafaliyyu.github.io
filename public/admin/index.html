@@ -4,10 +4,39 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="robots" content="noindex" />
-    <title>Admin portofolio</title>
+    <title>Admin Kota Tepian</title>
     <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+    <style>
+      /* Panduan hanya tampil di halaman masuk. */
+      #panduan{display:none;position:fixed;z-index:9;top:16px;right:16px;width:min(340px,calc(100vw - 32px));background:#fff1d0;color:#1b1a19;border:1px solid #1b1a19;font:14px/1.55 system-ui,sans-serif;max-height:calc(100vh - 32px);overflow:auto}
+      body:has(.inner>.logo) #panduan{display:block}
+      #panduan summary{cursor:pointer;font-weight:600;padding:12px 16px}
+      #panduan div{padding:0 16px 16px}
+      #panduan h2{font-size:14px;margin:14px 0 4px}
+      #panduan ol,#panduan p{margin:0;padding-left:0}
+      #panduan ol{padding-left:20px}
+      #panduan a{color:#a5341f}
+    </style>
   </head>
   <body>
+    <details id="panduan">
+      <summary>Cara masuk</summary>
+      <div>
+        <p>Tidak ada kata sandi. Kuncinya adalah token GitHub, yang cukup dibuat sekali.</p>
+        <h2>Membuat token</h2>
+        <ol>
+          <li>Buka <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">halaman token GitHub</a>.</li>
+          <li>Repository access: <b>Only select repositories</b>, lalu <b>ahnafaliyyu.github.io</b>.</li>
+          <li>Permissions: <b>Contents</b>, ubah ke <b>Read and write</b>.</li>
+          <li>Klik <b>Generate token</b>, lalu salin.</li>
+        </ol>
+        <h2>Masuk</h2>
+        <p>Klik <b>Masuk dengan token GitHub</b>, lalu tempel. Jangan bagikan token itu, dan jangan masuk dari komputer umum.</p>
+        <h2>Foto dan tautan</h2>
+        <p>Buka satu menu, misalnya Prestasi, lalu klik isinya atau <b>Tambah</b>. Seret foto ke kotak <b>Foto</b>, dan tempel alamat di <b>Tautan</b>. Foto dikecilkan otomatis.</p>
+      </div>
+    </details>
+    <script>document.getElementById('panduan').open = innerWidth > 1100;</script>
     <script src="cms/sveltia-cms.js"></script>
   </body>
 </html>

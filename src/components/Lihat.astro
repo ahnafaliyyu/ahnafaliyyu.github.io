@@ -1,0 +1,21 @@
+---
+// Pembesar foto, dipakai bersama oleh semua album. Harus berada setelah dialog lain.
+---
+<dialog id="lihat" aria-label="Foto">
+  <form method="dialog"><button aria-label="Tutup">&times;</button></form>
+  <figure><img alt="" /><figcaption></figcaption></figure>
+  <button class="ganti" data-ke="-1" aria-label="Foto sebelumnya">&lsaquo;</button>
+  <button class="ganti" data-ke="1" aria-label="Foto berikutnya">&rsaquo;</button>
+</dialog>
+
+<style is:global>
+#lihat{padding:10px;width:max-content;max-width:calc(100vw - 32px);background:#fff}
+#lihat::backdrop{background:#1b1a19d9}
+#lihat figure{margin:0}
+#lihat img{display:block;max-width:100%;max-height:calc(100svh - 190px);min-height:120px;margin:auto}
+#lihat figcaption{display:flex;justify-content:space-between;gap:20px;padding:10px 4px 0;font-size:14px;width:0;min-width:100%}
+#lihat form button{background:var(--tomato);color:var(--ink)}
+#lihat .ganti{inset:auto auto -52px 0;width:52px;height:44px;background:var(--cream);color:var(--ink)}
+#lihat .ganti+.ganti{left:60px}
+#lihat .ganti:hover{background:var(--mustard)}
+</style>

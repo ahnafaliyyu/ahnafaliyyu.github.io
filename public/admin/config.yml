@@ -1,23 +1,224 @@
-# Halaman admin (Sveltia CMS). Tiap bagian di bawah menyunting satu file di src/data.
+# Halaman admin (Sveltia CMS). Tiap menu di bawah menyunting satu file di src/data.
+# collections = daftar entri yang bisa ditambah, digandakan, diurutkan, dan dihapus. singletons = isi yang hanya satu.
 # Bila menambah kolom di sini, tambahkan juga di src/lib/data.js.
 backend:
   name: github
   repo: ahnafaliyyu/ahnafaliyyu.github.io
   branch: main
+  auth_methods: [token]
 
-media_folder: public/img
-public_folder: /img
+app_title: Admin Kota Tepian
+site_url: https://ahnafaliyyu.github.io
+logo:
+  src: /favicon.svg
+theme:
+  colors:
+    accent: { light: '#b9402a', dark: '#f0815f' }
+    neutral: '#8a6a4f'
+  border_radius: 6
+
+# Foto disimpan di src/foto, lalu Astro membuat versi kecilnya saat build.
+media_folder: src/foto
+public_folder: /src/foto
+media_libraries:
+  default:
+    config:
+      max_file_size: 20000000
+      slugify_filename: true
+      # Foto dari ponsel dikecilkan sebelum disimpan. Data lokasi GPS di dalamnya ikut hilang.
+      transformations:
+        raster_image: { format: webp, quality: 82, width: 1600, height: 1600 }
+  stock_assets: false
+  image_creation: false
 
 editor:
   preview: false
+  assistant: false
+
+fieldsets:
+  # Dipakai di semua menu, jadi cara mengisi foto dan tautan selalu sama.
+  album:
+    - name: foto
+      label: Foto
+      widget: image
+      multiple: true
+      required: false
+      max: 30
+      choose_url: false
+      accept: image/jpeg,image/png,image/webp,image/avif
+      hint: 'Bisa lebih dari satu. Foto pertama yang tampil di kota, sisanya muncul saat foto diklik'
+      fields:
+        - { name: gambar, property: src, label: Foto }
+        - { name: ket, property: caption, label: Keterangan foto }
+  tautan:
+    - name: tautan
+      label: Tautan
+      label_singular: Tautan
+      widget: list
+      required: false
+      max: 6
+      summary: '{{teks}}'
+      hint: 'Misalnya berita, video, repositori, sertifikat daring, atau folder Google Drive'
+      fields:
+        - { name: teks, label: Tulisan, required: false, hint: 'Contoh: Baca berita. Kosong berarti "Buka tautan"' }
+        - { name: url, label: Alamat, type: url, hint: 'Diawali https://' }
+
+collections:
+  - name: dokumentasi
+    label: Dokumentasi
+    label_singular: Dokumentasi
+    icon: photo_library
+    file: src/data/dokumentasi.json
+    description: 'Album kegiatan di halaman Dokumentasi. Yang terbaru tampil paling atas. Menunya muncul di situs setelah ada isinya'
+    identifier_field: judul
+    summary: '{{judul}} ({{tanggal}})'
+    preview_path: 'dokumentasi/'
+    thumbnail: ['foto.*.gambar']
+    sortable_fields: [tanggal, judul]
+    fields:
+      - { name: judul, label: Judul kegiatan }
+      - { name: tanggal, label: Tanggal, widget: datetime, type: date, format: YYYY-MM-DD, default: '{{now}}' }
+      - { name: tempat, label: Tempat, required: false }
+      - { name: ket, label: Cerita singkat, widget: text, required: false }
+      - include: album
+      - include: tautan
+
+  - name: karya
+    label: Karya
+    label_singular: Karya
+    icon: storefront
+    file: src/data/karya.json
+    description: 'Ruko di Jalan Karya'
+    identifier_field: nama
+    summary: '{{nama}}'
+    preview_path: '#karya'
+    thumbnail: ['foto.*.gambar']
+    view_groups:
+      - { label: Kategori, field: kategori }
+    fields:
+      - { name: nama, label: Nama karya }
+      - { name: kategori, label: Kategori, widget: relation, collection: _singletons, file: kategori, value_field: 'daftar.*.nama', hint: 'Pilihannya diatur di menu Kategori karya' }
+      - { name: ket, label: Keterangan, widget: text }
+      - include: album
+      - include: tautan
+      - { name: bahan, label: Teknologi, label_singular: Teknologi, widget: list, required: false, field: { name: isi, label: Teknologi } }
+      - { name: ruko, label: Nama ruko, required: false, maxlength: 24, hint: 'Tulisan di papan toko. Kosong berarti memakai nama karya' }
+      - { name: warna, label: Warna ruko, widget: color, default: '#2f6f8f', hint: 'Pilih warna gelap supaya kusen terlihat' }
+      - { name: gambar, label: Gambar etalase, widget: select, default: kode, hint: 'Dipakai bila belum ada foto', options: [ { label: Kode program, value: kode }, { label: Jadwal rumah sakit, value: dok }, { label: Dokumen, value: rag }, { label: Koran, value: berita }, { label: Papan ESP32, value: tinyml }, { label: Grafik jurnal, value: jurnal }, { label: Tempat sampah, value: sampah }, { label: Tabel basis data, value: erd }, { label: Pohon data, value: pohon }, { label: Grafik batang, value: urut } ] }
+
+  - name: prestasi
+    label: Prestasi
+    label_singular: Prestasi
+    icon: trophy
+    file: src/data/prestasi.json
+    description: 'Papan juara dan piala di Gelanggang'
+    identifier_field: gelar
+    summary: '{{gelar}}, {{lomba}}'
+    preview_path: '#juara'
+    thumbnail: ['foto.*.gambar']
+    fields:
+      - { name: gelar, label: Gelar, hint: 'Contoh: Juara 1. Angkanya tampil di piala, tanpa angka tampil bintang' }
+      - { name: lomba, label: Lomba }
+      - { name: waktu, label: Tempat dan waktu, required: false }
+      - { name: utama, label: Prestasi utama, widget: boolean, required: false, default: false, hint: 'Tampil besar di papan hitam. Cukup satu; bila lebih, yang paling atas dipakai' }
+      - { name: ket, label: Keterangan, widget: text, required: false, condition: { field: utama, value: true } }
+      - include: album
+      - include: tautan
+
+  - name: peran
+    label: Peran
+    label_singular: Peran
+    icon: groups
+    file: src/data/peran.json
+    description: 'Antrean orang di halte. Tautan pertama terbuka saat papan namanya diklik'
+    identifier_field: label
+    summary: '{{label}}'
+    preview_path: '#peran'
+    thumbnail: ['foto.*.gambar']
+    fields:
+      - { name: label, label: Nama peran, hint: 'Kata pertama di baris atas, sisanya di baris bawah' }
+      - { name: topi, label: Topi, widget: select, default: tanpa, options: [ { label: Tanpa topi, value: tanpa }, { label: Helm proyek, value: helm }, { label: Toga, value: toga }, { label: Detektif, value: detektif }, { label: Robot, value: robot }, { label: Headset, value: headset }, { label: Baret, value: baret }, { label: Koki, value: koki }, { label: Kapten, value: kapten } ] }
+      - { name: baju, label: Warna baju, widget: color, default: '#2f6f8f' }
+      - { name: mik, label: Dengan mikrofon, widget: boolean, required: false, default: false }
+      - include: album
+      - include: tautan
+
+  - name: program
+    label: Program desa
+    label_singular: Program
+    icon: cottage
+    file: src/data/program.json
+    description: 'Kartu program KKM'
+    identifier_field: nama
+    summary: '{{nama}}'
+    preview_path: '#sangkima'
+    thumbnail: ['foto.*.gambar']
+    fields:
+      - { name: nama, label: Nama program }
+      - { name: isi, label: Keterangan, widget: text }
+      - include: album
+      - include: tautan
+      - { name: benda, label: Benda di desa, widget: select, default: situs, hint: 'Bergerak saat kartunya disorot. Gambarnya dipakai bila belum ada foto', options: [ { label: Rumah, value: situs }, { label: Penyiraman, value: siram }, { label: Alarm, value: alarm }, { label: Ponsel, value: hadir }, { label: Panel surya, value: surya }, { label: Tangki air, value: air } ] }
+
+  - name: riwayat
+    label: Riwayat
+    label_singular: Pengalaman
+    icon: work_history
+    file: src/data/riwayat.json
+    description: 'Lampu di Tepian Mahakam'
+    identifier_field: peran
+    summary: '{{peran}}, {{tempat}}'
+    preview_path: '#riwayat'
+    thumbnail: ['foto.*.gambar']
+    fields:
+      - { name: peran, label: Peran }
+      - { name: tempat, label: Tempat }
+      - { name: waktu, label: Waktu, hint: 'Contoh: Agu 2025 – sekarang' }
+      - include: album
+      - include: tautan
+
+  - name: publikasi
+    label: Publikasi
+    label_singular: Publikasi
+    icon: article
+    file: src/data/publikasi.json
+    description: 'Poster Publikasi dan versi ringkas'
+    identifier_field: judul
+    summary: '{{judul}}'
+    preview_path: '#kontak'
+    thumbnail: ['foto.*.gambar']
+    fields:
+      - { name: judul, label: Judul }
+      - { name: terbit, label: Penerbit dan tahun, hint: 'Contoh: IJODAS, 2026' }
+      - { name: posisi, label: Posisi penulis, required: false }
+      - include: tautan
+      - include: album
+
+  - name: sertifikat
+    label: Sertifikat
+    label_singular: Sertifikat
+    icon: workspace_premium
+    file: src/data/sertifikat.json
+    description: 'Poster Sertifikat'
+    identifier_field: nama
+    summary: '{{nama}}'
+    preview_path: '#kontak'
+    thumbnail: ['foto.*.gambar']
+    fields:
+      - { name: nama, label: Nama sertifikat }
+      - { name: penerbit, label: Penerbit, required: false }
+      - include: album
+      - include: tautan
 
 singletons:
   - name: profil
     label: Profil dan kontak
     icon: person
     file: src/data/profil.json
+    preview_path: '#kontak'
     fields:
       - { name: nama, label: Nama }
+      - { name: foto, label: Foto profil, widget: image, required: false, choose_url: false, accept: 'image/jpeg,image/png,image/webp,image/avif', hint: 'Tampil di poster Tentang saya dan di versi ringkas' }
       - { name: peran, label: Peran, label_singular: Baris, widget: list, min: 1, max: 2, hint: Dua baris di papan nama lab, field: { name: baris, label: Baris } }
       - { name: status, label: Status, widget: text, hint: Muncul di kapal kontak }
       - { name: lokasi, label: Lokasi }
@@ -27,193 +228,147 @@ singletons:
         label_singular: Tautan
         widget: list
         required: false
-        max: 3
+        max: 5
+        collapsed: true
         summary: '{{tombol}}'
         fields:
-          - { name: teks, label: Teks }
-          - { name: tombol, label: Tulisan tombol }
-          - { name: url, label: Alamat, type: url }
+          - { name: teks, label: Teks, hint: 'Contoh: in/ahnaf-aliyyu' }
+          - { name: tombol, label: Tulisan tombol, hint: 'Contoh: Buka LinkedIn' }
+          - { name: url, label: Alamat, type: url, hint: 'Diawali https://' }
       - { name: studi, label: Pendidikan, label_singular: Baris, widget: list, required: false, field: { name: baris, label: Baris } }
       - { name: keahlian, label: Keahlian, label_singular: Keahlian, widget: list, required: false, hint: Tampil di versi ringkas, field: { name: isi, label: Keahlian } }
 
-  - name: karya
-    label: Karya
-    icon: storefront
-    file: src/data/karya.json
+  - name: tentang
+    label: Tentang saya
+    icon: badge
+    file: src/data/tentang.json
+    preview_path: '#kontak'
     fields:
-      - name: kategori
+      - { name: isi, label: Cerita, label_singular: Paragraf, widget: list, min: 1, field: { name: baris, label: Paragraf, widget: text } }
+      - include: album
+      - include: tautan
+
+  - name: desa
+    label: Desa Sangkima
+    icon: holiday_village
+    file: src/data/desa.json
+    preview_path: '#sangkima'
+    fields:
+      - { name: nama, label: Nama desa }
+      - { name: ket, label: Keterangan }
+      - include: album
+      - include: tautan
+
+  - name: kategori
+    label: Kategori karya
+    icon: category
+    file: src/data/kategori.json
+    preview_path: '#karya'
+    fields:
+      - name: daftar
         label: Kategori
         label_singular: Kategori
         widget: list
-        min: 1
-        max: 4
-        summary: '{{nama}}'
-        hint: Kategori pertama juga tampil di versi ringkas
-        fields:
-          - { name: nama, label: Nama kategori }
-          - name: karya
-            label: Karya
-            label_singular: Karya
-            widget: list
-            min: 1
-            collapsed: true
-            summary: '{{nama}}'
-            fields:
-              - { name: nama, label: Nama karya }
-              - { name: ruko, label: Nama ruko, required: false, maxlength: 24, hint: Tulisan di papan toko. Kosong berarti memakai nama karya }
-              - { name: ket, label: Keterangan, widget: text }
-              - { name: bahan, label: Teknologi, label_singular: Teknologi, widget: list, required: false, field: { name: isi, label: Teknologi } }
-              - { name: link, label: Tautan, type: url, required: false }
-              - { name: warna, label: Warna ruko, widget: color, default: '#2f6f8f', hint: Pilih warna gelap supaya kusen terlihat }
-              - name: gambar
-                label: Gambar etalase
-                widget: select
-                default: kode
-                options:
-                  - { label: Jadwal rumah sakit, value: dok }
-                  - { label: Dokumen, value: rag }
-                  - { label: Koran, value: berita }
-                  - { label: Papan ESP32, value: tinyml }
-                  - { label: Grafik jurnal, value: jurnal }
-                  - { label: Tempat sampah, value: sampah }
-                  - { label: Tabel basis data, value: erd }
-                  - { label: Pohon data, value: pohon }
-                  - { label: Grafik batang, value: urut }
-                  - { label: Kode program, value: kode }
-              - { name: foto, label: Foto, widget: image, required: false, hint: Opsional. Menggantikan gambar etalase. Pakai WebP di bawah 50 KB }
-
-  - name: prestasi
-    label: Prestasi
-    icon: trophy
-    file: src/data/prestasi.json
-    fields:
-      - name: utama
-        label: Prestasi utama
-        widget: object
-        fields:
-          - { name: gelar, label: Gelar }
-          - { name: lomba, label: Lomba }
-          - { name: ket, label: Keterangan, widget: text }
-          - name: tautan
-            label: Tautan berita
-            label_singular: Tautan
-            widget: list
-            required: false
-            max: 3
-            summary: '{{teks}}'
-            fields:
-              - { name: teks, label: Teks }
-              - { name: url, label: Alamat, type: url }
-      - name: piala
-        label: Piala di podium
-        label_singular: Piala
-        widget: list
         required: false
-        max: 5
-        summary: 'Juara {{juara}}, {{lomba}}'
-        fields:
-          - { name: juara, label: Juara ke, widget: number, default: 1, value_type: int, min: 1, max: 9 }
-          - { name: lomba, label: Lomba }
-          - { name: ket, label: Tempat dan waktu, required: false }
-
-  - name: peran
-    label: Peran
-    icon: groups
-    file: src/data/peran.json
-    fields:
-      - name: daftar
-        label: Antrean di halte
-        label_singular: Peran
-        widget: list
-        min: 1
-        max: 10
-        summary: '{{label}}'
-        fields:
-          - { name: label, label: Nama peran, hint: 'Kata pertama di baris atas, sisanya di baris bawah' }
-          - name: topi
-            label: Topi
-            widget: select
-            default: tanpa
-            options:
-              - { label: Tanpa topi, value: tanpa }
-              - { label: Helm proyek, value: helm }
-              - { label: Toga, value: toga }
-              - { label: Detektif, value: detektif }
-              - { label: Robot, value: robot }
-              - { label: Headset, value: headset }
-              - { label: Baret, value: baret }
-              - { label: Koki, value: koki }
-              - { label: Kapten, value: kapten }
-          - { name: baju, label: Warna baju, widget: color, default: '#2f6f8f' }
-          - { name: mik, label: Dengan mikrofon, widget: boolean, required: false, default: false }
-
-  - name: sangkima
-    label: Desa Sangkima
-    icon: cottage
-    file: src/data/sangkima.json
-    fields:
-      - { name: ket, label: Keterangan }
-      - name: program
-        label: Program
-        label_singular: Program
-        widget: list
-        required: false
-        max: 6
         summary: '{{nama}}'
+        hint: 'Urutan ini dipakai di situs, dan kategori pertama juga tampil di versi ringkas. Setelah mengganti nama, pilih ulang kategorinya di menu Karya'
         fields:
           - { name: nama, label: Nama }
-          - { name: isi, label: Keterangan, widget: text }
-          - { name: link, label: Tautan, type: url, required: false }
-          - { name: aksi, label: Tulisan tautan, required: false }
-          - name: benda
-            label: Benda di desa
-            hint: Bergerak saat kartunya disorot
-            widget: select
-            options:
-              - { label: Penyiraman, value: siram }
-              - { label: Alarm, value: alarm }
-              - { label: Ponsel, value: hadir }
-              - { label: Panel surya, value: surya }
-              - { label: Rumah, value: situs }
-              - { label: Tangki air, value: air }
 
-  - name: riwayat
-    label: Riwayat
-    icon: work_history
-    file: src/data/riwayat.json
+  - name: tampilan
+    label: Judul dan tulisan
+    icon: title
+    file: src/data/tampilan.json
     fields:
-      - name: daftar
-        label: Lampu di Tepian Mahakam
-        label_singular: Pengalaman
-        widget: list
-        min: 1
-        summary: '{{peran}}, {{tempat}}'
-        fields:
-          - { name: peran, label: Peran }
-          - { name: tempat, label: Tempat }
-          - { name: waktu, label: Waktu, hint: 'Contoh: Agu 2025 – sekarang' }
-
-  - name: poster
-    label: Papan pengumuman
-    icon: dashboard
-    file: src/data/poster.json
-    fields:
-      - name: daftar
-        label: Poster
-        label_singular: Poster
-        widget: list
-        min: 1
-        max: 3
-        summary: '{{judul}}'
+      - name: seo
+        label: Judul di Google dan tab browser
+        widget: object
+        collapsed: true
         fields:
           - { name: judul, label: Judul }
-          - { name: kecil, label: Tulisan kecil }
-          - { name: warna, label: Warna, widget: color, default: '#a8c3a4', hint: Pilih warna terang supaya tulisannya terbaca }
-          - name: gambar
-            label: Jenis
-            widget: select
-            options:
-              - { label: Tentang saya, value: saya }
-              - { label: Publikasi (juga tampil di versi ringkas), value: kertas }
-              - { label: Sertifikat, value: piagam }
-          - { name: isi, label: Isi, label_singular: Paragraf, widget: list, min: 1, field: { name: baris, label: Isi, widget: text } }
+          - { name: ket, label: Deskripsi, widget: text }
+      - name: lab
+        label: Laboratorium (awal)
+        widget: object
+        collapsed: true
+        fields:
+          - { name: sapaan, label: Sapaan }
+          - { name: papan, label: Papan nama gedung }
+      - name: karya
+        label: Karya
+        widget: object
+        collapsed: true
+        fields:
+          - { name: menu, label: Tulisan di menu, maxlength: 14 }
+          - { name: judul, label: Judul, widget: text, hint: Baris baru ikut tampil }
+      - name: prestasi
+        label: Prestasi
+        widget: object
+        collapsed: true
+        fields:
+          - { name: menu, label: Tulisan di menu, maxlength: 14 }
+          - { name: judul, label: Judul, widget: text, hint: Baris baru ikut tampil }
+      - name: peran
+        label: Peran
+        widget: object
+        collapsed: true
+        fields:
+          - { name: menu, label: Tulisan di menu, maxlength: 14 }
+          - { name: judul, label: Judul, widget: text, hint: Baris baru ikut tampil }
+      - name: desa
+        label: Desa
+        widget: object
+        collapsed: true
+        fields:
+          - { name: menu, label: Tulisan di menu dan bus, maxlength: 14 }
+      - name: riwayat
+        label: Riwayat
+        widget: object
+        collapsed: true
+        fields:
+          - { name: menu, label: Tulisan di menu, maxlength: 14 }
+          - { name: judul, label: Judul, widget: text, hint: Baris baru ikut tampil }
+          - { name: ket, label: Kalimat pembuka, required: false }
+      - name: dokumentasi
+        label: Dokumentasi
+        widget: object
+        collapsed: true
+        fields:
+          - { name: menu, label: Tulisan di menu, maxlength: 14 }
+          - { name: judul, label: Judul }
+          - { name: ket, label: Kalimat pembuka, required: false }
+      - name: kontak
+        label: Kontak
+        widget: object
+        collapsed: true
+        fields:
+          - { name: menu, label: Tulisan di menu, maxlength: 14 }
+          - { name: judul, label: Judul, widget: text, hint: Baris baru ikut tampil }
+          - { name: papan, label: Judul papan pengumuman }
+          - { name: kapal, label: Judul kapal }
+      - name: poster
+        label: Poster
+        widget: object
+        collapsed: true
+        fields:
+          - name: tentang
+            label: Tentang saya
+            widget: object
+            collapsed: true
+            fields:
+              - { name: judul, label: Judul }
+              - { name: kecil, label: Tulisan kecil }
+          - name: publikasi
+            label: Publikasi
+            widget: object
+            collapsed: true
+            fields:
+              - { name: judul, label: Judul }
+              - { name: kecil, label: Tulisan kecil }
+          - name: sertifikat
+            label: Sertifikat
+            widget: object
+            collapsed: true
+            fields:
+              - { name: judul, label: Judul }
+              - { name: kecil, label: Tulisan kecil }

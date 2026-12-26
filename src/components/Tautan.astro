@@ -1,0 +1,5 @@
+---
+// Daftar tautan sebuah entri. Alamat ke halaman lain selalu dibuka di tab baru.
+const { isi, class: kelas } = Astro.props;
+---
+{isi.map(t => <a class={kelas} href={t.url} target="_blank" rel="noopener">{t.teks}</a>)}

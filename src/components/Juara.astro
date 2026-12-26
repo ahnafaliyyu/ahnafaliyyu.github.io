@@ -1,7 +1,9 @@
 ---
 import Pejalan from './Pejalan.astro';
+import Album from './Album.astro';
+import Tautan from './Tautan.astro';
 import { INK, R, seq, CUP, ROS } from '../lib/gambar.js';
-import { prestasi } from '../lib/data.js';
+import { prestasi, tampilan } from '../lib/data.js';
 
 const BAJU = ['#f0603f', '#fff1d0', '#2f6f8f', '#f2c14e', '#7fb3a6', '#f3a9b5'];
 // Penonton dikelompokkan per kolom, jadi gelombang hanya menggerakkan 37 benda.
@@ -10,27 +12,31 @@ const tribun = `<path d="M0 330Q720 440 1440 330V680H0Z" fill="#7c4430"/><path d
   return `<g class="orang" style="--k:${i}">${seq(5, r => (i * 7 + r * 5) % 5 || r % 2 ? `<circle cx="${x}" cy="${(344 + r * 56 + 55 * (1 - ((x - 720) / 720) ** 2)).toFixed(0)}" r="12" fill="${BAJU[(i * 3 + r) % 6]}"/>` : '')}</g>`;
 })}`;
 const LOGAM = { 1: ['#f2c14e', '#d9a02e'], 2: ['#c9d0cf', '#9aa5a4'] };
-const { utama, piala } = prestasi;
-const kata = utama.gelar.split(' ');
+// Satu entri bertanda "utama" tampil di papan hitam, sisanya berdiri di podium.
+const utama = prestasi.find(p => p.utama), piala = prestasi.filter(p => p !== utama);
+const kata = utama?.gelar.split(' ') ?? [];
+const angka = p => +(p.gelar.match(/\d+/)?.[0] ?? 0);
 const robot = `${R(-46, -78, 92, 56, '#5b6468', 'rx="10"')}${R(-34, -118, 68, 44, '#aab4b8', 'rx="8"')}<circle cx="-14" cy="-96" r="7" fill="#f2c14e"/><circle cx="16" cy="-96" r="7" fill="#f2c14e"/><path d="M0 -118V-142" stroke="${INK}" stroke-width="5"/><circle cy="-146" r="8" fill="#f0603f"/><circle cx="-30" cy="-16" r="16" fill="${INK}"/><circle cx="30" cy="-16" r="16" fill="${INK}"/><circle cx="76" cy="-16" r="15" fill="#f0603f"/>`;
 ---
 <section id="juara" class="sc">
   <div class="tribun" aria-hidden="true"><svg viewBox="0 330 1440 350" set:html={tribun} /></div>
-  <h2>Gelanggang<br />juara</h2>
-  <div class="skor">
-    <svg viewBox="-68 -68 136 200" aria-hidden="true" set:html={ROS(kata.slice(0, -1).join(' '), kata.at(-1))} />
+  <h2>{tampilan.prestasi.judul}</h2>
+  {utama && <div class="skor">
+    <Album foto={utama.foto} nama={utama.lomba} lebar={210} tinggi={170} />
+    <svg class="roset" viewBox="-68 -68 136 200" aria-hidden="true" set:html={ROS(kata.slice(0, -1).join(' '), kata.at(-1))} />
     <div>
       <h3>{utama.gelar}</h3>
       <h4>{utama.lomba}</h4>
-      <p>{utama.ket}</p>
-      {utama.tautan.map(t => <a class="btn" href={t.url} target="_blank" rel="noopener">{t.teks}</a>)}
+      <p>{utama.ket || utama.waktu}</p>
+      <Tautan isi={utama.tautan} class="btn" />
     </div>
-  </div>
-  <ul class="podium">
+  </div>}
+  <ul class="podium deret" tabindex="0" aria-label="Piala, bisa digeser">
     {piala.map(p => (
-      <li class={p.juara > 2 ? 'rendah' : undefined}>
-        <svg viewBox="-104 -192 208 192" aria-hidden="true" set:html={CUP(...(LOGAM[p.juara] ?? ['#d08a58', '#a9653a']), String(p.juara))} />
-        <div><h3>Juara {p.juara}</h3><b>{p.lomba}</b><span>{p.ket}</span></div>
+      <li class={angka(p) !== 1 && angka(p) !== 2 ? 'rendah' : undefined}>
+        <svg viewBox="-104 -192 208 192" aria-hidden="true" set:html={CUP(...(LOGAM[angka(p)] ?? ['#d08a58', '#a9653a']), angka(p) ? String(angka(p)) : '★')} />
+        <Album foto={p.foto} nama={p.lomba} lebar={84} tinggi={84} />
+        <div><h3>{p.gelar}</h3><b>{p.lomba}</b><span>{p.waktu}</span><Tautan isi={p.tautan} class="kait" /></div>
       </li>
     ))}
   </ul>
@@ -49,14 +55,18 @@ const robot = `${R(-46, -78, 92, 56, '#5b6468', 'rx="10"')}${R(-34, -118, 68, 44
 .skor svg{flex:none;width:118px;height:auto}
 .skor h3{font:52px/1 var(--hand);color:var(--mustard);text-transform:uppercase}
 .skor h4{font:400 25px/1.1 var(--hand);margin:2px 0 6px}
-.btn{display:inline-block;margin:10px 12px 0 0;padding:8px 14px;background:var(--cream);color:var(--ink);transition:background .15s}
-.btn:hover{background:var(--tomato)}
-.podium{list-style:none;margin:auto 0 0;padding:0;display:flex;justify-content:center;align-items:flex-end;gap:10px}
-.podium li{width:206px}
+.podium{list-style:none;margin-block:auto 0;padding-block:16px 0;align-items:flex-end;gap:10px}
+.podium li{flex:none;width:206px}.podium li:first-child{margin-left:auto}.podium li:last-child{margin-right:auto}
+.podium .kait{margin:4px 6px 0}
 .podium svg{width:128px;height:auto;margin:auto;transform-origin:50% 100%;transition:transform .4s var(--jeda)}
 .podium li:hover svg{transform:translateY(-14px) rotate(-5deg)}
-.podium div{background:var(--cream);border:1px solid var(--ink);text-align:center;padding:12px 6px;min-height:134px;font-size:13px}
-.podium .rendah div{min-height:100px}
+.skor .album{flex:none;width:210px;rotate:-2deg}.skor .album a{height:170px}
+.skor .album+.roset{display:none}
+.podium li{position:relative}
+.podium .album{position:absolute;z-index:1;top:44px;right:0;width:84px;rotate:5deg}.podium .album a{height:84px;padding:4px}
+.podium .album span{font-size:11px;padding:4px 5px}
+.podium li>div:last-child{background:var(--cream);border:1px solid var(--ink);text-align:center;padding:12px 6px;min-height:134px;font-size:13px}
+.podium .rendah>div:last-child{min-height:100px}
 .podium h3{font:28px/1 var(--hand);text-transform:uppercase}
 .podium b,.podium span{display:block}.podium b{font-weight:500;font-size:14px}
 #juara .walker{z-index:1;bottom:100px}
@@ -67,12 +77,15 @@ const robot = `${R(-46, -78, 92, 56, '#5b6468', 'rx="10"')}${R(-34, -118, 68, 44
 @media(max-width:1100px){
   .bot{display:none}
   .skor{margin-top:20px}
-  .podium .rendah div{min-height:134px}
+  .podium .rendah>div:last-child{min-height:134px}
 }
 @media(max-width:600px){
   .skor{flex-direction:column;align-items:flex-start;gap:12px;padding:18px}
   .skor svg{width:84px}.skor h3{font-size:44px}
-  .podium{flex-wrap:wrap;gap:14px 8px}
+  .skor .album{width:100%}.skor .album a{height:180px}
+  .podium .album{width:66px;top:24px}.podium .album a{height:66px}
+  .podium{flex-wrap:wrap;gap:14px 8px;margin-inline:0;padding-inline:0}
+  .podium li:nth-child(n){margin-inline:0}
   .podium li{width:calc(50% - 4px)}.podium svg{width:96px}
   #juara .walker{display:none}
 }

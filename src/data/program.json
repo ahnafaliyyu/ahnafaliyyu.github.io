@@ -1,0 +1,54 @@
+[
+  {
+    "nama": "Penyiraman otomatis",
+    "isi": "ESP32 dan sensor tanah, dikendalikan lewat dasbor web.",
+    "tautan": [
+      {
+        "teks": "Buka dasbor",
+        "url": "https://irigasi.iotlab.my.id/login"
+      }
+    ],
+    "foto": [],
+    "benda": "siram"
+  },
+  {
+    "nama": "Alarm kebakaran pintar",
+    "isi": "Peringatan dini saat terjadi kebakaran.",
+    "tautan": [],
+    "foto": [],
+    "benda": "alarm"
+  },
+  {
+    "nama": "Presensi seluler",
+    "isi": "Aplikasi kehadiran untuk perangkat desa.",
+    "tautan": [],
+    "foto": [],
+    "benda": "hadir"
+  },
+  {
+    "nama": "Listrik tenaga surya",
+    "isi": "Sumber listrik dari panel surya.",
+    "tautan": [],
+    "foto": [],
+    "benda": "surya"
+  },
+  {
+    "nama": "Situs desa",
+    "isi": "Profil wisata dan surat-menyurat warga.",
+    "tautan": [
+      {
+        "teks": "Buka situs",
+        "url": "https://sangkima.my.id"
+      }
+    ],
+    "foto": [],
+    "benda": "situs"
+  },
+  {
+    "nama": "Kontrol kualitas air",
+    "isi": "Menjaga mutu air untuk warga.",
+    "tautan": [],
+    "foto": [],
+    "benda": "air"
+  }
+]

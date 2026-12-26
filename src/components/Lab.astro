@@ -1,7 +1,7 @@
 ---
 import Latar from './Latar.astro';
 import { INK, R, T, at, mid, esc, person, pal, CUP, LEAF, POT, ESP } from '../lib/gambar.js';
-import { profil, kategori } from '../lib/data.js';
+import { profil, kategori, tampilan } from '../lib/data.js';
 
 const catatan = (x, y, t) => `<text class="note" x="${x}" y="${y}" font-size="30" fill="#fff" stroke="${INK}" stroke-width="7" paint-order="stroke" text-anchor="middle">${t.toUpperCase()}</text>`;
 const tuju = (href, label, jeda, gambar, extra = '', data = '') => `<a href="${href}" class="hot" ${data} aria-label="${label}"><g class="glow" style="--d:${jeda}s"><g class="ol">${gambar}</g></g>${gambar}${extra}</a>`;
@@ -15,14 +15,14 @@ const baris = profil.peran.slice(0, 2);
 
 const gedung = `<defs><clipPath id="jendela">${R(400, 422, 640, 226)}</clipPath></defs>
   ${R(520, 296, 14, 40, '#7c4430')}${R(906, 296, 14, 40, '#7c4430')}${R(470, 84, 500, 216, '#7c4430')}${R(484, 98, 472, 188, INK)}
-  ${mid(720, 138, 'Halo, saya', 28, '#f2c14e')}${mid(720, 192, profil.nama, Math.min(58, 800 / profil.nama.length), '#fff')}${baris.map((t, i) => mid(720, 230 + i * 34, t, Math.min(26, 850 / t.length), '#fff')).join('')}
-  ${R(340, 330, 760, 434, '#fff1d0')}${R(324, 330, 792, 24, '#c4453a')}${mid(720, 390, 'Laboratorium Informatika', 28)}
+  ${mid(720, 138, tampilan.lab.sapaan, 28, '#f2c14e')}${mid(720, 192, profil.nama, Math.min(58, 800 / profil.nama.length), '#fff')}${baris.map((t, i) => mid(720, 230 + i * 34, t, Math.min(26, 850 / t.length), '#fff')).join('')}
+  ${R(340, 330, 760, 434, '#fff1d0')}${R(324, 330, 792, 24, '#c4453a')}${mid(720, 390, tampilan.lab.papan, Math.min(28, 900 / tampilan.lab.papan.length))}
   ${R(388, 410, 664, 250, '#7c4430')}${R(400, 422, 640, 226, '#e9b7a3')}
   <g clip-path="url(#jendela)"><g id="me" transform="translate(715 0)"><g transform="translate(-69 410) scale(.46)">${person({ baju: '#2f6f8f' })}</g></g></g>
   ${tuju('#juara', 'Prestasi', .5, piala, catatan(499, 462, 'Piala'))}
   ${tuju('#karya', 'Karya riset bahasa', 3, monitor, catatan(912, 462, 'Riset NLP'), pilihan ? `data-pick="${pilihan}"` : '')}
   ${R(400, 602, 640, 46, '#8a4b32')}${R(400, 598, 640, 10, '#a85f42')}
-  ${tuju('#sangkima', 'Program Desa Sangkima', 5.5, at(446, 542, .5, LEAF + POT) + at(520, 570, .55, ESP), catatan(530, 640, 'Program desa'))}
+  ${tuju('#sangkima', `Program ${esc(tampilan.desa.menu)}`, 5.5, at(446, 542, .5, LEAF + POT) + at(520, 570, .55, ESP), catatan(530, 640, 'Program desa'))}
   ${R(388, 648, 664, 12, '#7c4430')}${R(340, 676, 760, 12, '#e4cfa6')}${pal(230, 764, 1.3)}
   ${tuju('#karya', 'Lihat karya', 8, papan, T(1126, 558, 'Lihat karya', 26, { c: '#fff' }))}`;
 ---

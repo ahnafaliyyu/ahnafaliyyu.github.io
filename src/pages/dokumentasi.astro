@@ -1,0 +1,47 @@
+---
+import Dasar from '../layouts/Dasar.astro';
+import '../styles/kota.css';
+import Album from '../components/Album.astro';
+import Tautan from '../components/Tautan.astro';
+import Lihat from '../components/Lihat.astro';
+import { profil, tampilan, dokumentasi, alamat } from '../lib/data.js';
+const { judul, ket } = tampilan.dokumentasi;
+const hari = t => new Date(t.slice(0, 10) + 'T00:00Z').toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+---
+<Dasar judul={`${judul}, ${profil.nama}`} ket={ket || judul}>
+  <header class="kepala"><a href={alamat('/')}>{profil.nama}</a><a class="btn" href={alamat('/')}>Kembali ke kota</a></header>
+  <main class="arsip-foto">
+    <h1>{judul}</h1>
+    {ket && <p>{ket}</p>}
+    {dokumentasi.length === 0 && <p>Belum ada dokumentasi.</p>}
+    {dokumentasi.map(d => (
+      <article>
+        <div class="cerita">
+          <h2>{d.judul}</h2>
+          <p class="kapan">{[hari(d.tanggal), d.tempat].filter(Boolean).join(', ')}</p>
+          {d.ket && <p class="isi">{d.ket}</p>}
+          <Tautan isi={d.tautan} class="btn" />
+        </div>
+        <Album foto={d.foto} nama={d.judul} lebar={260} tinggi={180} semua class="lembar" />
+      </article>
+    ))}
+  </main>
+  <Lihat />
+</Dasar>
+<script>import '../scripts/foto.js';</script>
+
+<style is:global>
+.kepala{background:var(--bar);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:8px max(20px,calc((100vw - 1160px)/2))}
+.kepala>a:first-child{font:28px/1 var(--hand)}.kepala .btn{margin:0;font-size:14px}
+.arsip-foto{max-width:1200px;margin:auto;padding:40px 20px 80px}
+.arsip-foto h1{font:400 clamp(38px,5vw,60px)/1 var(--hand);text-transform:uppercase}
+.arsip-foto>p{margin-top:10px}
+.arsip-foto article{display:grid;grid-template-columns:minmax(240px,1fr) 2.2fr;gap:20px 40px;margin-top:32px;padding-top:28px;border-top:2px solid var(--ink)}
+.arsip-foto h2{font-size:32px}
+.kapan{font-size:14px;margin-top:8px;color:#5b3a26}
+.cerita .isi{margin-top:12px;white-space:pre-line}
+.cerita .btn{border:1px solid var(--ink)}
+.lembar{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:12px;align-content:start}
+.lembar a{aspect-ratio:13/9}
+@media(max-width:760px){.arsip-foto article{grid-template-columns:1fr}.lembar{grid-template-columns:1fr 1fr}}
+</style>

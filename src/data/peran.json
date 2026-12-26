@@ -1,40 +1,50 @@
-{
-  "daftar": [
-    {
-      "label": "Koordinator riset",
-      "topi": "helm",
-      "baju": "#c4453a",
-      "mik": false
-    },
-    {
-      "label": "Asisten laboratorium",
-      "topi": "toga",
-      "baju": "#27436b",
-      "mik": false
-    },
-    {
-      "label": "Periset AI",
-      "topi": "detektif",
-      "baju": "#6a4c93",
-      "mik": false
-    },
-    {
-      "label": "Tim robotika",
-      "topi": "robot",
-      "baju": "#2f6f8f",
-      "mik": false
-    },
-    {
-      "label": "IT support",
-      "topi": "headset",
-      "baju": "#4f7a5b",
-      "mik": false
-    },
-    {
-      "label": "Pelatih debat",
-      "topi": "tanpa",
-      "baju": "#1f2a30",
-      "mik": true
-    }
-  ]
-}
+[
+  {
+    "label": "Koordinator riset",
+    "topi": "helm",
+    "baju": "#c4453a",
+    "mik": false,
+    "tautan": [],
+    "foto": []
+  },
+  {
+    "label": "Asisten laboratorium",
+    "topi": "toga",
+    "baju": "#27436b",
+    "mik": false,
+    "tautan": [],
+    "foto": []
+  },
+  {
+    "label": "Periset AI",
+    "topi": "detektif",
+    "baju": "#6a4c93",
+    "mik": false,
+    "tautan": [],
+    "foto": []
+  },
+  {
+    "label": "Tim robotika",
+    "topi": "robot",
+    "baju": "#2f6f8f",
+    "mik": false,
+    "tautan": [],
+    "foto": []
+  },
+  {
+    "label": "IT support",
+    "topi": "headset",
+    "baju": "#4f7a5b",
+    "mik": false,
+    "tautan": [],
+    "foto": []
+  },
+  {
+    "label": "Pelatih debat",
+    "topi": "tanpa",
+    "baju": "#1f2a30",
+    "mik": true,
+    "tautan": [],
+    "foto": []
+  }
+]

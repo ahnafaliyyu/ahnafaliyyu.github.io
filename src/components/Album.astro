@@ -1,0 +1,24 @@
+---
+// Album foto. Yang tampil hanya foto pertama (atau semua, bila semua=true); klik membuka Lihat.astro.
+// Tanpa foto, tidak ada HTML yang dibuat.
+import { album } from '../lib/foto.js';
+const { foto, nama, lebar, tinggi, semua = false, class: kelas } = Astro.props;
+const isi = await album(foto, lebar, tinggi, semua);
+---
+{isi.length > 0 && (
+  <div class:list={['album', kelas]} data-album>
+    {isi.map((f, i) => (
+      <a href={f.besar} data-ket={f.ket} hidden={!f.kecil} target="_blank" aria-label={`Lihat foto ${nama}${f.ket ? `: ${f.ket}` : ''}`}>
+        {f.kecil && <img src={f.kecil} width={lebar} height={tinggi} alt="" loading="lazy" decoding="async" />}
+        {!semua && i === 0 && isi.length > 1 && <span>{isi.length} foto</span>}
+      </a>
+    ))}
+  </div>
+)}
+
+<style is:global>
+.album a{display:block;position:relative;background:#fff;border:1px solid var(--ink);padding:5px;transition:transform .3s var(--jeda)}
+.album a:hover{transform:scale(1.03)}
+.album img{display:block;width:100%;height:100%;object-fit:cover}
+.album span{position:absolute;right:0;bottom:0;background:var(--ink);color:#fff;font-size:12px;line-height:1;padding:6px 8px}
+</style>

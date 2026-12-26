@@ -1,4 +1,6 @@
 // Satu-satunya JavaScript di situs publik: gerak dan interaksi. Isi halaman sudah jadi HTML saat build.
+import './foto.js';
+
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -83,9 +85,14 @@ waktu();
 
 /* ---------- Karya ---------- */
 const arah = $('.arah'), deret = $$('.ruko'), resep = $$('.resep article');
+// Foto di dalam SVG baru diunduh saat adegannya dekat dan barisnya tampil.
+const muat = s => $$('[data-href]', s).forEach(g => { if (!g.closest('[hidden]')) { g.setAttribute('href', g.dataset.href); g.removeAttribute('data-href'); } });
+const dekat = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { muat(e.target); dekat.unobserve(e.target); } }), { rootMargin: '600px 0px' });
+adegan.forEach(s => dekat.observe(s));
 const pilih = (c, i) => {
   tekan([...arah.children], c);
   deret.forEach((d, k) => { d.hidden = k !== c; });
+  muat(deret[c]);
   tekan([...deret[c].children], i);
   resep.forEach(a => { a.hidden = a.dataset.k !== `${c},${i}`; });
 };
@@ -101,12 +108,13 @@ $('[data-pick]')?.addEventListener('click', e => pilih(...e.currentTarget.datase
 
 /* ---------- Halte: bisa diseret, bus berangkat ke Sangkima ---------- */
 const halte = $('#halte'), bus = $('.bus');
-let dari = null;
-halte.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && !e.button) dari = [e.clientX, halte.scrollLeft]; });
-addEventListener('pointermove', e => { if (dari) { halte.classList.add('drag'); halte.scrollLeft = dari[1] - (e.clientX - dari[0]) * 2; } });
+let dari = null, diseret = false;
+halte.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && !e.button) { dari = [e.clientX, halte.scrollLeft]; diseret = false; } });
+addEventListener('pointermove', e => { if (dari) { diseret ||= Math.abs(e.clientX - dari[0]) > 6; halte.classList.add('drag'); halte.scrollLeft = dari[1] - (e.clientX - dari[0]) * 2; } });
 for (const ev of ['pointerup', 'pointercancel', 'blur']) addEventListener(ev, () => { dari = null; halte.classList.remove('drag'); });
 halte.addEventListener('dragstart', e => e.preventDefault());
-$('a', halte).addEventListener('click', e => {
+halte.addEventListener('click', e => { if (diseret) { e.preventDefault(); e.stopPropagation(); diseret = false; } }, true);
+bus.closest('a').addEventListener('click', e => {
   if (calm) return;
   e.preventDefault();
   bus.classList.add('pergi');
@@ -120,13 +128,14 @@ kartu.addEventListener('pointerover', e => sorot(e.target.closest('.card')?.data
 kartu.addEventListener('pointerleave', () => sorot());
 
 /* ---------- Dermaga ---------- */
-const papan = $('.posters'), dialog = $$('dialog');
+const papan = $('.posters'), dialog = $$('dialog:not(#lihat)');
 papan.addEventListener('click', e => dialog[nomor(e, papan)]?.showModal());
 dialog.forEach(d => d.addEventListener('click', e => {
   if (e.target !== d) return;
   const r = d.getBoundingClientRect();
   if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close();
 }));
+
 const pesut = $('#pesut');
 const lompat = () => { pesut.classList.remove('lompat'); pesut.getBoundingClientRect(); pesut.classList.add('lompat'); };
 pesut.addEventListener('click', lompat);

@@ -1,11 +1,11 @@
 ---
-import { profil, alamat } from '../lib/data.js';
-const menu = [['karya', 'Karya'], ['juara', 'Prestasi'], ['peran', 'Peran'], ['sangkima', 'Sangkima'], ['riwayat', 'Riwayat'], ['kontak', 'Kontak']];
+import { profil, tampilan as t, dokumentasi, alamat } from '../lib/data.js';
+const menu = [['karya', t.karya], ['juara', t.prestasi], ['peran', t.peran], ['sangkima', t.desa], ['riwayat', t.riwayat], ['kontak', t.kontak]];
 ---
 <header class="top">
   <a class="logo" href="#lab">{profil.nama}</a>
   <span id="jam" aria-hidden="true"><b>07.00</b><em>pagi</em></span>
-  <nav id="nav">{menu.map(([id, nama]) => <a href={'#' + id}>{nama}</a>)}</nav>
+  <nav id="nav">{menu.map(([id, b]) => <a href={'#' + id}>{b.menu}</a>)}{dokumentasi.length > 0 && <a href={alamat('dokumentasi/')}>{t.dokumentasi.menu}</a>}</nav>
   <a class="singkat" href={alamat('ringkas/')}><span>Versi </span>ringkas</a>
   <button id="burger" aria-expanded="false" aria-controls="nav" aria-label="Buka menu"><i></i><i></i><i></i></button>
 </header>

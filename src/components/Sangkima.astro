@@ -1,12 +1,15 @@
 ---
 import Pejalan from './Pejalan.astro';
+import Album from './Album.astro';
+import Tautan from './Tautan.astro';
+import { kecil } from '../lib/foto.js';
 import { INK, R, seq, at, pal, bus, LEAF, P } from '../lib/gambar.js';
-import { sangkima } from '../lib/data.js';
+import { desa, program, tampilan } from '../lib/data.js';
 
 const LATAR = { siram: '#a8c3a4', alarm: '#f2c14e', hadir: '#e9b7a3', surya: '#7fb3a6', situs: '#f2c14e', air: '#a8c3a4' };
-const { ket, program } = sangkima;
+const berfoto = await Promise.all(program.map(j => kecil(j.foto[0]?.gambar, 220, 147)));
 // Kelompok data-v bergerak saat kartu dengan benda yang sama disorot.
-const desa = `<path d="M0 620Q220 480 470 590T900 560T1440 540V780H0Z" fill="#7a4a63"/><path d="M0 690Q400 600 820 670T1440 640V780H0Z" fill="#3f6350"/>${pal(640, 770, 1)}${pal(1370, 770, 1.2)}
+const lanskap = `<path d="M0 620Q220 480 470 590T900 560T1440 540V780H0Z" fill="#7a4a63"/><path d="M0 690Q400 600 820 670T1440 640V780H0Z" fill="#3f6350"/>${pal(640, 770, 1)}${pal(1370, 770, 1.2)}
   ${at(120, 268, .77, `<g data-v="situs">${R(900, 470, 330, 182, '#fff1d0')}<path d="M860 476L930 360H1200L1270 476Z" fill="#c4453a"/>${R(1040, 550, 60, 102, '#5d2f20')}${R(930, 530, 76, 60, '#f2c14e')}${R(1132, 530, 76, 60, '#f2c14e')}</g>
   <g data-v="surya"><path d="M980 378H1150L1172 452H958Z" fill="#27436b"/><path d="M970 414H1160M1036 378L1028 452M1094 378L1102 452" stroke="#fff" stroke-width="4"/></g>
   <g data-v="alarm">${R(1044, 486, 52, 12, INK)}<path d="M1052 486A18 18 0 0 1 1088 486Z" fill="#f0603f"/></g>
@@ -15,18 +18,20 @@ const desa = `<path d="M0 620Q220 480 470 590T900 560T1440 540V780H0Z" fill="#7a
   <g data-v="siram">${seq(5, i => at(1100 + i * 50, 752, .26, LEAF))}${seq(2, i => `<path class="spray" d="M${1140 + i * 110} 766Q${1120 + i * 110} 722 ${1104 + i * 110} 750M${1140 + i * 110} 766Q${1160 + i * 110} 722 ${1176 + i * 110} 750" fill="none" stroke="#dff3f5" stroke-width="4" stroke-dasharray="5 7"/>`)}</g>`;
 ---
 <section id="sangkima" class="sc">
-  <div class="desa" aria-hidden="true"><svg viewBox="0 480 1440 290" set:html={desa} /></div>
-  <div class="ket"><h2>Desa Sangkima</h2><p>{ket}</p></div>
-  <div class="cards" style={`--n:${Math.max(3, program.length)}`}>
-    {program.map(j => (
+  <div class="desa" aria-hidden="true"><svg viewBox="0 480 1440 290" set:html={lanskap} /></div>
+  <div class="ket"><h2>{desa.nama}</h2><p>{desa.ket}</p>{desa.tautan.length > 0 && <div class="aksi"><Tautan isi={desa.tautan} class="btn" /></div>}<Album foto={desa.foto} nama={desa.nama} lebar={150} tinggi={96} /></div>
+  <div class="cards" style={`--n:${Math.min(6, Math.max(3, program.length))}`}>
+    {program.map((j, i) => (
       <article class="card" data-p={j.benda}>
-        <svg viewBox="0 0 180 126" style={`background:${LATAR[j.benda]}`} aria-hidden="true" set:html={P[j.benda]} />
-        <div><h3>{j.nama}</h3><p>{j.isi}</p></div>
-        {j.link && <a href={j.link} target="_blank" rel="noopener">{j.aksi || 'Buka tautan'}</a>}
+        {berfoto[i]
+          ? <Album foto={j.foto} nama={j.nama} lebar={220} tinggi={147} class="penuh" />
+          : <svg viewBox="0 0 180 126" style={`background:${LATAR[j.benda]}`} aria-hidden="true" set:html={P[j.benda]} />}
+        <div class="isi"><h3>{j.nama}</h3><p>{j.isi}</p></div>
+        <Tautan isi={j.tautan} />
       </article>
     ))}
   </div>
-  <div class="parkir" aria-hidden="true"><svg viewBox="0 -292 522 294" set:html={bus} /></div>
+  <div class="parkir" aria-hidden="true"><svg viewBox="0 -292 522 294" set:html={bus(tampilan.desa.menu)} /></div>
   <Pejalan topi="helm" />
 </section>
 
@@ -35,17 +40,22 @@ const desa = `<path d="M0 620Q220 480 470 590T900 560T1440 540V780H0Z" fill="#7a
 #sangkima::before{background:repeating-linear-gradient(90deg,transparent 0 24px,#d9b48a 24px 88px,transparent 88px 124px) 0 66px/100% 7px no-repeat,#7c4f3a}
 .desa{position:absolute;z-index:0;bottom:calc(var(--road) - 1px);left:50%;width:max(100%,1000px);translate:-50% 0}
 .desa svg{width:100%;height:auto;overflow:visible}
+.aksi{display:flex;flex-wrap:wrap;gap:8px}.ket .btn{margin:0}
+@media(min-width:1101px){.ket p{flex:0 1 auto;max-width:44ch}}
 .ket{display:flex;flex-wrap:wrap;gap:8px 40px;align-items:center}
 .cards{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:14px;margin-top:44px;border-top:4px solid #2b2233}
 .card{display:flex;flex-direction:column;position:relative;margin-top:28px;background:var(--navy);transform-origin:50% -28px;transition:transform .5s var(--jeda)}
 .card::before{content:'';position:absolute;inset:-29px 20% auto;height:28px;border:solid #2b2233;border-width:0 3px}
 .card:nth-child(odd):hover{transform:rotate(-2.5deg)}.card:nth-child(even):hover{transform:rotate(2.5deg)}
 .card svg{width:100%;height:auto;aspect-ratio:3/2}
-.card div{flex:1;padding:14px 12px}
+.card .penuh a{aspect-ratio:3/2;padding:0;border:0}
+.desa~.ket .album{width:150px;rotate:2deg}
+@media(min-width:1101px){.ket .album{margin-block:-22px}.aksi{flex:0 1 240px}}.ket .album a{height:96px}
+.card .isi{flex:1;padding:14px 12px}
 .card h3{font-size:15px;font-weight:500;margin-bottom:6px}
 .card p{font-size:13px;color:#d5deec}
-.card a{padding:13px 12px;font-size:13px;border-top:1px solid #ffffff40;transition:background .3s ease-in,color .3s ease-in}
-.card:hover a{background:var(--tomato);color:var(--ink)}
+.card>a{padding:13px 12px;font-size:13px;border-top:1px solid #ffffff40;transition:background .3s ease-in,color .3s ease-in}
+.card:hover>a{background:var(--tomato);color:var(--ink)}
 [data-v]{transition:transform .35s var(--jeda)}
 .hit{transform:translateY(-16px)}
 .live .spray{animation:spray 1.2s linear infinite}

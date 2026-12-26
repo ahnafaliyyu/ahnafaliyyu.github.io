@@ -1,7 +1,9 @@
-{
-  "utama": {
+[
+  {
     "gelar": "Harapan II",
     "lomba": "UMS Health Innovation Hackathon 2026",
+    "waktu": "",
+    "utama": true,
     "ket": "UpdateDok bersama Tim Uncode. Enam tim terbaik dari 50 proposal, dengan dana purwarupa Rp5 juta untuk setiap finalis.",
     "tautan": [
       {
@@ -12,28 +14,43 @@
         "teks": "Berita Unmul",
         "url": "https://unmul.ac.id/news/inovasi-updatedok-tim-uncode-unmul-tembus-final-ums-health-innovation-hackathon-2026-dan-raih-dana-purwarupa-5-juta-rupiah"
       }
-    ]
+    ],
+    "foto": []
   },
-  "piala": [
-    {
-      "juara": 1,
-      "lomba": "LKTI Mechanomorfosa",
-      "ket": "Bangka Belitung, Okt 2026"
-    },
-    {
-      "juara": 1,
-      "lomba": "IoT ELEVATE",
-      "ket": "Balikpapan, Nov 2026"
-    },
-    {
-      "juara": 1,
-      "lomba": "Robosoccer MIT Week",
-      "ket": "Samarinda, Nov 2026"
-    },
-    {
-      "juara": 3,
-      "lomba": "Advance Wall Follower",
-      "ket": "KRCN x ITFEST 2026"
-    }
-  ]
-}
+  {
+    "gelar": "Juara 1",
+    "lomba": "LKTI Mechanomorfosa",
+    "waktu": "Bangka Belitung, Okt 2026",
+    "utama": false,
+    "ket": "",
+    "tautan": [],
+    "foto": []
+  },
+  {
+    "gelar": "Juara 1",
+    "lomba": "IoT ELEVATE",
+    "waktu": "Balikpapan, Nov 2026",
+    "utama": false,
+    "ket": "",
+    "tautan": [],
+    "foto": []
+  },
+  {
+    "gelar": "Juara 1",
+    "lomba": "Robosoccer MIT Week",
+    "waktu": "Samarinda, Nov 2026",
+    "utama": false,
+    "ket": "",
+    "tautan": [],
+    "foto": []
+  },
+  {
+    "gelar": "Juara 3",
+    "lomba": "Advance Wall Follower",
+    "waktu": "KRCN x ITFEST 2026",
+    "utama": false,
+    "ket": "",
+    "tautan": [],
+    "foto": []
+  }
+]

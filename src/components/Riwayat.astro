@@ -1,14 +1,16 @@
 ---
 import Malam from './Malam.astro';
 import Pejalan from './Pejalan.astro';
-import { riwayat } from '../lib/data.js';
+import Album from './Album.astro';
+import Tautan from './Tautan.astro';
+import { riwayat, tampilan } from '../lib/data.js';
 ---
 <section id="riwayat" class="sc">
   <Malam gambar />
-  <h2>Tepian Mahakam</h2>
-  <p>Satu lampu untuk setiap pengalaman.</p>
+  <h2>{tampilan.riwayat.judul}</h2>
+  <p>{tampilan.riwayat.ket}</p>
   <ul class="deret" id="lampu" tabindex="0" aria-label="Riwayat, bisa digeser">
-    {riwayat.map(r => <li><i></i><div><p><b>{r.peran}</b>{r.tempat}</p><span>{r.waktu}</span></div><i></i></li>)}
+    {riwayat.map(r => <li><i></i><div class="kartu"><Album foto={r.foto} nama={r.peran} lebar={230} tinggi={130} /><p><b>{r.peran}</b>{r.tempat}<Tautan isi={r.tautan} class="kait" /></p><span>{r.waktu}</span></div><i></i></li>)}
   </ul>
   <Pejalan />
 </section>
@@ -23,10 +25,13 @@ import { riwayat } from '../lib/data.js';
 #lampu li.on::before{background:#fbe3a0;box-shadow:0 0 0 24px #f2c14e33,0 0 60px 30px #f2c14e40}
 #lampu li>i{flex:none;width:8px;height:14px;background:var(--ink)}
 #lampu li>i:last-child{height:86px;border-bottom:12px solid var(--ink);width:40px;background:linear-gradient(var(--ink),var(--ink)) 50%/8px 100% no-repeat}
-#lampu div{width:100%;flex:1;background:#c9c6bd;border:1px solid var(--ink);display:flex;flex-direction:column;font-size:13px;transition:background .4s}
-#lampu .on div{background:var(--cream)}
+#lampu:has(.album){align-items:flex-end}
+#lampu .album a{height:130px;border-width:0 0 1px}
+#lampu .kartu{width:100%;flex:1;background:#c9c6bd;border:1px solid var(--ink);display:flex;flex-direction:column;font-size:13px;transition:background .4s}
+#lampu .on .kartu{background:var(--cream)}
 #lampu p{flex:1;padding:10px 12px;min-height:82px}
 #lampu b{display:block;font-weight:500;font-size:14px}
-#lampu span{background:var(--ink);color:#fff;padding:6px 12px}
+#lampu .kait{display:table;margin:4px 0 0}
+#lampu .kartu>span{background:var(--ink);color:#fff;padding:6px 12px}
 @media(max-width:600px){#lampu li{flex-basis:216px}}
 </style>

@@ -1,0 +1,55 @@
+{
+  "seo": {
+    "judul": "Ahnaf Aliyyu, sehari di Kota Tepian",
+    "ket": "Portofolio Ahnaf Aliyyu. Mahasiswa Informatika Unmul. AI, data, dan IoT."
+  },
+  "lab": {
+    "sapaan": "Halo, saya",
+    "papan": "Laboratorium Informatika"
+  },
+  "karya": {
+    "menu": "Karya",
+    "judul": "Jalan karya"
+  },
+  "prestasi": {
+    "menu": "Prestasi",
+    "judul": "Gelanggang\njuara"
+  },
+  "peran": {
+    "menu": "Peran",
+    "judul": "Satu orang,\nbanyak topi"
+  },
+  "desa": {
+    "menu": "Sangkima"
+  },
+  "riwayat": {
+    "menu": "Riwayat",
+    "judul": "Tepian Mahakam",
+    "ket": "Satu lampu untuk setiap pengalaman."
+  },
+  "dokumentasi": {
+    "menu": "Dokumentasi",
+    "judul": "Dokumentasi kegiatan",
+    "ket": "Foto dan tautan dari lomba, riset, dan pengabdian."
+  },
+  "kontak": {
+    "menu": "Kontak",
+    "judul": "Dermaga",
+    "papan": "Papan pengumuman",
+    "kapal": "Mari ngobrol"
+  },
+  "poster": {
+    "tentang": {
+      "judul": "Tentang saya",
+      "kecil": "Membangun sistem dan menjelaskannya"
+    },
+    "publikasi": {
+      "judul": "Publikasi",
+      "kecil": "IJODAS Sinta 2 dan prosiding ICITRI IEEE"
+    },
+    "sertifikat": {
+      "judul": "Sertifikat",
+      "kecil": "Python, SQL, machine learning, dan lainnya"
+    }
+  }
+}
