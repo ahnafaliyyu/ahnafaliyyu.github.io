@@ -16,9 +16,14 @@
       #panduan ol,#panduan p{margin:0;padding-left:0}
       #panduan ol{padding-left:20px}
       #panduan a{color:#a5341f}
+      /* Tampil selama mesin admin (sekitar 1 MB) diunduh, hilang begitu admin muncul. */
+      #memuat{position:fixed;inset:0;display:grid;place-content:center;gap:6px;padding:20px;text-align:center;background:#fff1d0;color:#1b1a19;font:16px/1.5 system-ui,sans-serif}
+      #memuat b{font-size:20px}
+      #memuat p{margin:0}
     </style>
   </head>
   <body>
+    <div id="memuat" role="status"><b>Memuat admin…</b><p>Pertama kali bisa sampai satu menit bila koneksi lambat.</p></div>
     <details id="panduan">
       <summary>Cara masuk</summary>
       <div>
@@ -37,6 +42,16 @@
       </div>
     </details>
     <script>document.getElementById('panduan').open = innerWidth > 1100;</script>
-    <script src="cms/sveltia-cms.js"></script>
+    <script>
+      const memuat = document.getElementById('memuat');
+      const gagal = () => { memuat.innerHTML = '<b>Admin gagal dimuat</b><p>Periksa koneksi, lalu <a href="">muat ulang halaman</a>.</p>'; };
+      // Admin menambahkan elemennya sendiri ke body saat siap.
+      new MutationObserver((_, pengamat) => {
+        if (![...document.body.children].some(e => !['memuat', 'panduan'].includes(e.id) && e.tagName !== 'SCRIPT' && e.innerText?.trim())) return;
+        memuat.remove();
+        pengamat.disconnect();
+      }).observe(document.body, { childList: true, subtree: true });
+    </script>
+    <script src="cms/sveltia-cms.js" onerror="gagal()"></script>
   </body>
 </html>
