@@ -1,0 +1,7 @@
+---
+// Dua lapis gedung di kejauhan. Lapis belakang bergerak lebih lambat saat digulir.
+import { kota } from '../lib/gambar.js';
+const { jauh, dekat, jendela, geser = 0 } = Astro.props;
+const isi = `<g class="l1">${kota(480, 1.45, jauh, '', geser)}</g>${dekat ? kota(480, .85, dekat, jendela, geser + 4) : ''}`;
+---
+<div class="jauh" aria-hidden="true"><svg viewBox="0 0 1440 480" set:html={isi} /></div>

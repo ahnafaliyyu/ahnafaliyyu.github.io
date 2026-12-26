@@ -1,0 +1,24 @@
+---
+import { Font } from 'astro:assets';
+import { alamat } from '../lib/data.js';
+const { judul, ket } = Astro.props;
+---
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>{judul}</title>
+    <meta name="description" content={ket} />
+    <meta property="og:title" content={judul} />
+    <meta property="og:description" content={ket} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <meta name="theme-color" content="#1f2a30" />
+    <link rel="icon" type="image/svg+xml" href={alamat('favicon.svg')} />
+    <Font cssVariable="--hand" preload />
+    <Font cssVariable="--mono" />
+  </head>
+  <body><slot /></body>
+</html>

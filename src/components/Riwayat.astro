@@ -1,0 +1,32 @@
+---
+import Malam from './Malam.astro';
+import Pejalan from './Pejalan.astro';
+import { riwayat } from '../lib/data.js';
+---
+<section id="riwayat" class="sc">
+  <Malam gambar />
+  <h2>Tepian Mahakam</h2>
+  <p>Satu lampu untuk setiap pengalaman.</p>
+  <ul class="deret" id="lampu" tabindex="0" aria-label="Riwayat, bisa digeser">
+    {riwayat.map(r => <li><i></i><div><p><b>{r.peran}</b>{r.tempat}</p><span>{r.waktu}</span></div><i></i></li>)}
+  </ul>
+  <Pejalan />
+</section>
+
+<style is:global>
+#riwayat{--air:270px;color:#fff}
+#riwayat::before{background:linear-gradient(#6b6f86 0 36px,#4d5168 36px 44px,transparent 44px),repeating-linear-gradient(90deg,transparent 0 24px,#8a8fa8 24px 88px,transparent 88px 124px) 0 76px/100% 7px no-repeat,#22293a}
+#riwayat>p{color:#d5deec;margin-top:8px}
+#lampu{list-style:none;gap:16px;margin-bottom:-20px;padding-block:40px 0}
+#lampu li{flex:1 0 196px;display:flex;flex-direction:column;align-items:center;color:var(--ink)}
+#lampu li::before{content:'';flex:none;width:42px;height:42px;border-radius:50%;background:#7b83a3;transition:background .4s,box-shadow .4s}
+#lampu li.on::before{background:#fbe3a0;box-shadow:0 0 0 24px #f2c14e33,0 0 60px 30px #f2c14e40}
+#lampu li>i{flex:none;width:8px;height:14px;background:var(--ink)}
+#lampu li>i:last-child{height:86px;border-bottom:12px solid var(--ink);width:40px;background:linear-gradient(var(--ink),var(--ink)) 50%/8px 100% no-repeat}
+#lampu div{width:100%;flex:1;background:#c9c6bd;border:1px solid var(--ink);display:flex;flex-direction:column;font-size:13px;transition:background .4s}
+#lampu .on div{background:var(--cream)}
+#lampu p{flex:1;padding:10px 12px;min-height:82px}
+#lampu b{display:block;font-weight:500;font-size:14px}
+#lampu span{background:var(--ink);color:#fff;padding:6px 12px}
+@media(max-width:600px){#lampu li{flex-basis:216px}}
+</style>

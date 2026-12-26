@@ -1,0 +1,21 @@
+{
+  "name": "portofolio-ahnaf",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "predev": "node scripts/salin-admin.mjs",
+    "prebuild": "node scripts/salin-admin.mjs"
+  },
+  "dependencies": {
+    "@fontsource/caveat-brush": "^6.0.0",
+    "@fontsource/dm-mono": "^6.0.0",
+    "@sveltia/cms": "^5.24.0",
+    "astro": "^7.5.3"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

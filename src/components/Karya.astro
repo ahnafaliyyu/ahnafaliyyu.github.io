@@ -1,0 +1,80 @@
+---
+import Latar from './Latar.astro';
+import Pejalan from './Pejalan.astro';
+import { INK, LINE, R, mid, esc, seq, ETALASE } from '../lib/gambar.js';
+import { kategori, alamat } from '../lib/data.js';
+
+const gambarRuko = p => {
+  const nama = p.ruko || p.nama;
+  return `${R(0, 262, 315, 500, p.warna)}${R(-6, 254, 327, 16, INK)}${[40, 178].map(x => R(x, 292, 98, 84, '#fff1d0') + R(x + 8, 300, 82, 68, '#bfe0e3') + `<path d="M${x + 49} 300V368" stroke="#fff1d0" stroke-width="6"/>`).join('')}
+  ${R(0, 396, 315, 56, INK)}${mid(157, 434, nama, Math.min(32, Math.round(540 / nama.length)), '#fff')}
+  <path d="M-8 452H323L335 504H-20Z" fill="#8e2f2a"/><path d="${seq(8, i => `M${(-8 + i * 41.4).toFixed(0)} 452h16L${(4 + i * 44.4).toFixed(0)} 504h-18z`)}" fill="${INK}" opacity=".6"/><path d="M-11 468H326M-16 488H331" stroke="#f2c14e" stroke-width="3"/>${[0, 1].map(k => `<path d="${seq(4, i => `M${(-20 + (i * 2 + k) * 44.4).toFixed(0)} 503a22 16 0 0 0 44 0z`)}" fill="${k ? '#fff1d0' : '#8e2f2a'}"/>`).join('')}
+  ${R(14, 532, 180, 170, '#fff1d0')}${R(20, 538, 168, 158, '#dfeeea')}<g transform="translate(18 534)"><g class="pajang">${p.foto ? `<image href="${esc(alamat(p.foto))}" x="4" y="6" width="164" height="154" preserveAspectRatio="xMidYMid slice"/>` : ETALASE[p.gambar]}</g></g>
+  ${R(212, 540, 88, 222, '#f2c14e')}<g class="pintu">${R(212, 540, 88, 222, '#fff1d0', LINE)}${R(222, 552, 68, 100, '#bfe0e3')}<circle cx="286" cy="676" r="6" fill="${INK}"/></g>`;
+};
+---
+<section id="karya" class="sc">
+  <Latar jauh="#8cc3c8" geser={5} />
+  <div class="atas">
+    <div>
+      <h2>Jalan karya</h2>
+      <div class="arah" role="group" aria-label="Kategori karya">
+        {kategori.map((k, c) => <button aria-pressed={String(c === 0)}>{k.nama}</button>)}
+      </div>
+    </div>
+    <div class="resep" aria-live="polite">
+      {kategori.map((k, c) => k.karya.map((p, i) => (
+        <article data-k={`${c},${i}`} hidden={c + i > 0}>
+          <h3>{p.nama}</h3>
+          <div>
+            {p.bahan.length > 0 && <strong>{p.bahan.join(' + ')}</strong>}
+            <p>{p.ket}</p>
+            {p.link && <a href={p.link} target="_blank" rel="noopener">Buka karya</a>}
+          </div>
+        </article>
+      )))}
+    </div>
+  </div>
+  {kategori.map((k, c) => (
+    <div class="deret ruko" hidden={c > 0}>
+      {k.karya.map((p, i) => (
+        <button style={`--i:${i}`} aria-label={p.nama} aria-pressed={String(i === 0)}><svg viewBox="-20 250 355 512" aria-hidden="true" set:html={gambarRuko(p)} /></button>
+      ))}
+    </div>
+  ))}
+  <Pejalan />
+</section>
+
+<style is:global>
+.atas{display:grid;grid-template-columns:1fr 1.15fr;gap:20px 40px;align-items:start;min-height:172px}
+.arah{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.arah button{font:24px/1 var(--hand);text-transform:uppercase;background:var(--cream);padding:11px 30px 9px 16px;clip-path:polygon(0 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,0 100%);transition:background .3s ease-in}
+.arah button:hover{background:#fff}
+.arah [aria-pressed=true]{background:var(--tomato)}
+.arah button:focus-visible{outline-offset:-4px;outline-color:var(--ink)}
+.resep article{display:grid;grid-template-columns:2fr 4fr;min-height:150px;border:1px solid var(--ink);background:var(--cream)}
+.resep article>*{padding:16px}
+.resep h3{background:var(--tomato);font:inherit;font-weight:500}
+.resep strong{font-weight:500}
+.resep p{font-size:14px}
+.resep a{display:inline-block;margin-top:6px;border-bottom:1px dotted}
+.resep a:hover{color:#b23a1e}
+.ruko{gap:clamp(0px,1vw,20px)}
+.ruko button{flex:none}
+.ruko button:first-child{margin-left:auto}.ruko button:last-child{margin-right:auto}
+.ruko svg{height:clamp(320px,min(100svh - 408px,31vw),500px);width:auto;animation:muncul .5s calc(var(--i)*70ms) cubic-bezier(.16,1,.3,1) both}
+@keyframes muncul{from{transform:translateY(60px);opacity:0}}
+.ruko button:focus-visible{outline-offset:-6px}
+.pintu{transform-box:fill-box;transform-origin:0 50%;transition:transform .4s cubic-bezier(.4,0,.2,1)}
+.ruko button:hover .pintu,.ruko [aria-pressed=true] .pintu{transform:skewY(10deg) scaleX(.36)}
+.pajang{transform-box:fill-box;transform-origin:50% 100%;transition:transform .4s var(--jeda)}
+.ruko button:hover .pajang{transform:scale(1.07) rotate(-2deg)}
+@media(max-width:900px){
+  .atas{grid-template-columns:1fr}
+  .ruko{scroll-snap-type:x proximity}.ruko button{scroll-snap-align:center}
+}
+@media(max-width:600px){
+  .arah{gap:6px}.arah button{font-size:20px;padding:10px 24px 8px 12px}
+  .resep article>*{padding:12px;font-size:14px}
+}
+</style>

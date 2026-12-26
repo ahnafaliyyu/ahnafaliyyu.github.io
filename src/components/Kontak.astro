@@ -1,0 +1,120 @@
+---
+import Malam from './Malam.astro';
+import Pejalan from './Pejalan.astro';
+import { INK, LINE, R, person } from '../lib/gambar.js';
+import { profil, poster } from '../lib/data.js';
+
+const PIC = {
+  saya: ['0 60 340 420', person({ baju: '#2f6f8f' })],
+  kertas: ['0 0 170 180', `${R(4, 4, 120, 150, '#fff', LINE)}${R(40, 22, 120, 150, '#fff', LINE)}${R(54, 40, 80, 10, INK)}${[62, 78, 94, 110, 126, 142].map(y => R(54, y, 92, 6, '#a9764a')).join('')}`],
+  piagam: ['0 0 194 136', `${R(2, 2, 190, 132, '#fff1d0', LINE)}${R(22, 26, 100, 9, INK)}${R(22, 48, 150, 7, '#a9764a')}${R(22, 66, 130, 7, '#a9764a')}<circle cx="160" cy="102" r="17" fill="#f0603f"/>`]
+};
+const pesut = `<g class="badan"><path d="M-104 62L-150 66L-122 86L-126 118L-88 80Z" fill="#7488a0"/><path d="M-30 -52L-34 -78L2 -64Z" fill="#7488a0"/><path d="M-120 60C-112 -20 -30 -78 52 -60C96 -50 118 -20 112 6C108 26 86 30 66 22C10 4 -50 22 -92 74Z" fill="#8fa3b8"/><path d="M66 22C10 4 -50 22 -92 74C-60 20 20 -8 108 14Q92 30 66 22Z" fill="#dbe4ec"/><path d="M24 12Q30 50 4 62Q-2 34 2 8Z" fill="#7488a0"/><circle cx="84" cy="-18" r="5" fill="${INK}"/><path d="M84 8Q100 8 108 -2" fill="none" stroke="${INK}" stroke-width="3"/></g>
+  <g transform="translate(-96 124) scale(.7)"><path class="percik" d="M-60 0Q-50 -40 -84 -56M-30 0Q-28 -50 -40 -76M10 0Q16 -46 36 -66M44 0Q56 -28 86 -36" fill="none" stroke="#dff3f5" stroke-width="8" stroke-linecap="round"/><ellipse rx="100" ry="13" fill="none" stroke="#dff3f5" stroke-width="5"/></g>`;
+---
+<section id="kontak" class="sc">
+  <Malam />
+  <h2>Dermaga</h2>
+  <div class="tepi">
+    <div class="board">
+      <h3>Papan pengumuman</h3>
+      <span class="stk">{profil.studi.map(s => <Fragment>{s}<br /></Fragment>)}</span>
+      <div class="posters">
+        {poster.map((p, i) => (
+          <button style={`background:${p.warna};--r:${['3deg', '-1deg', '-4deg'][i % 3]}`} aria-haspopup="dialog">
+            <b>{p.judul}</b><svg viewBox={PIC[p.gambar][0]} aria-hidden="true" set:html={PIC[p.gambar][1]} /><small>{p.kecil}</small>
+          </button>
+        ))}
+      </div>
+    </div>
+    <div class="laut">
+      <button id="pesut" aria-label="Buat pesut melompat"><svg viewBox="-160 -90 290 230" aria-hidden="true" set:html={pesut} /></button>
+      <div class="kapal">
+        <h3>Mari ngobrol</h3>
+        <div class="kabin">
+          <p>{profil.lokasi}. {profil.status}</p>
+          <div class="boxes" style={`--n:${Math.max(1, profil.tautan.length)}`}>
+            <a href={`mailto:${profil.email}`}><span>{profil.email}</span><b>Kirim email</b></a>
+            {profil.tautan.map(t => <a href={t.url} target="_blank" rel="noopener"><span>{t.teks}</span><b>{t.tombol}</b></a>)}
+          </div>
+        </div>
+        <i></i>
+      </div>
+    </div>
+  </div>
+  <a class="ulang" href="#lab">Kembali ke pagi</a>
+  <Pejalan />
+</section>
+
+{poster.map((p, i) => (
+  <dialog aria-labelledby={`judul-${i}`}>
+    <form method="dialog"><button aria-label="Tutup">&times;</button></form>
+    <h2 id={`judul-${i}`}>{p.judul}</h2>
+    {p.gambar === 'saya' ? p.isi.map(t => <p>{t}</p>) : <ul>{p.isi.map(t => <li>{t}</li>)}</ul>}
+  </dialog>
+))}
+
+<style is:global>
+#kontak{--air:52%;color:#fff}
+#kontak::before{background:linear-gradient(#a85f42 0 12px,transparent 12px),repeating-linear-gradient(90deg,#5d2f20 0 5px,#7c4430 5px 92px)}
+.tepi{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,4vw,60px);margin-top:auto;align-items:end}
+.board{position:relative;background:#c4945f;border:8px solid var(--ink);margin:20px 0 74px;padding:24px clamp(14px,2vw,28px) 28px;color:var(--ink)}
+.board::before,.board::after{content:'';position:absolute;top:calc(100% + 8px);width:14px;height:92px;background:var(--ink)}
+.board::before{left:8%}.board::after{right:8%}
+.board h3{display:inline-block;background:var(--ink);color:#fff;font:30px/1 var(--hand);text-transform:uppercase;padding:11px 16px 8px;transform:rotate(-2deg)}
+.stk{position:absolute;top:20px;right:3%;background:var(--cream);padding:10px 16px 8px;text-align:center;font:20px/1.15 var(--hand);text-transform:uppercase;transform:rotate(3deg)}
+.posters{display:grid;grid-template-columns:repeat(3,minmax(0,200px));justify-content:center;gap:clamp(12px,1.6vw,24px);margin-top:22px}
+.posters button{display:flex;flex-direction:column;aspect-ratio:3/4;text-align:left;padding:26px 14px 14px;position:relative;box-shadow:3px 5px 0 #0003;transition:opacity .3s,transform .3s cubic-bezier(.3,1.6,.5,1);transform:rotate(var(--r))}
+.posters button::before{content:'';position:absolute;top:9px;left:50%;width:13px;height:13px;border-radius:50%;background:var(--ink)}
+.posters b{font:400 clamp(26px,2.4vw,34px)/.95 var(--hand);text-transform:uppercase}
+.posters svg{flex:1;min-height:0;width:80%;margin:8px 0 0 auto}
+.posters small{font-size:12px;background:#fff;padding:6px}
+.posters:has(button:hover) button:not(:hover){opacity:.5}
+.posters button:hover{transform:rotate(var(--r)) scale(1.04)}
+.laut{display:flex;flex-direction:column;margin-bottom:-14px}
+#pesut{width:min(270px,60%);align-self:flex-start}
+#pesut svg{width:100%;height:auto;overflow:visible}
+.badan{transform-box:view-box;transform-origin:50% 150%}
+.lompat .badan{animation:lompat 1.5s cubic-bezier(.3,.6,.5,1) both}
+.lompat .percik{animation:percik 1.5s both}
+@keyframes lompat{from{transform:rotate(-80deg);opacity:0}15%{opacity:1}65%{transform:rotate(7deg)}to{transform:none}}
+@keyframes percik{0%{transform:scaleY(.1);opacity:0}25%{transform:scaleY(1.5);opacity:1}to{transform:none}}
+.percik{transform-box:fill-box;transform-origin:50% 100%}
+.kapal{color:var(--ink);text-align:center}
+.live .kapal{animation:ayun 4s ease-in-out infinite alternate}
+@keyframes ayun{from{transform:translateY(-4px) rotate(-.5deg)}to{transform:translateY(5px) rotate(.5deg)}}
+.kapal h3{display:inline-block;background:var(--ink);color:#fff;font:38px/1 var(--hand);text-transform:uppercase;padding:12px 40px 8px}
+.kabin{margin:0 7%;background:var(--cream);border-top:18px solid var(--sea);padding:14px}
+.kabin p{font-size:14px;margin-bottom:12px}
+.boxes{display:grid;grid-template-columns:1.35fr repeat(var(--n),1fr);gap:10px;font-size:13px}
+.boxes a{border:1px solid var(--ink)}
+.boxes a>*{display:block;padding:11px 6px;transition:background .15s,color .15s;overflow-wrap:anywhere}
+.boxes span{background:#fff}
+.boxes b{font-weight:500;background:var(--ink);color:#fff}
+.boxes a:hover b{background:#fff;color:var(--ink)}
+.boxes a:hover span{background:var(--ink);color:#fff}
+.kapal>i{display:block;height:84px;background:linear-gradient(#c4453a 14px,var(--cream) 14px 22px,#c4453a 22px);clip-path:polygon(0 0,100% 0,93% 100%,8% 100%)}
+dialog{border:1px solid var(--ink);padding:44px 32px 36px;width:min(560px,calc(100vw - 32px));color:var(--ink);overflow:visible}
+dialog[open]{animation:show .15s cubic-bezier(.16,1,.3,1)}
+@keyframes show{from{opacity:0;transform:translateY(2%) scale(.96)}}
+dialog::backdrop{background:#ffffffa6}
+dialog h2{margin-bottom:14px}
+dialog :is(p+p,li+li){margin-top:10px}
+dialog ul{margin:0;padding-left:20px}
+dialog button{position:absolute;right:-1px;bottom:100%;width:44px;height:44px;background:var(--ink);color:#fff;font-size:26px}
+@media(max-width:1100px){
+  #kontak{--air:42%}
+  .tepi{grid-template-columns:1fr}
+  .board{margin-bottom:0}
+  .board::before,.board::after{height:0}
+}
+@media(max-width:600px){
+  .board h3{font-size:25px}
+  .stk{position:static;display:block;width:max-content;margin:12px 0 0 auto}
+  .posters{display:flex;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;margin-inline:-14px;padding:20px 24px;scroll-snap-type:x proximity}
+  .posters button{flex:none;width:210px;scroll-snap-align:center}
+  .posters b{font-size:36px}
+  .kabin{margin:0 3%}
+  .boxes{grid-template-columns:1fr}
+}
+</style>

@@ -1,0 +1,148 @@
+{
+  "kategori": [
+    {
+      "nama": "Aplikasi & AI",
+      "karya": [
+        {
+          "nama": "UpdateDok",
+          "ruko": "Klinik UpdateDok",
+          "ket": "Jadwal pasien, dokter, dan antarunit rumah sakit dalam satu sistem. Bersama Tim Uncode, bermitra dengan RS UMS AR Fachruddin.",
+          "bahan": [],
+          "link": "https://updatedok.my.id/",
+          "warna": "#2b7a74",
+          "gambar": "dok",
+          "foto": ""
+        },
+        {
+          "nama": "Mini RAG dokumen keselamatan",
+          "ruko": "Pustaka Mini RAG",
+          "ket": "Tanya jawab dokumen Job Safety Analysis pertambangan dengan LLM lokal.",
+          "bahan": [
+            "Python",
+            "RAG",
+            "Qdrant",
+            "Docker",
+            "Llama 3"
+          ],
+          "link": "https://github.com/ahnafaliyyu/basic_rag",
+          "warna": "#b04a2f",
+          "gambar": "rag",
+          "foto": ""
+        },
+        {
+          "nama": "Analisis sentimen berita",
+          "ruko": "Kios Berita",
+          "ket": "Sentimen dan aspek pada berita berbahasa Indonesia.",
+          "bahan": [
+            "IndoBERT",
+            "NLP"
+          ],
+          "link": "",
+          "warna": "#2f6f8f",
+          "gambar": "berita",
+          "foto": ""
+        },
+        {
+          "nama": "TinyML di perangkat ESP32",
+          "ruko": "Bengkel TinyML",
+          "ket": "Model machine learning yang berjalan langsung di mikrokontroler.",
+          "bahan": [
+            "ESP32",
+            "TinyML"
+          ],
+          "link": "",
+          "warna": "#a8651a",
+          "gambar": "tinyml",
+          "foto": ""
+        }
+      ]
+    },
+    {
+      "nama": "Riset",
+      "karya": [
+        {
+          "nama": "Evaluasi AHP-TOPSIS",
+          "ruko": "Bursa AHP-TOPSIS",
+          "ket": "Evaluasi fundamental PT Bumi Resources Tbk. Penulis pertama, IJODAS (Sinta 2), 2026.",
+          "bahan": [
+            "AHP",
+            "TOPSIS",
+            "AI"
+          ],
+          "link": "",
+          "warna": "#27436b",
+          "gambar": "jurnal",
+          "foto": ""
+        },
+        {
+          "nama": "Klasifikasi sampah daur ulang",
+          "ruko": "Depo Daur Ulang",
+          "ket": "Model ringan untuk mengenali bahan daur ulang. Penulis keenam, ICITRI IEEE 2026.",
+          "bahan": [
+            "Deep learning"
+          ],
+          "link": "https://doi.org/10.1109/ICITRI71999.2026.11751222",
+          "warna": "#3d7a56",
+          "gambar": "sampah",
+          "foto": ""
+        }
+      ]
+    },
+    {
+      "nama": "Praktikum",
+      "karya": [
+        {
+          "nama": "Basis Data",
+          "ruko": "Gudang Basis Data",
+          "ket": "Rancangan relasional, DDL, DML, join, dan agregasi.",
+          "bahan": [
+            "SQL",
+            "ERD"
+          ],
+          "link": "",
+          "warna": "#6a4c93",
+          "gambar": "erd",
+          "foto": ""
+        },
+        {
+          "nama": "Struktur Data",
+          "ruko": "Kebun Struktur Data",
+          "ket": "Array, linked list, stack, queue, tree, dan graph.",
+          "bahan": [
+            "C++"
+          ],
+          "link": "",
+          "warna": "#a33e58",
+          "gambar": "pohon",
+          "foto": ""
+        },
+        {
+          "nama": "Algoritma Lanjutan",
+          "ruko": "Arena Algoritma",
+          "ket": "Rekursi, pengurutan, pencarian, dan pemrograman berorientasi objek.",
+          "bahan": [
+            "Rekursi",
+            "Sorting",
+            "OOP"
+          ],
+          "link": "",
+          "warna": "#3f5fb0",
+          "gambar": "urut",
+          "foto": ""
+        },
+        {
+          "nama": "Algoritma Dasar",
+          "ruko": "Warung Python",
+          "ket": "Variabel, percabangan, perulangan, dan fungsi untuk mahasiswa tahun pertama.",
+          "bahan": [
+            "Python"
+          ],
+          "link": "",
+          "warna": "#2b7a74",
+          "gambar": "kode",
+          "foto": ""
+        }
+      ]
+    }
+  ]
+}

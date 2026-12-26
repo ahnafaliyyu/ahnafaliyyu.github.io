@@ -1,0 +1,5 @@
+---
+import { orang } from '../lib/gambar.js';
+const { topi } = Astro.props;
+---
+<div class="walker" aria-hidden="true"><svg viewBox="-14 40 356 604" set:html={orang(topi ? { topi } : {})} /></div>

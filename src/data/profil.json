@@ -1,0 +1,38 @@
+{
+  "nama": "Ahnaf Aliyyu",
+  "peran": [
+    "Mahasiswa Informatika Unmul",
+    "AI, data, dan IoT"
+  ],
+  "status": "Terbuka untuk magang data, kontrak, dan freelance jarak jauh.",
+  "lokasi": "Samarinda, Kalimantan Timur",
+  "email": "aahnaf608@gmail.com",
+  "tautan": [
+    {
+      "teks": "in/ahnaf-aliyyu",
+      "tombol": "Buka LinkedIn",
+      "url": "https://www.linkedin.com/in/ahnaf-aliyyu"
+    },
+    {
+      "teks": "ahnafaliyyu",
+      "tombol": "Buka GitHub",
+      "url": "https://github.com/ahnafaliyyu"
+    }
+  ],
+  "studi": [
+    "S1 Informatika Unmul",
+    "IPK 3,61"
+  ],
+  "keahlian": [
+    "Python",
+    "SQL",
+    "C++",
+    "IndoBERT",
+    "Deep learning",
+    "RAG",
+    "Qdrant",
+    "Docker",
+    "ESP32",
+    "TinyML"
+  ]
+}

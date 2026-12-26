@@ -1,0 +1,13 @@
+---
+// Sungai Mahakam di malam hari. Kota seberang digambar sekali (gambar=true), lalu dipakai ulang.
+import { R, seq, at, kota } from '../lib/gambar.js';
+const { gambar = false } = Astro.props;
+const kilau = [0, 1].map(k => `<path d="${seq(20, i => `M${(i * 173 + k * 90 + 30) % 1400} ${40 + (i * 47 + k * 20) % 330}h${36 + i % 4 * 20}`)}" stroke="${k ? '#f2c14e' : '#5b82b5'}" stroke-width="4"/>`).join('');
+const masjid = at(250, 500, .85, `${[-150, 150].map(a => R(a - 9, -210, 18, 210, '#4a5a8c') + `<path d="M${a - 14} -210H${a + 14}L${a} -262Z" fill="#4a5a8c"/>`).join('')}${R(-108, -86, 216, 86, '#4a5a8c')}<path d="M-66 -86C-96 -150 -28 -178 0 -214C28 -178 96 -150 66 -86Z" fill="#f2c14e"/><path d="M0 -214V-244" stroke="#f2c14e" stroke-width="5"/>${seq(5, i => `<path d="M${-92 + i * 40} 0V-38A12 14 0 0 1 ${-68 + i * 40} -38V0Z" fill="#f2c14e"/>`)}`);
+const jembatan = `<path d="M380 452Q720 262 1060 452" fill="none" stroke="#5d6c9c" stroke-width="13"/><path d="${seq(12, i => { const x = 432 + i * 52, t = (x - 380) / 680; return `M${x} 452V${(452 - 380 * t * (1 - t)).toFixed(0)}`; })}" stroke="#5d6c9c" stroke-width="5"/>${R(0, 452, 1440, 16, '#5d6c9c')}${[60, 200, 380, 1060, 1240, 1380].map(x => R(x - 13, 452, 26, 78, '#5d6c9c')).join('')}<path d="M0 447H1440" stroke="#fbe3a0" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 60"/>`;
+const seberang = gambar ? `<g id="seberang">${kota(500, .8, '#26335a', '#e8b95a', 4)}${masjid}${R(0, 500, 1440, 60, '#23406b')}${jembatan}</g>` : '<use href="#seberang"/>';
+---
+<div class="kota-malam" aria-hidden="true">
+  <svg class="kilau" viewBox="0 0 1440 400" preserveAspectRatio="xMidYMin slice" set:html={kilau} />
+  <svg class="seberang" viewBox="0 230 1440 306" set:html={seberang} />
+</div>

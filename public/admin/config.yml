@@ -1,0 +1,219 @@
+# Halaman admin (Sveltia CMS). Tiap bagian di bawah menyunting satu file di src/data.
+# Bila menambah kolom di sini, tambahkan juga di src/lib/data.js.
+backend:
+  name: github
+  repo: ahnafaliyyu/ahnafaliyyu.github.io
+  branch: main
+
+media_folder: public/img
+public_folder: /img
+
+editor:
+  preview: false
+
+singletons:
+  - name: profil
+    label: Profil dan kontak
+    icon: person
+    file: src/data/profil.json
+    fields:
+      - { name: nama, label: Nama }
+      - { name: peran, label: Peran, label_singular: Baris, widget: list, min: 1, max: 2, hint: Dua baris di papan nama lab, field: { name: baris, label: Baris } }
+      - { name: status, label: Status, widget: text, hint: Muncul di kapal kontak }
+      - { name: lokasi, label: Lokasi }
+      - { name: email, label: Email, type: email, hint: Tampil untuk umum }
+      - name: tautan
+        label: Tautan kontak
+        label_singular: Tautan
+        widget: list
+        required: false
+        max: 3
+        summary: '{{tombol}}'
+        fields:
+          - { name: teks, label: Teks }
+          - { name: tombol, label: Tulisan tombol }
+          - { name: url, label: Alamat, type: url }
+      - { name: studi, label: Pendidikan, label_singular: Baris, widget: list, required: false, field: { name: baris, label: Baris } }
+      - { name: keahlian, label: Keahlian, label_singular: Keahlian, widget: list, required: false, hint: Tampil di versi ringkas, field: { name: isi, label: Keahlian } }
+
+  - name: karya
+    label: Karya
+    icon: storefront
+    file: src/data/karya.json
+    fields:
+      - name: kategori
+        label: Kategori
+        label_singular: Kategori
+        widget: list
+        min: 1
+        max: 4
+        summary: '{{nama}}'
+        hint: Kategori pertama juga tampil di versi ringkas
+        fields:
+          - { name: nama, label: Nama kategori }
+          - name: karya
+            label: Karya
+            label_singular: Karya
+            widget: list
+            min: 1
+            collapsed: true
+            summary: '{{nama}}'
+            fields:
+              - { name: nama, label: Nama karya }
+              - { name: ruko, label: Nama ruko, required: false, maxlength: 24, hint: Tulisan di papan toko. Kosong berarti memakai nama karya }
+              - { name: ket, label: Keterangan, widget: text }
+              - { name: bahan, label: Teknologi, label_singular: Teknologi, widget: list, required: false, field: { name: isi, label: Teknologi } }
+              - { name: link, label: Tautan, type: url, required: false }
+              - { name: warna, label: Warna ruko, widget: color, default: '#2f6f8f', hint: Pilih warna gelap supaya kusen terlihat }
+              - name: gambar
+                label: Gambar etalase
+                widget: select
+                default: kode
+                options:
+                  - { label: Jadwal rumah sakit, value: dok }
+                  - { label: Dokumen, value: rag }
+                  - { label: Koran, value: berita }
+                  - { label: Papan ESP32, value: tinyml }
+                  - { label: Grafik jurnal, value: jurnal }
+                  - { label: Tempat sampah, value: sampah }
+                  - { label: Tabel basis data, value: erd }
+                  - { label: Pohon data, value: pohon }
+                  - { label: Grafik batang, value: urut }
+                  - { label: Kode program, value: kode }
+              - { name: foto, label: Foto, widget: image, required: false, hint: Opsional. Menggantikan gambar etalase. Pakai WebP di bawah 50 KB }
+
+  - name: prestasi
+    label: Prestasi
+    icon: trophy
+    file: src/data/prestasi.json
+    fields:
+      - name: utama
+        label: Prestasi utama
+        widget: object
+        fields:
+          - { name: gelar, label: Gelar }
+          - { name: lomba, label: Lomba }
+          - { name: ket, label: Keterangan, widget: text }
+          - name: tautan
+            label: Tautan berita
+            label_singular: Tautan
+            widget: list
+            required: false
+            max: 3
+            summary: '{{teks}}'
+            fields:
+              - { name: teks, label: Teks }
+              - { name: url, label: Alamat, type: url }
+      - name: piala
+        label: Piala di podium
+        label_singular: Piala
+        widget: list
+        required: false
+        max: 5
+        summary: 'Juara {{juara}}, {{lomba}}'
+        fields:
+          - { name: juara, label: Juara ke, widget: number, default: 1, value_type: int, min: 1, max: 9 }
+          - { name: lomba, label: Lomba }
+          - { name: ket, label: Tempat dan waktu, required: false }
+
+  - name: peran
+    label: Peran
+    icon: groups
+    file: src/data/peran.json
+    fields:
+      - name: daftar
+        label: Antrean di halte
+        label_singular: Peran
+        widget: list
+        min: 1
+        max: 10
+        summary: '{{label}}'
+        fields:
+          - { name: label, label: Nama peran, hint: 'Kata pertama di baris atas, sisanya di baris bawah' }
+          - name: topi
+            label: Topi
+            widget: select
+            default: tanpa
+            options:
+              - { label: Tanpa topi, value: tanpa }
+              - { label: Helm proyek, value: helm }
+              - { label: Toga, value: toga }
+              - { label: Detektif, value: detektif }
+              - { label: Robot, value: robot }
+              - { label: Headset, value: headset }
+              - { label: Baret, value: baret }
+              - { label: Koki, value: koki }
+              - { label: Kapten, value: kapten }
+          - { name: baju, label: Warna baju, widget: color, default: '#2f6f8f' }
+          - { name: mik, label: Dengan mikrofon, widget: boolean, required: false, default: false }
+
+  - name: sangkima
+    label: Desa Sangkima
+    icon: cottage
+    file: src/data/sangkima.json
+    fields:
+      - { name: ket, label: Keterangan }
+      - name: program
+        label: Program
+        label_singular: Program
+        widget: list
+        required: false
+        max: 6
+        summary: '{{nama}}'
+        fields:
+          - { name: nama, label: Nama }
+          - { name: isi, label: Keterangan, widget: text }
+          - { name: link, label: Tautan, type: url, required: false }
+          - { name: aksi, label: Tulisan tautan, required: false }
+          - name: benda
+            label: Benda di desa
+            hint: Bergerak saat kartunya disorot
+            widget: select
+            options:
+              - { label: Penyiraman, value: siram }
+              - { label: Alarm, value: alarm }
+              - { label: Ponsel, value: hadir }
+              - { label: Panel surya, value: surya }
+              - { label: Rumah, value: situs }
+              - { label: Tangki air, value: air }
+
+  - name: riwayat
+    label: Riwayat
+    icon: work_history
+    file: src/data/riwayat.json
+    fields:
+      - name: daftar
+        label: Lampu di Tepian Mahakam
+        label_singular: Pengalaman
+        widget: list
+        min: 1
+        summary: '{{peran}}, {{tempat}}'
+        fields:
+          - { name: peran, label: Peran }
+          - { name: tempat, label: Tempat }
+          - { name: waktu, label: Waktu, hint: 'Contoh: Agu 2025 – sekarang' }
+
+  - name: poster
+    label: Papan pengumuman
+    icon: dashboard
+    file: src/data/poster.json
+    fields:
+      - name: daftar
+        label: Poster
+        label_singular: Poster
+        widget: list
+        min: 1
+        max: 3
+        summary: '{{judul}}'
+        fields:
+          - { name: judul, label: Judul }
+          - { name: kecil, label: Tulisan kecil }
+          - { name: warna, label: Warna, widget: color, default: '#a8c3a4', hint: Pilih warna terang supaya tulisannya terbaca }
+          - name: gambar
+            label: Jenis
+            widget: select
+            options:
+              - { label: Tentang saya, value: saya }
+              - { label: Publikasi (juga tampil di versi ringkas), value: kertas }
+              - { label: Sertifikat, value: piagam }
+          - { name: isi, label: Isi, label_singular: Paragraf, widget: list, min: 1, field: { name: baris, label: Isi, widget: text } }

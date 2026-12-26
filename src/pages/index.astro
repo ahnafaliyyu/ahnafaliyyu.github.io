@@ -1,0 +1,28 @@
+---
+import Dasar from '../layouts/Dasar.astro';
+import '../styles/kota.css';
+import Langit from '../components/Langit.astro';
+import Kepala from '../components/Kepala.astro';
+import Lab from '../components/Lab.astro';
+import Karya from '../components/Karya.astro';
+import Juara from '../components/Juara.astro';
+import Peran from '../components/Peran.astro';
+import Sangkima from '../components/Sangkima.astro';
+import Riwayat from '../components/Riwayat.astro';
+import Kontak from '../components/Kontak.astro';
+import { profil } from '../lib/data.js';
+---
+<Dasar judul={`${profil.nama}, sehari di Kota Tepian`} ket={`Portofolio ${profil.nama}. ${profil.peran.join('. ')}.`}>
+  <Langit />
+  <Kepala />
+  <main>
+    <Lab />
+    <Karya />
+    <Juara />
+    <Peran />
+    <Sangkima />
+    <Riwayat />
+    <Kontak />
+  </main>
+</Dasar>
+<script>import '../scripts/kota.js';</script>

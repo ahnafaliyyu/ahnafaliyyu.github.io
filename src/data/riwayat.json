@@ -1,0 +1,34 @@
+{
+  "daftar": [
+    {
+      "peran": "Koordinator & Asisten Lab",
+      "tempat": "Ascii, Lab Informatika Unmul",
+      "waktu": "Agu 2025 – sekarang"
+    },
+    {
+      "peran": "Periset & Presenter",
+      "tempat": "Tim riset internal Unmul",
+      "waktu": "Jul 2026 – sekarang"
+    },
+    {
+      "peran": "Sekretaris",
+      "tempat": "Robotics Unmul",
+      "waktu": "Agu 2025 – sekarang"
+    },
+    {
+      "peran": "IT Support",
+      "tempat": "Akademi Juara",
+      "waktu": "Jun 2025 – sekarang"
+    },
+    {
+      "peran": "Koordinator Riset & Teknologi",
+      "tempat": "KKM Desa Sangkima",
+      "waktu": "Jun – Jul 2026"
+    },
+    {
+      "peran": "Pelatih Debat",
+      "tempat": "SMA Negeri 7 Samarinda",
+      "waktu": "Jun 2024 – Jul 2025"
+    }
+  ]
+}

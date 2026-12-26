@@ -1,0 +1,59 @@
+---
+import Pejalan from './Pejalan.astro';
+import { INK, R, seq, at, pal, bus, LEAF, P } from '../lib/gambar.js';
+import { sangkima } from '../lib/data.js';
+
+const LATAR = { siram: '#a8c3a4', alarm: '#f2c14e', hadir: '#e9b7a3', surya: '#7fb3a6', situs: '#f2c14e', air: '#a8c3a4' };
+const { ket, program } = sangkima;
+// Kelompok data-v bergerak saat kartu dengan benda yang sama disorot.
+const desa = `<path d="M0 620Q220 480 470 590T900 560T1440 540V780H0Z" fill="#7a4a63"/><path d="M0 690Q400 600 820 670T1440 640V780H0Z" fill="#3f6350"/>${pal(640, 770, 1)}${pal(1370, 770, 1.2)}
+  ${at(120, 268, .77, `<g data-v="situs">${R(900, 470, 330, 182, '#fff1d0')}<path d="M860 476L930 360H1200L1270 476Z" fill="#c4453a"/>${R(1040, 550, 60, 102, '#5d2f20')}${R(930, 530, 76, 60, '#f2c14e')}${R(1132, 530, 76, 60, '#f2c14e')}</g>
+  <g data-v="surya"><path d="M980 378H1150L1172 452H958Z" fill="#27436b"/><path d="M970 414H1160M1036 378L1028 452M1094 378L1102 452" stroke="#fff" stroke-width="4"/></g>
+  <g data-v="alarm">${R(1044, 486, 52, 12, INK)}<path d="M1052 486A18 18 0 0 1 1088 486Z" fill="#f0603f"/></g>
+  <g data-v="hadir">${R(1112, 596, 34, 56, INK, 'rx="5"')}${R(1116, 602, 26, 42, '#fff')}<path d="M1121 622L1127 629L1137 615" fill="none" stroke="#3d8b74" stroke-width="5"/></g>
+  <g data-v="air">${R(1360, 530, 84, 82, '#2f6f8f', 'rx="8"')}<path d="M1370 610V652M1434 610V652" stroke="${INK}" stroke-width="8"/><circle cx="1402" cy="570" r="20" fill="#fff"/><path d="M1402 570L1414 558" stroke="#f0603f" stroke-width="5"/></g>`)}
+  <g data-v="siram">${seq(5, i => at(1100 + i * 50, 752, .26, LEAF))}${seq(2, i => `<path class="spray" d="M${1140 + i * 110} 766Q${1120 + i * 110} 722 ${1104 + i * 110} 750M${1140 + i * 110} 766Q${1160 + i * 110} 722 ${1176 + i * 110} 750" fill="none" stroke="#dff3f5" stroke-width="4" stroke-dasharray="5 7"/>`)}</g>`;
+---
+<section id="sangkima" class="sc">
+  <div class="desa" aria-hidden="true"><svg viewBox="0 480 1440 290" set:html={desa} /></div>
+  <div class="ket"><h2>Desa Sangkima</h2><p>{ket}</p></div>
+  <div class="cards" style={`--n:${Math.max(3, program.length)}`}>
+    {program.map(j => (
+      <article class="card" data-p={j.benda}>
+        <svg viewBox="0 0 180 126" style={`background:${LATAR[j.benda]}`} aria-hidden="true" set:html={P[j.benda]} />
+        <div><h3>{j.nama}</h3><p>{j.isi}</p></div>
+        {j.link && <a href={j.link} target="_blank" rel="noopener">{j.aksi || 'Buka tautan'}</a>}
+      </article>
+    ))}
+  </div>
+  <div class="parkir" aria-hidden="true"><svg viewBox="0 -292 522 294" set:html={bus} /></div>
+  <Pejalan topi="helm" />
+</section>
+
+<style is:global>
+#sangkima{padding-bottom:calc(var(--road) + 250px);color:#fff}
+#sangkima::before{background:repeating-linear-gradient(90deg,transparent 0 24px,#d9b48a 24px 88px,transparent 88px 124px) 0 66px/100% 7px no-repeat,#7c4f3a}
+.desa{position:absolute;z-index:0;bottom:calc(var(--road) - 1px);left:50%;width:max(100%,1000px);translate:-50% 0}
+.desa svg{width:100%;height:auto;overflow:visible}
+.ket{display:flex;flex-wrap:wrap;gap:8px 40px;align-items:center}
+.cards{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:14px;margin-top:44px;border-top:4px solid #2b2233}
+.card{display:flex;flex-direction:column;position:relative;margin-top:28px;background:var(--navy);transform-origin:50% -28px;transition:transform .5s var(--jeda)}
+.card::before{content:'';position:absolute;inset:-29px 20% auto;height:28px;border:solid #2b2233;border-width:0 3px}
+.card:nth-child(odd):hover{transform:rotate(-2.5deg)}.card:nth-child(even):hover{transform:rotate(2.5deg)}
+.card svg{width:100%;height:auto;aspect-ratio:3/2}
+.card div{flex:1;padding:14px 12px}
+.card h3{font-size:15px;font-weight:500;margin-bottom:6px}
+.card p{font-size:13px;color:#d5deec}
+.card a{padding:13px 12px;font-size:13px;border-top:1px solid #ffffff40;transition:background .3s ease-in,color .3s ease-in}
+.card:hover a{background:var(--tomato);color:var(--ink)}
+[data-v]{transition:transform .35s var(--jeda)}
+.hit{transform:translateY(-16px)}
+.live .spray{animation:spray 1.2s linear infinite}
+@keyframes spray{to{stroke-dashoffset:-30}}
+.parkir{position:absolute;left:6%;bottom:44px;width:clamp(220px,28vw,400px)}
+.parkir svg{width:100%;height:auto}
+.live .parkir{animation:parkir 1.8s cubic-bezier(.16,.8,.3,1) backwards}
+@keyframes parkir{from{transform:translateX(-160%)}}
+@media(max-width:1100px){.cards{grid-template-columns:repeat(3,1fr);border:0;margin-top:16px}}
+@media(max-width:600px){.cards{grid-template-columns:1fr 1fr}}
+</style>

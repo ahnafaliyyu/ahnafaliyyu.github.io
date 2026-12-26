@@ -1,0 +1,43 @@
+---
+import { profil, alamat } from '../lib/data.js';
+const menu = [['karya', 'Karya'], ['juara', 'Prestasi'], ['peran', 'Peran'], ['sangkima', 'Sangkima'], ['riwayat', 'Riwayat'], ['kontak', 'Kontak']];
+---
+<header class="top">
+  <a class="logo" href="#lab">{profil.nama}</a>
+  <span id="jam" aria-hidden="true"><b>07.00</b><em>pagi</em></span>
+  <nav id="nav">{menu.map(([id, nama]) => <a href={'#' + id}>{nama}</a>)}</nav>
+  <a class="singkat" href={alamat('ringkas/')}><span>Versi </span>ringkas</a>
+  <button id="burger" aria-expanded="false" aria-controls="nav" aria-label="Buka menu"><i></i><i></i><i></i></button>
+</header>
+
+<style is:global>
+.top{position:sticky;top:0;z-index:50;height:var(--h);background:var(--bar);color:#fff;display:flex;align-items:center;gap:20px;padding-inline:max(20px,calc((100vw - 1240px)/2))}
+.logo{font:28px/1 var(--hand)}
+.top nav{display:flex;margin-left:auto;gap:clamp(12px,1.9vw,28px)}
+.top nav a{padding:10px 0;transition:color .15s}
+.top nav a:hover,.top nav a[aria-current]{color:var(--mustard)}
+#jam{background:var(--mustard);color:var(--ink);border-radius:14px;padding:3px 14px;font-size:14px;min-width:118px;text-align:center;white-space:nowrap}
+#jam b,#jam em{font:inherit;font-weight:500}#jam em{margin-left:1ch}
+.singkat{background:var(--cream);color:var(--ink);padding:7px 14px;font-weight:500;font-size:14px;white-space:pre;transition:background .15s}
+.singkat:hover{background:var(--tomato)}
+#burger{display:none;width:44px;height:44px;place-content:center;gap:6px}
+#burger i{width:24px;height:2px;background:#fff;transition:transform .2s,opacity .2s}
+@media(max-width:1100px){.top nav{gap:12px;font-size:14px}}
+@media(max-width:900px){
+  #burger{display:grid}
+  .singkat{margin-left:auto}
+  .top nav{position:fixed;inset:var(--h) 0 0;background:#fff;color:var(--ink);flex-direction:column;gap:0;padding:20px;margin:0;transform:translateX(100%);visibility:hidden;transition:transform .2s cubic-bezier(.4,0,.2,1),visibility .2s}
+  .top nav a{font:32px/1 var(--hand);padding:14px 0}
+  .top nav a:hover,.top nav a[aria-current]{color:#b23a1e}
+  .open nav{transform:none;visibility:visible}
+  .open #burger i:nth-child(1){transform:translateY(8px) rotate(45deg)}
+  .open #burger i:nth-child(2){opacity:0}
+  .open #burger i:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+}
+@media(max-width:600px){
+  .top{gap:8px;padding-inline:14px 8px}
+  .logo{font-size:23px;white-space:nowrap}
+  #jam{min-width:0;padding:3px 9px;font-size:13px}#jam em{display:none}
+  .singkat{padding:7px 9px;font-size:13px;text-transform:capitalize}.singkat span{display:none}
+}
+</style>

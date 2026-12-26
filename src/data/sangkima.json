@@ -1,0 +1,47 @@
+{
+  "ket": "Memimpin 6 tim dengan 50 anggota selama 2 bulan, Juni–Juli 2026.",
+  "program": [
+    {
+      "benda": "siram",
+      "nama": "Penyiraman otomatis",
+      "isi": "ESP32 dan sensor tanah, dikendalikan lewat dasbor web.",
+      "link": "https://irigasi.iotlab.my.id/login",
+      "aksi": "Buka dasbor"
+    },
+    {
+      "benda": "alarm",
+      "nama": "Alarm kebakaran pintar",
+      "isi": "Peringatan dini saat terjadi kebakaran.",
+      "link": "",
+      "aksi": ""
+    },
+    {
+      "benda": "hadir",
+      "nama": "Presensi seluler",
+      "isi": "Aplikasi kehadiran untuk perangkat desa.",
+      "link": "",
+      "aksi": ""
+    },
+    {
+      "benda": "surya",
+      "nama": "Listrik tenaga surya",
+      "isi": "Sumber listrik dari panel surya.",
+      "link": "",
+      "aksi": ""
+    },
+    {
+      "benda": "situs",
+      "nama": "Situs desa",
+      "isi": "Profil wisata dan surat-menyurat warga.",
+      "link": "https://sangkima.my.id",
+      "aksi": "Buka situs"
+    },
+    {
+      "benda": "air",
+      "nama": "Kontrol kualitas air",
+      "isi": "Menjaga mutu air untuk warga.",
+      "link": "",
+      "aksi": ""
+    }
+  ]
+}
