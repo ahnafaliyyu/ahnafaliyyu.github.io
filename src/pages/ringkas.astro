@@ -2,7 +2,7 @@
 import Dasar from '../layouts/Dasar.astro';
 import { profil, kategori, prestasi, riwayat, publikasi, dokumentasi, tampilan, alamat } from '../lib/data.js';
 import { kecil } from '../lib/foto.js';
-const potret = await kecil(profil.foto, 120, 120);
+const potret = await kecil(profil.foto, 120, 120, 'top');
 const pendek = url => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 ---
 <Dasar judul={`${profil.nama}, versi ringkas`} ket={`Ringkasan karya, prestasi, dan riwayat ${profil.nama}.`}>

@@ -11,10 +11,10 @@ const cari = alamat => {
 const SISI = 1400;
 
 // Foto kecil yang tampil di adegan. Ukurannya dalam piksel layar; dibuat dua kali lipat supaya tajam.
-// 'attention' memotong di sekitar bagian yang paling menonjol, misalnya wajah.
-export const kecil = async (alamat, lebar, tinggi) => {
+// 'attention' memotong di sekitar bagian yang paling menonjol. Untuk foto orang, 'top' lebih aman supaya kepala tidak terpotong.
+export const kecil = async (alamat, lebar, tinggi, position = 'attention') => {
   const src = alamat && cari(alamat);
-  return src ? (await getImage({ src, width: lebar * 2, height: tinggi * 2, fit: 'cover', position: 'attention', format: 'webp', quality: 68 })).src : '';
+  return src ? (await getImage({ src, width: lebar * 2, height: tinggi * 2, fit: 'cover', position, format: 'webp', quality: 68 })).src : '';
 };
 
 // Gambar saat tautan situs dibagikan. JPEG, karena sebagian aplikasi belum menampilkan WebP.

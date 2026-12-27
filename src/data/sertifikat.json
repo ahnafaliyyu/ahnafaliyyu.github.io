@@ -3,25 +3,70 @@
     "nama": "Python Fundamental",
     "penerbit": "Great Learning",
     "tautan": [],
-    "foto": []
+    "foto": [
+      {
+        "gambar": "/src/foto/sertifikat-python.jpg",
+        "ket": "Python Fundamentals for Beginners, Great Learning"
+      }
+    ]
   },
   {
     "nama": "Fundamental SQL",
     "penerbit": "DQLab",
     "tautan": [],
-    "foto": []
+    "foto": [
+      {
+        "gambar": "/src/foto/sertifikat-sql-logika.jpg",
+        "ket": "Memanfaatkan Operator Logika di SQL, DQLab"
+      },
+      {
+        "gambar": "/src/foto/sertifikat-sql-tanggal.jpg",
+        "ket": "Mengolah Data Tanggal dan Jam Dasar dengan MySQL, DQLab"
+      },
+      {
+        "gambar": "/src/foto/sertifikat-sql-regex.jpg",
+        "ket": "Mengolah Data Teks Unstructured dengan REGEX pada SQL, DQLab"
+      }
+    ]
   },
   {
     "nama": "Belajar Machine Learning untuk Pemula",
     "penerbit": "",
-    "tautan": [],
-    "foto": []
+    "tautan": [
+      {
+        "teks": "Lihat kredensial",
+        "url": "https://www.dicoding.com/certificates/L4PQW10R4PO1"
+      }
+    ],
+    "foto": [
+      {
+        "gambar": "/src/foto/sertifikat-machine-learning.jpg",
+        "ket": "Belajar Machine Learning untuk Pemula, Dicoding"
+      }
+    ]
   },
   {
     "nama": "Asisten Laboratorium",
     "penerbit": "Algoritma dan Pemrograman Dasar",
     "tautan": [],
-    "foto": []
+    "foto": [
+      {
+        "gambar": "/src/foto/asisten-algoritma-dasar.jpg",
+        "ket": "Asisten praktikum Algoritma dan Pemrograman Dasar"
+      },
+      {
+        "gambar": "/src/foto/asisten-algoritma-lanjut.jpg",
+        "ket": "Asisten praktikum Algoritma dan Pemrograman Lanjut"
+      },
+      {
+        "gambar": "/src/foto/asisten-struktur-data.jpg",
+        "ket": "Asisten praktikum Struktur Data"
+      },
+      {
+        "gambar": "/src/foto/asisten-basis-data.jpg",
+        "ket": "Asisten praktikum Basis Data"
+      }
+    ]
   },
   {
     "nama": "Pelatih Debat",

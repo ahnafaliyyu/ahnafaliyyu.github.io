@@ -16,6 +16,11 @@
         "url": "https://doi.org/10.1109/ICITRI71999.2026.11751222"
       }
     ],
-    "foto": []
+    "foto": [
+      {
+        "gambar": "/src/foto/presenter-icitri-2026.jpg",
+        "ket": "Sertifikat presenter ICITRI 2026"
+      }
+    ]
   }
 ]

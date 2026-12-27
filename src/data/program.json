@@ -8,7 +8,12 @@
         "url": "https://irigasi.iotlab.my.id/login"
       }
     ],
-    "foto": [],
+    "foto": [
+      {
+        "gambar": "/src/foto/panel-penyiraman.jpg",
+        "ket": "Panel kendali penyiraman otomatis dengan ESP32-S3"
+      }
+    ],
     "benda": "siram"
   },
   {
@@ -22,14 +27,24 @@
     "nama": "Presensi seluler",
     "isi": "Aplikasi kehadiran untuk perangkat desa.",
     "tautan": [],
-    "foto": [],
+    "foto": [
+      {
+        "gambar": "/src/foto/presensi-sangkima.jpg",
+        "ket": "Halaman depan aplikasi absensi Desa Sangkima"
+      }
+    ],
     "benda": "hadir"
   },
   {
     "nama": "Listrik tenaga surya",
     "isi": "Sumber listrik dari panel surya.",
     "tautan": [],
-    "foto": [],
+    "foto": [
+      {
+        "gambar": "/src/foto/lampu-tenaga-surya.jpg",
+        "ket": "Lampu jalan tenaga surya di Desa Sangkima"
+      }
+    ],
     "benda": "surya"
   },
   {
@@ -41,7 +56,12 @@
         "url": "https://sangkima.my.id"
       }
     ],
-    "foto": [],
+    "foto": [
+      {
+        "gambar": "/src/foto/situs-desa-sangkima.jpg",
+        "ket": "Halaman depan situs Desa Sangkima"
+      }
+    ],
     "benda": "situs"
   },
   {
