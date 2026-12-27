@@ -1,6 +1,6 @@
 ---
 import Dasar from '../layouts/Dasar.astro';
-import { profil, kategori, prestasi, riwayat, publikasi, dokumentasi, tampilan, alamat } from '../lib/data.js';
+import { profil, kategori, prestasi, riwayat, publikasi, dokumentasi, tampilan, cv, alamat } from '../lib/data.js';
 import { kecil } from '../lib/foto.js';
 const potret = await kecil(profil.foto, 120, 120, 'top');
 const pendek = url => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
@@ -16,7 +16,7 @@ const pendek = url => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
       {profil.tautan.map(t => <li><a href={t.url} target="_blank" rel="noopener">{pendek(t.url)}</a></li>)}
       <li>{profil.lokasi}</li>
     </ul>
-    <div class="aksi"><button onclick="print()">Cetak atau simpan PDF</button><a href={alamat('/')}>Kembali ke kota</a>{dokumentasi.length > 0 && <a href={alamat('dokumentasi/')}>{tampilan.dokumentasi.judul}</a>}</div>
+    <div class="aksi">{cv && <a href={cv.alamat} download>Unduh CV (PDF)</a>}<button onclick="print()">Cetak atau simpan PDF</button><a href={alamat('/')}>Kembali ke kota</a>{dokumentasi.length > 0 && <a href={alamat('dokumentasi/')}>{tampilan.dokumentasi.judul}</a>}</div>
     <h2>Pendidikan</h2><p>{profil.studi.join(', ')}</p>
     <h2>Keahlian</h2><p>{profil.keahlian.join(', ')}</p>
   </aside>

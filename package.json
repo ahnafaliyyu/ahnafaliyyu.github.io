@@ -6,8 +6,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "predev": "node scripts/salin-admin.mjs",
-    "prebuild": "node scripts/salin-admin.mjs"
+    "predev": "node scripts/salin-admin.mjs && node scripts/gambar-cv.mjs",
+    "prebuild": "node scripts/salin-admin.mjs && node scripts/gambar-cv.mjs"
   },
   "dependencies": {
     "@fontsource/caveat-brush": "^6.0.0",
@@ -17,5 +17,9 @@
   },
   "engines": {
     "node": ">=22"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "pdfjs-dist": "^6.5.438"
   }
 }

@@ -251,6 +251,25 @@ singletons:
       - { name: studi, label: Pendidikan, label_singular: Baris, widget: list, required: false, field: { name: baris, label: Baris } }
       - { name: keahlian, label: Keahlian, label_singular: Keahlian, widget: list, required: false, hint: Tampil di versi ringkas, field: { name: isi, label: Keahlian } }
 
+  - name: cv
+    label: CV
+    icon: description
+    file: src/data/cv.json
+    preview_path: '#kontak'
+    fields:
+      - name: berkas
+        label: Berkas CV
+        widget: file
+        required: false
+        choose_url: false
+        accept: application/pdf
+        media_folder: /public/cv
+        public_folder: /cv
+        hint: 'PDF. Siapa saja bisa mengunduhnya, jadi hapus dulu nomor telepon atau alamat rumah yang tidak ingin tampil umum. Kosong berarti bagian CV disembunyikan'
+      - { name: judul, label: Judul }
+      - { name: ket, label: Keterangan, required: false, hint: 'Contoh: Satu halaman, dalam bahasa Inggris.' }
+      - { name: tanggal, label: Diperbarui, widget: datetime, type: date, format: YYYY-MM-DD, required: false, hint: 'Yang tampil hanya bulan dan tahunnya' }
+
   - name: tentang
     label: Tentang saya
     icon: badge

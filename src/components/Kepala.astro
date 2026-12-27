@@ -1,19 +1,19 @@
 ---
-import { profil, tampilan as t, dokumentasi, alamat } from '../lib/data.js';
+import { profil, tampilan as t, dokumentasi, cv, alamat } from '../lib/data.js';
 const menu = [['karya', t.karya], ['juara', t.prestasi], ['peran', t.peran], ['sangkima', t.desa], ['riwayat', t.riwayat], ['kontak', t.kontak]];
 ---
 <a class="lompat-isi" href="#karya">Langsung ke karya</a>
 <header class="top">
   <a class="logo" href="#lab">{profil.nama}</a>
   <span id="jam" aria-hidden="true"><b>07.00</b><em>pagi</em></span>
-  <nav id="nav">{menu.map(([id, b]) => <a href={'#' + id}>{b.menu}</a>)}{dokumentasi.length > 0 && <a href={alamat('dokumentasi/')}>{t.dokumentasi.menu}</a>}</nav>
+  <nav id="nav">{menu.map(([id, b]) => <a href={'#' + id}>{b.menu}</a>)}{dokumentasi.length > 0 && <a href={alamat('dokumentasi/')}>{t.dokumentasi.menu}</a>}{cv && <a href={cv.alamat} data-cv aria-haspopup="dialog">CV</a>}</nav>
   <a class="singkat" href={alamat('ringkas/')}><span>Versi </span>ringkas</a>
   <button id="burger" aria-expanded="false" aria-controls="nav" aria-label="Buka menu"><i></i><i></i><i></i></button>
 </header>
 
 <style is:global>
 .top{position:sticky;top:0;z-index:50;height:var(--h);background:var(--bar);color:#fff;display:flex;align-items:center;gap:20px;padding-inline:var(--px)}
-.logo{font:28px/1 var(--hand)}
+.logo{font:28px/1 var(--hand);white-space:nowrap}
 .top nav{display:flex;margin-left:auto;gap:clamp(12px,1.9vw,28px)}
 .top nav a{padding:10px 0;transition:color .15s}
 .top nav a:hover,.top nav a[aria-current]{color:var(--mustard)}
@@ -23,6 +23,7 @@ const menu = [['karya', t.karya], ['juara', t.prestasi], ['peran', t.peran], ['s
 .singkat:hover{background:var(--tomato)}
 #burger{display:none;width:44px;height:44px;place-content:center;gap:6px}
 #burger i{width:24px;height:2px;background:#fff;transition:transform .2s,opacity .2s}
+@media(max-width:1000px){#jam{min-width:0}#jam em{display:none}}
 @media(max-width:1100px){.top{gap:14px}.top nav{gap:12px;font-size:14px}}
 @media(min-width:1800px){#jam,.singkat{font-size:16px}}
 @media(max-width:900px){

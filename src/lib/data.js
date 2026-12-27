@@ -1,5 +1,6 @@
 // Membaca dan memeriksa semua isi situs. Bila ada data yang salah, build berhenti
 // dengan nama file dan kolomnya, sehingga situs yang sudah daring tidak ikut rusak.
+import { existsSync, statSync } from 'node:fs';
 import { z } from 'astro/zod';
 import { ETALASE, HATS, P } from './gambar.js';
 
@@ -62,3 +63,13 @@ export const dokumentasi = banyak('dokumentasi', { judul: teks, tanggal: z.strin
 
 // Alamat di dalam situs, tetap benar bila situs dipasang di subfolder (misalnya GitHub Pages).
 export const alamat = jalur => import.meta.env.BASE_URL.replace(/\/$/, '') + '/' + jalur.replace(/^\//, '');
+
+/* ---------- CV: PDF di public/cv. Bernilai null bila belum ada berkasnya, dan semua bagian CV ikut hilang ---------- */
+const { berkas: pdf, tanggal, ...isiCv } = satu('cv', { judul: teks, ket: bebas, berkas: bebas, tanggal: bebas });
+const letakCv = `public${decodeURI(pdf)}`;
+export const cv = pdf && existsSync(letakCv) ? {
+  ...isiCv,
+  alamat: alamat(pdf),
+  ukuran: `${Math.ceil(statSync(letakCv).size / 1024)} KB`,
+  bulan: tanggal && new Date(tanggal).toLocaleDateString('id-ID', { month: 'long', year: 'numeric', timeZone: 'UTC' })
+} : null;

@@ -100,7 +100,7 @@ const geser = (deret, induk) => {
   deret.forEach(d => { d.addEventListener('scroll', segar, { passive: true }); ukur.observe(d); });
 };
 adegan.forEach(s => { const d = $$(':scope>.deret', s); if (d.length) geser(d, s); });
-geser([$('.posters')], $('.board'));
+geser([$('.posters')], $('.papan'));
 
 /* ---------- Karya ---------- */
 const arah = $('.arah'), deret = $$('.ruko'), resep = $$('.resep article');
@@ -187,6 +187,9 @@ dialog.forEach(d => d.addEventListener('click', e => {
   const r = d.getBoundingClientRect();
   if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close();
 }));
+
+// Tanpa skrip, atau dengan Ctrl, tautan CV langsung membuka PDF-nya.
+$$('[data-cv]').forEach(a => a.addEventListener('click', e => { if (!e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); $('#cv').showModal(); } }));
 
 const pesut = $('#pesut');
 const lompat = () => { pesut.classList.remove('lompat'); pesut.getBoundingClientRect(); pesut.classList.add('lompat'); };

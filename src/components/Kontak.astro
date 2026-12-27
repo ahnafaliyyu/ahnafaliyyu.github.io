@@ -3,9 +3,10 @@ import Malam from './Malam.astro';
 import Pejalan from './Pejalan.astro';
 import Album from './Album.astro';
 import Tautan from './Tautan.astro';
+import Cv from './Cv.astro';
 import { kecil } from '../lib/foto.js';
-import { INK, LINE, R, person } from '../lib/gambar.js';
-import { profil, tentang, publikasi, sertifikat, tampilan } from '../lib/data.js';
+import { INK, LINE, R, person, kertas } from '../lib/gambar.js';
+import { profil, tentang, publikasi, sertifikat, tampilan, cv } from '../lib/data.js';
 
 const PIC = {
   saya: ['0 60 340 420', person({ baju: '#2f6f8f' })],
@@ -31,13 +32,17 @@ const pesut = `<g class="badan"><path d="M-104 62L-150 66L-122 86L-126 118L-88 8
     <div class="board">
       <h3>{judul.papan}</h3>
       <span class="stk">{profil.studi.map(s => <Fragment>{s}<br /></Fragment>)}</span>
-      <div class="posters">
+      <div class="papan"><div class="posters">
         {poster.map((p, i) => (
           <button style={`background:${p.warna};--r:${['3deg', '-1deg', '-4deg'][i % 3]}`} aria-haspopup="dialog">
             <b>{p.judul}</b>{muka[i] ? <img src={muka[i]} width="180" height="130" alt="" loading="lazy" decoding="async" /> : <svg viewBox={PIC[p.pic][0]} aria-hidden="true" set:html={PIC[p.pic][1]} />}<small>{p.kecil}</small>
           </button>
         ))}
-      </div>
+      </div></div>
+      {cv && <a class="papan-cv" href={cv.alamat} data-cv aria-haspopup="dialog">
+        <svg viewBox="0 0 90 116" aria-hidden="true" set:html={kertas} />
+        <span><b>{cv.judul}</b>{cv.bulan && <small>Diperbarui {cv.bulan}</small>}</span><i>Lihat CV</i>
+      </a>}
     </div>
     <div class="laut">
       <button id="pesut" aria-label="Buat pesut melompat"><svg viewBox="-160 -90 290 230" aria-hidden="true" set:html={pesut} /></button>
@@ -78,6 +83,7 @@ const pesut = `<g class="badan"><path d="M-104 62L-150 66L-122 86L-126 118L-88 8
     </div>
   </dialog>
 ))}
+{cv && <Cv />}
 
 <style is:global>
 #kontak{--air:52%;color:#fff}
@@ -134,6 +140,8 @@ dialog p+p{margin-top:10px}
 .arsip b,.arsip span{display:block}.arsip b{font-weight:500}.arsip div>span{font-size:13px;color:#5c564c}
 .arsip .kait{margin:4px 12px 0 0;font-size:14px}
 .arsip .album{flex:none;width:120px}.arsip .album a{height:84px}.arsip .album span{color:#fff;font-size:12px}
+/* Pejalan lewat di belakang papan, supaya tidak menutupi poster dan CV */
+@media(min-width:1101px){.tepi,.laut{position:static;z-index:auto}.board{z-index:4}}
 @media(max-width:1100px){
   #kontak{--air:42%}
   .tepi{grid-template-columns:1fr}

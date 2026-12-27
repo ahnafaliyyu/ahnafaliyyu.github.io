@@ -1,0 +1,43 @@
+---
+// Jendela CV: gambar halamannya dan tombol unduh. Dibuka oleh semua tautan ber-data-cv.
+// Gambarnya dibuat scripts/gambar-cv.mjs dari berkas PDF.
+import { getImage } from 'astro:assets';
+import { cv } from '../lib/data.js';
+const jumlah = Object.values(import.meta.glob('/src/cv/jumlah.json', { eager: true, import: 'default' }))[0] ?? 0;
+const berkas = import.meta.glob('/src/cv/*.png', { eager: true, import: 'default' });
+const halaman = Array.from({ length: jumlah }, (_, i) => berkas[`/src/cv/halaman-${i + 1}.png`]).filter(Boolean);
+const gambar = await Promise.all(halaman.map(src => getImage({ src, width: 1100, format: 'webp', quality: 72 })));
+---
+<dialog id="cv" aria-labelledby="judul-cv">
+  <form method="dialog"><button aria-label="Tutup">&times;</button></form>
+  <div class="gulung">
+    <h2 id="judul-cv">{cv.judul}</h2>
+    <p>{[cv.ket, cv.bulan && `Diperbarui ${cv.bulan}.`].filter(Boolean).join(' ')}</p>
+    <div class="unduh">
+      <a class="btn" href={cv.alamat} download>Unduh PDF ({cv.ukuran})</a>
+      <a class="btn" href={cv.alamat} target="_blank" rel="noopener">Buka di tab baru</a>
+    </div>
+    {gambar.map((g, i) => <a class="lembar" href={cv.alamat} target="_blank" rel="noopener"><img src={g.src} width={g.attributes.width} height={g.attributes.height} alt={`Halaman ${i + 1}, ${cv.judul}`} loading="lazy" decoding="async" /></a>)}
+  </div>
+</dialog>
+
+<style is:global>
+#cv{width:min(820px,calc(100vw - 32px))}
+.unduh{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 22px}
+.unduh .btn{margin:0}
+.unduh .btn:first-child{background:var(--ink);color:#fff}.unduh .btn:first-child:hover{background:var(--tomato);color:var(--ink)}
+.lembar{display:block;border:1px solid var(--ink);box-shadow:4px 5px 0 #0003}.lembar+.lembar{margin-top:18px}
+.lembar img{display:block;width:100%;height:auto}
+/* Kertas CV yang dijepit di bawah poster */
+.papan-cv{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px 16px;margin-top:26px;background:#fff;box-shadow:3px 5px 0 #0003;padding:10px 12px 10px 16px;position:relative;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.papan-cv::before{content:'';position:absolute;top:-8px;left:50%;width:46px;height:16px;margin-left:-23px;background:var(--ink)}
+.papan-cv svg{width:34px;height:auto}
+.papan-cv span{line-height:1.25}
+.papan-cv b{display:block;font:400 26px/1 var(--hand);text-transform:uppercase}
+.papan-cv small{font-size:12px}
+.papan-cv i{font-style:normal;font-weight:500;font-size:14px;background:var(--ink);color:#fff;min-height:44px;padding:0 16px;display:grid;align-content:center;transition:background .15s,color .15s}
+.papan-cv:hover{transform:rotate(-.6deg) scale(1.01)}.papan-cv:hover i{background:var(--tomato);color:var(--ink)}
+@media(max-width:400px){.papan-cv{gap:6px 10px;padding-left:12px}.papan-cv svg{width:28px}.papan-cv b{font-size:22px}.papan-cv i{padding:0 12px}}
+@media(max-width:359px){.papan-cv svg{display:none}.papan-cv{grid-template-columns:1fr;padding:16px 12px 12px}.papan-cv i{text-align:center}}
+@media(min-width:1800px){.papan-cv b{font-size:32px}.papan-cv small{font-size:14px}.papan-cv i{font-size:16px}}
+</style>
