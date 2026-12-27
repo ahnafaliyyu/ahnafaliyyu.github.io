@@ -80,13 +80,19 @@ const robot = `${R(-46, -78, 92, 56, '#5b6468', 'rx="10"')}${R(-34, -118, 68, 44
   .podium .rendah>div:last-child{min-height:134px}
 }
 @media(max-width:600px){
-  .skor{flex-direction:column;align-items:flex-start;gap:12px;padding:18px}
-  .skor svg{width:84px}.skor h3{font-size:44px}
+  .skor{flex-direction:column;align-items:flex-start;gap:12px;padding:18px;position:relative}
+  .skor svg{width:54px;position:absolute;right:14px;top:-26px}.skor h3{font-size:44px}
   .skor .album{width:100%}.skor .album a{height:180px}
   .podium .album{width:66px;top:24px}.podium .album a{height:66px}
   .podium{flex-wrap:wrap;gap:14px 8px;margin-inline:0;padding-inline:0}
   .podium li:nth-child(n){margin-inline:0}
   .podium li{width:calc(50% - 4px)}.podium svg{width:96px}
   #juara .walker{display:none}
+}
+@media(max-height:500px){.skor{margin-top:10px;padding:14px 20px}.skor svg{width:90px}#juara .walker{bottom:90px}}
+@media(min-width:1800px){
+  .skor{width:900px;margin-top:-100px;padding:28px 36px}.skor svg{width:150px}.skor h3{font-size:68px}.skor h4{font-size:32px}
+  .podium li{width:270px}.podium svg{width:176px}.podium li>div:last-child{font-size:15px;min-height:150px;padding-block:16px}.podium b{font-size:16px}.podium h3{font-size:36px}
+  .bot{width:200px}
 }
 </style>

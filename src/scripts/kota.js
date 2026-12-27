@@ -83,6 +83,25 @@ addEventListener('scroll', minta, { passive: true });
 addEventListener('resize', minta);
 waktu();
 
+/* ---------- Tombol geser: tampil hanya bila deretnya lebih lebar dari layar ---------- */
+const geser = (deret, induk) => {
+  const alat = document.createElement('div');
+  alat.className = 'geser';
+  alat.innerHTML = '<button aria-label="Geser ke kiri">&lsaquo;</button><button aria-label="Geser ke kanan">&rsaquo;</button>';
+  induk.append(alat);
+  const kini = () => deret.find(d => !d.hidden);
+  const segar = () => {
+    const d = kini(), sisa = d.scrollWidth - d.clientWidth;
+    alat.hidden = sisa < 60 || getComputedStyle(d).overflowX === 'visible';
+    [d.scrollLeft < 8, d.scrollLeft > sisa - 8].forEach((habis, i) => alat.children[i].setAttribute('aria-disabled', habis));
+  };
+  alat.addEventListener('click', e => { const i = nomor(e, alat), d = kini(); if (i >= 0) d.scrollBy({ left: (i ? .75 : -.75) * d.clientWidth, behavior: calm ? 'auto' : 'smooth' }); });
+  const ukur = new ResizeObserver(segar);
+  deret.forEach(d => { d.addEventListener('scroll', segar, { passive: true }); ukur.observe(d); });
+};
+adegan.forEach(s => { const d = $$(':scope>.deret', s); if (d.length) geser(d, s); });
+geser([$('.posters')], $('.board'));
+
 /* ---------- Karya ---------- */
 const arah = $('.arah'), deret = $$('.ruko'), resep = $$('.resep article');
 // Foto di dalam SVG baru diunduh saat adegannya dekat dan barisnya tampil.
@@ -93,17 +112,50 @@ const pilih = (c, i) => {
   tekan([...arah.children], c);
   deret.forEach((d, k) => { d.hidden = k !== c; });
   muat(deret[c]);
-  tekan([...deret[c].children], i);
+  [...deret[c].children].forEach((b, k) => k === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
   resep.forEach(a => { a.hidden = a.dataset.k !== `${c},${i}`; });
 };
 arah.addEventListener('click', e => { const c = nomor(e, arah); if (c >= 0) { pilih(c, 0); deret[c].scrollLeft = 0; } });
-deret.forEach((d, c) => d.addEventListener('click', e => {
-  const i = nomor(e, d);
-  if (i < 0) return;
+/* ---------- Masuk ke toko: pintu terbuka, layar mendekat, lalu bagian dalamnya tampak ---------- */
+const toko = $('#toko'), jalanKarya = $('#karya');
+let pulang = null;
+const masuk = (c, i, asal) => {
+  if (toko.open) return;
   pilih(c, i);
-  const r = d.children[i].getBoundingClientRect();
-  jalan[1](r.left + r.width * .7);
-}));
+  pulang = asal;
+  const b = deret[c].children[i], cetakan = $(`template[data-toko="${c},${i}"]`), r = b.getBoundingClientRect(), s = jalanKarya.getBoundingClientRect();
+  // Letak pintu di dalam gambar ruko, dijaga tetap di dalam layar.
+  const x = jepit(r.left + r.width * .78, 20, innerWidth - 20), y = jepit(r.top + r.height * .78, 80, innerHeight - 20);
+  $('.isi-toko').replaceChildren(cetakan.content.cloneNode(true));
+  toko.style.cssText = `--w:${cetakan.dataset.warna};--x:${x}px;--y:${y}px`;
+  // Dibuka sejak awal tetapi baru terlihat setelah pintu terbuka, supaya isinya sudah siap saat layar mendekat.
+  toko.showModal();
+  $('.ruang').scrollTop = 0;
+  if (calm) return;
+  jalan[1](x);
+  b.classList.add('buka');
+  jalanKarya.style.transformOrigin = `${x - s.left}px ${y - s.top}px`;
+  setTimeout(() => toko.open && !toko.classList.contains('tutup') && jalanKarya.classList.add('dekat'), 260);
+};
+const keluar = () => {
+  if (calm) return toko.close();
+  if (toko.classList.contains('tutup')) return;
+  toko.classList.add('tutup');
+  jalanKarya.classList.remove('dekat');
+  setTimeout(() => toko.close(), 400);
+};
+// Kota di belakang tidak ikut tergulir ketika isi toko sudah muat di layar.
+toko.addEventListener('wheel', e => { const r = $('.ruang'); if (r.scrollHeight <= r.clientHeight) e.preventDefault(); }, { passive: false });
+$('.keluar').addEventListener('click', keluar);
+toko.addEventListener('cancel', e => { e.preventDefault(); keluar(); });
+toko.addEventListener('close', () => {
+  toko.classList.remove('tutup');
+  jalanKarya.classList.remove('dekat');
+  $$('.buka').forEach(b => b.classList.remove('buka'));
+  pulang?.focus({ preventScroll: true });
+});
+deret.forEach((d, c) => d.addEventListener('click', e => { const i = nomor(e, d); if (i >= 0) masuk(c, i, d.children[i]); }));
+$('.resep').addEventListener('click', e => { const b = e.target.closest('.masuk-toko'); if (b) masuk(...b.dataset.tokoKe.split(',').map(Number), b); });
 $('[data-pick]')?.addEventListener('click', e => pilih(...e.currentTarget.dataset.pick.split(',').map(Number)));
 
 /* ---------- Halte: bisa diseret, bus berangkat ke Sangkima ---------- */
@@ -128,7 +180,7 @@ kartu.addEventListener('pointerover', e => sorot(e.target.closest('.card')?.data
 kartu.addEventListener('pointerleave', () => sorot());
 
 /* ---------- Dermaga ---------- */
-const papan = $('.posters'), dialog = $$('dialog:not(#lihat)');
+const papan = $('.posters'), dialog = $$('dialog:not(#lihat,#toko)');
 papan.addEventListener('click', e => dialog[nomor(e, papan)]?.showModal());
 dialog.forEach(d => d.addEventListener('click', e => {
   if (e.target !== d) return;

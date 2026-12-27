@@ -18,7 +18,10 @@ import { riwayat, tampilan } from '../lib/data.js';
 <style is:global>
 #riwayat{--air:270px;color:#fff}
 #riwayat::before{background:linear-gradient(#6b6f86 0 36px,#4d5168 36px 44px,transparent 44px),repeating-linear-gradient(90deg,transparent 0 24px,#8a8fa8 24px 88px,transparent 88px 124px) 0 76px/100% 7px no-repeat,#22293a}
+/* Alas sewarna langit supaya judul tetap terbaca saat lampu kota ada di belakangnya */
+#riwayat>h2,#riwayat>p{align-self:flex-start;background:#18223f;box-shadow:0 0 0 7px #18223f}
 #riwayat>p{color:#d5deec;margin-top:8px}
+#riwayat .walker{width:96px;margin-left:-48px;z-index:1} /* muat di bawah papan lampu */
 #lampu{list-style:none;gap:16px;margin-bottom:-20px;padding-block:40px 0}
 #lampu li{flex:1 0 196px;display:flex;flex-direction:column;align-items:center;color:var(--ink)}
 #lampu li::before{content:'';flex:none;width:42px;height:42px;border-radius:50%;background:#7b83a3;transition:background .4s,box-shadow .4s}
@@ -34,4 +37,6 @@ import { riwayat, tampilan } from '../lib/data.js';
 #lampu .kait{display:table;margin:4px 0 0}
 #lampu .kartu>span{background:var(--ink);color:#fff;padding:6px 12px}
 @media(max-width:600px){#lampu li{flex-basis:216px}}
+@media(max-height:500px){#riwayat .walker{width:68px;margin-left:-34px}#lampu{padding-top:22px}#lampu li::before{width:30px;height:30px}#lampu li>i:last-child{height:56px}#lampu p{min-height:72px}}
+@media(min-width:1800px){#lampu .kartu{font-size:15px}#lampu b{font-size:17px}#lampu li::before{width:54px;height:54px}}
 </style>

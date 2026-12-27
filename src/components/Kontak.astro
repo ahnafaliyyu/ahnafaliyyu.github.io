@@ -45,7 +45,7 @@ const pesut = `<g class="badan"><path d="M-104 62L-150 66L-122 86L-126 118L-88 8
         <h3>{judul.kapal}</h3>
         <div class="kabin">
           <p>{profil.lokasi}. {profil.status}</p>
-          <div class="boxes" style={`--n:${Math.max(1, Math.min(2, profil.tautan.length))}`}>
+          <div class="boxes">
             <a href={`mailto:${profil.email}`}><span>{profil.email}</span><b>Kirim email</b></a>
             {profil.tautan.map(t => <a href={t.url} target="_blank" rel="noopener"><span>{t.teks}</span><b>{t.tombol}</b></a>)}
           </div>
@@ -81,6 +81,7 @@ const pesut = `<g class="badan"><path d="M-104 62L-150 66L-122 86L-126 118L-88 8
 
 <style is:global>
 #kontak{--air:52%;color:#fff}
+#kontak>h2{align-self:flex-start;background:#121a33;box-shadow:0 0 0 7px #121a33}
 #kontak::before{background:linear-gradient(#a85f42 0 12px,transparent 12px),repeating-linear-gradient(90deg,#5d2f20 0 5px,#7c4430 5px 92px)}
 .tepi{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(24px,4vw,60px);margin-top:auto;align-items:end}
 .board{position:relative;background:#c4945f;border:8px solid var(--ink);margin:20px 0 74px;padding:24px clamp(14px,2vw,28px) 28px;color:var(--ink)}
@@ -89,14 +90,14 @@ const pesut = `<g class="badan"><path d="M-104 62L-150 66L-122 86L-126 118L-88 8
 .board h3{display:inline-block;background:var(--ink);color:#fff;font:30px/1 var(--hand);text-transform:uppercase;padding:11px 16px 8px;transform:rotate(-2deg)}
 .stk{position:absolute;top:20px;right:3%;background:var(--cream);padding:10px 16px 8px;text-align:center;font:20px/1.15 var(--hand);text-transform:uppercase;transform:rotate(3deg)}
 .posters{display:grid;grid-template-columns:repeat(3,minmax(0,200px));justify-content:center;gap:clamp(12px,1.6vw,24px);margin-top:22px}
-.posters button{display:flex;flex-direction:column;aspect-ratio:3/4;text-align:left;padding:26px 14px 14px;position:relative;box-shadow:3px 5px 0 #0003;transition:opacity .3s,transform .3s cubic-bezier(.3,1.6,.5,1);transform:rotate(var(--r))}
+.posters button{display:flex;flex-direction:column;text-align:left;padding:26px 14px 14px;position:relative;box-shadow:3px 5px 0 #0003;transition:opacity .3s,transform .3s cubic-bezier(.3,1.6,.5,1);transform:rotate(var(--r))}
 .posters button::before{content:'';position:absolute;top:9px;left:50%;width:13px;height:13px;border-radius:50%;background:var(--ink)}
-.posters b{font:400 clamp(26px,2.4vw,34px)/.95 var(--hand);text-transform:uppercase}
-.posters svg{flex:1;min-height:0;width:80%;margin:8px 0 0 auto}
-.posters img{flex:1;min-height:0;width:100%;object-fit:cover;object-position:50% 30%;margin:8px 0;border:4px solid #fff}
+.posters b{font:400 clamp(23px,1.75vw,34px)/.95 var(--hand);text-transform:uppercase}
+.posters svg{flex:1;min-height:90px;width:80%;margin:8px 0 0 auto}
+.posters img{width:100%;height:auto;aspect-ratio:18/13;object-fit:cover;margin:8px 0;border:4px solid #fff}
 .galeri{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:20px}
 .galeri a{height:110px}
-.posters small{font-size:12px;background:#fff;padding:6px}
+.posters small{font-size:12px;background:#fff;padding:6px;margin-top:auto}
 .posters:has(button:hover) button:not(:hover){opacity:.5}
 .posters button:hover{transform:rotate(var(--r)) scale(1.04)}
 .laut{display:flex;flex-direction:column;margin-bottom:-14px}
@@ -114,10 +115,11 @@ const pesut = `<g class="badan"><path d="M-104 62L-150 66L-122 86L-126 118L-88 8
 .kapal h3{display:inline-block;background:var(--ink);color:#fff;font:38px/1 var(--hand);text-transform:uppercase;padding:12px 40px 8px}
 .kabin{margin:0 7%;background:var(--cream);border-top:18px solid var(--sea);padding:14px}
 .kabin p{font-size:14px;margin-bottom:12px}
-.boxes{display:grid;grid-template-columns:1.35fr repeat(var(--n),1fr);gap:10px;font-size:13px}
-.boxes a{border:1px solid var(--ink);display:flex;flex-direction:column}
-.boxes a>*{display:block;padding:11px 6px;transition:background .15s,color .15s;overflow-wrap:anywhere}
-.boxes span{background:#fff;flex:1;display:grid;place-content:center}
+/* Satu baris per kontak: alamat di kiri, tombol di kanan */
+.boxes{display:grid;gap:8px;font-size:13px}
+.boxes a{border:1px solid var(--ink);display:grid;grid-template-columns:1fr 9.6em;min-height:44px}
+.boxes a>*{display:grid;align-content:center;padding:4px 8px;transition:background .15s,color .15s;overflow-wrap:anywhere}
+.boxes span{background:#fff;text-align:left;padding-left:12px}
 .boxes b{font-weight:500;background:var(--ink);color:#fff}
 .boxes a:hover b{background:#fff;color:var(--ink)}
 .boxes a:hover span{background:var(--ink);color:#fff}
@@ -136,6 +138,7 @@ dialog p+p{margin-top:10px}
   #kontak{--air:42%}
   .tepi{grid-template-columns:1fr}
   .board{margin-bottom:0}
+  #pesut{width:210px;margin-bottom:-34px}
   .board::before,.board::after{height:0}
 }
 @media(max-width:600px){
@@ -143,8 +146,12 @@ dialog p+p{margin-top:10px}
   .stk{position:static;display:block;width:max-content;margin:12px 0 0 auto}
   .posters{display:flex;justify-content:flex-start;overflow-x:auto;scrollbar-width:none;margin-inline:-14px;padding:20px 24px;scroll-snap-type:x proximity}
   .posters button{flex:none;width:210px;scroll-snap-align:center}
-  .posters b{font-size:36px}
-  .kabin{margin:0 3%}
-  .boxes{grid-template-columns:1fr}
+  .posters b{font-size:30px}
+  #kontak .ulang{right:auto;left:var(--px)}
+  .board .geser{justify-content:flex-end}
+  .kapal h3{font-size:34px;padding-inline:26px}
+  .kabin{margin:0 3%;padding-inline:10px}
 }
+@media(max-width:359px){.boxes a{grid-template-columns:1fr}.boxes span{text-align:center;min-height:38px}.boxes b{min-height:38px}}
+@media(min-width:1800px){.posters{grid-template-columns:repeat(3,minmax(0,250px))}.posters small{font-size:14px}.board h3{font-size:38px}.stk{font-size:25px}.kabin p{font-size:16px}.boxes{font-size:15px}.boxes a{min-height:52px}}
 </style>

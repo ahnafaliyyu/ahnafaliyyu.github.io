@@ -4,7 +4,7 @@ import { INK, R, T, at, mid, esc, person, pal, CUP, LEAF, POT, ESP } from '../li
 import { profil, kategori, tampilan } from '../lib/data.js';
 
 const catatan = (x, y, t) => `<text class="note" x="${x}" y="${y}" font-size="30" fill="#fff" stroke="${INK}" stroke-width="7" paint-order="stroke" text-anchor="middle">${t.toUpperCase()}</text>`;
-const tuju = (href, label, jeda, gambar, extra = '', data = '') => `<a href="${href}" class="hot" ${data} aria-label="${label}"><g class="glow" style="--d:${jeda}s"><g class="ol">${gambar}</g></g>${gambar}${extra}</a>`;
+const tuju = (href, label, jeda, gambar, extra = '', data = '') => `<a href="${href}" class="hot" style="--d:${jeda}s" ${data} aria-label="${label}"><g class="glow"><g class="ol">${gambar}</g></g>${gambar}${extra}</a>`;
 
 // Monitor membuka karya bergambar koran, bila ada.
 const pilihan = kategori.flatMap((k, c) => k.karya.map((p, i) => p.gambar === 'berita' ? `${c},${i}` : '')).find(Boolean);
@@ -35,7 +35,7 @@ const gedung = `<defs><clipPath id="jendela">${R(400, 422, 640, 226)}</clipPath>
 
 <style is:global>
 #lab{padding-top:0}
-.gedung{margin-top:auto;align-self:center;height:max(360px,min(100svh - var(--h) - var(--road) - 12px,125vw));aspect-ratio:1160/694;flex:none}
+.gedung{margin-top:auto;align-self:center;height:max(330px,min(100svh - var(--h) - var(--road) - 12px,112vw));aspect-ratio:1160/694;flex:none}
 .gedung svg{width:100%;height:100%;overflow:visible}
 /* salinan bentuk yang diputihkan = garis tepi stiker */
 .ol *{stroke:#fff!important;fill:#fff!important;stroke-width:16;stroke-linejoin:round;stroke-linecap:round}
@@ -48,5 +48,9 @@ const gedung = `<defs><clipPath id="jendela">${R(400, 422, 640, 226)}</clipPath>
 .live .hot:is(:hover,:focus-visible) .glow{animation:none;opacity:1}
 .hot:is(:hover,:focus-visible) .note{opacity:1}
 .turun{display:none}
-@media(max-width:900px){.turun{display:block}}
+@media(max-width:900px){.turun{display:flex}}
+/* Tanpa kursor, nama tiap benda muncul bergantian bersama kilaunya */
+@media(hover:none){.live .note{animation:glow 11.5s cubic-bezier(.05,.6,.3,.3) var(--d) infinite}}
+@media(max-height:500px) and (min-width:560px){.turun{display:none}}
+@media(max-height:500px){.gedung{height:300px;margin-bottom:-36px}}
 </style>

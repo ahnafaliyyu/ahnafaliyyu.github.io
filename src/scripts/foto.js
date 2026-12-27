@@ -23,6 +23,9 @@ document.addEventListener('click', e => {
 });
 lihat.addEventListener('click', e => { const b = e.target.closest('.ganti'); if (b) tampil(ke + +b.dataset.ke); });
 lihat.addEventListener('keydown', e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) tampil(ke + d); });
+let sentuh = 0;
+lihat.addEventListener('touchstart', e => { sentuh = e.touches.length === 1 ? e.touches[0].clientX : 0; }, { passive: true });
+lihat.addEventListener('touchend', e => { const d = e.changedTouches[0].clientX - sentuh; if (sentuh && isi.length > 1 && Math.abs(d) > 50) tampil(ke + (d < 0 ? 1 : -1)); });
 lihat.addEventListener('close', () => besar.removeAttribute('src'));
 lihat.addEventListener('click', e => {
   const r = lihat.getBoundingClientRect();

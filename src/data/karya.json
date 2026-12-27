@@ -10,6 +10,11 @@
         "url": "https://updatedok.my.id/"
       }
     ],
+    "pajangan": [],
+    "piagam": [
+      "Harapan II, UMS Health Innovation Hackathon 2026",
+      "6 tim terbaik dari 50 proposal"
+    ],
     "foto": [],
     "ruko": "Klinik UpdateDok",
     "warna": "#2b7a74",
@@ -32,6 +37,15 @@
         "url": "https://github.com/ahnafaliyyu/basic_rag"
       }
     ],
+    "pajangan": [
+      {
+        "gambar": "/src/foto/sertifikat-python.jpg",
+        "ket": "Python Fundamentals for Beginners, Great Learning"
+      }
+    ],
+    "piagam": [
+      "LLM lokal"
+    ],
     "foto": [],
     "ruko": "Pustaka Mini RAG",
     "warna": "#b04a2f",
@@ -46,6 +60,15 @@
       "NLP"
     ],
     "tautan": [],
+    "pajangan": [
+      {
+        "gambar": "/src/foto/sertifikat-machine-learning.jpg",
+        "ket": "Belajar Machine Learning untuk Pemula, Dicoding"
+      }
+    ],
+    "piagam": [
+      "Berita berbahasa Indonesia"
+    ],
     "foto": [],
     "ruko": "Kios Berita",
     "warna": "#2f6f8f",
@@ -60,6 +83,17 @@
       "TinyML"
     ],
     "tautan": [],
+    "pajangan": [
+      {
+        "gambar": "/src/foto/panel-penyiraman.jpg",
+        "ket": "Panel ESP32-S3 untuk penyiraman otomatis di Desa Sangkima"
+      },
+      {
+        "gambar": "/src/foto/sertifikat-machine-learning.jpg",
+        "ket": "Belajar Machine Learning untuk Pemula, Dicoding"
+      }
+    ],
+    "piagam": [],
     "foto": [],
     "ruko": "Bengkel TinyML",
     "warna": "#a8651a",
@@ -75,6 +109,11 @@
       "AI"
     ],
     "tautan": [],
+    "pajangan": [],
+    "piagam": [
+      "Penulis pertama",
+      "IJODAS, Sinta 2, 2026"
+    ],
     "foto": [],
     "ruko": "Bursa AHP-TOPSIS",
     "warna": "#27436b",
@@ -93,6 +132,15 @@
         "url": "https://doi.org/10.1109/ICITRI71999.2026.11751222"
       }
     ],
+    "pajangan": [
+      {
+        "gambar": "/src/foto/presenter-icitri-2026.jpg",
+        "ket": "Sertifikat presenter ICITRI 2026"
+      }
+    ],
+    "piagam": [
+      "ICITRI IEEE 2026"
+    ],
     "foto": [],
     "ruko": "Depo Daur Ulang",
     "warna": "#3d7a56",
@@ -107,6 +155,25 @@
       "ERD"
     ],
     "tautan": [],
+    "pajangan": [
+      {
+        "gambar": "/src/foto/asisten-basis-data.jpg",
+        "ket": "Asisten praktikum Basis Data"
+      },
+      {
+        "gambar": "/src/foto/sertifikat-sql-logika.jpg",
+        "ket": "Memanfaatkan Operator Logika di SQL, DQLab"
+      },
+      {
+        "gambar": "/src/foto/sertifikat-sql-tanggal.jpg",
+        "ket": "Mengolah Data Tanggal dan Jam Dasar dengan MySQL, DQLab"
+      },
+      {
+        "gambar": "/src/foto/sertifikat-sql-regex.jpg",
+        "ket": "Mengolah Data Teks Unstructured dengan REGEX pada SQL, DQLab"
+      }
+    ],
+    "piagam": [],
     "foto": [],
     "ruko": "Gudang Basis Data",
     "warna": "#6a4c93",
@@ -120,6 +187,13 @@
       "C++"
     ],
     "tautan": [],
+    "pajangan": [
+      {
+        "gambar": "/src/foto/asisten-struktur-data.jpg",
+        "ket": "Asisten praktikum Struktur Data"
+      }
+    ],
+    "piagam": [],
     "foto": [],
     "ruko": "Kebun Struktur Data",
     "warna": "#a33e58",
@@ -135,6 +209,13 @@
       "OOP"
     ],
     "tautan": [],
+    "pajangan": [
+      {
+        "gambar": "/src/foto/asisten-algoritma-lanjut.jpg",
+        "ket": "Asisten praktikum Algoritma dan Pemrograman Lanjut"
+      }
+    ],
+    "piagam": [],
     "foto": [],
     "ruko": "Arena Algoritma",
     "warna": "#3f5fb0",
@@ -148,6 +229,17 @@
       "Python"
     ],
     "tautan": [],
+    "pajangan": [
+      {
+        "gambar": "/src/foto/asisten-algoritma-dasar.jpg",
+        "ket": "Asisten praktikum Algoritma dan Pemrograman Dasar"
+      },
+      {
+        "gambar": "/src/foto/sertifikat-python.jpg",
+        "ket": "Python Fundamentals for Beginners, Great Learning"
+      }
+    ],
+    "piagam": [],
     "foto": [],
     "ruko": "Warung Python",
     "warna": "#2b7a74",

@@ -3,11 +3,13 @@
 @layer dasar{
 :root{
   --ink:#1b1a19;--bar:#1f2a30;--cream:#fff1d0;--tomato:#f0603f;--mustard:#f2c14e;--sea:#2f6f8f;--navy:#27436b;
-  --h:57px;--road:140px;--px:max(20px,4.2vw);--jeda:cubic-bezier(.3,1.8,.5,1);
+  --h:57px;--road:140px;
+  --px:max(20px,4.2vw,(100vw - 1720px)/2); /* tepi kiri-kanan; di monitor lebar isi berhenti di 1720px */
+ --jeda:cubic-bezier(.3,1.8,.5,1);
   --sarung:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='24'%3E%3Cpath d='M0 0H48V24H0Z' fill='%238e2f2a'/%3E%3Cpath d='M0 0H14V24H0Z' fill='%231b1a19' opacity='.75'/%3E%3Cpath d='M0 0H48V7H0Z' fill='%231b1a19' opacity='.55'/%3E%3Cpath d='M30 0V24M0 16H48' stroke='%23f2c14e' stroke-width='2'/%3E%3C/svg%3E");
 }
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:var(--h)}
+html{scroll-behavior:smooth;scroll-padding-top:var(--h);-webkit-text-size-adjust:100%}
 body{margin:0;background:#f8dcc0;color:var(--ink);font:15px/1.5 var(--mono);overflow-x:clip}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
@@ -17,7 +19,10 @@ h2{font:400 clamp(32px,3.2vw,44px)/1 var(--hand);text-transform:uppercase;white-
 svg{display:block}
 svg text{font-family:var(--hand)}svg .m{font-family:var(--mono)}
 [hidden]{display:none!important}
+main{overflow-x:clip}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.lompat-isi{position:fixed;z-index:60;left:12px;top:-80px;background:var(--mustard);padding:12px 16px}
+.lompat-isi:focus{top:6px}
 
 /* Kerangka adegan: isi di atas, jalan dan kain sarung di bawah */
 .sc{position:relative;min-height:calc(100svh - var(--h));padding:clamp(20px,4vh,40px) var(--px) var(--road);display:flex;flex-direction:column;overflow:clip}
@@ -26,6 +31,12 @@ svg text{font-family:var(--hand)}svg .m{font-family:var(--mono)}
 .sc::after{content:'';position:absolute;inset:auto 0 0;height:24px;z-index:4;background:var(--sarung)}
 .deret{display:flex;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;margin:auto calc(var(--px)*-1) 0;padding-inline:var(--px)}
 .deret::-webkit-scrollbar{display:none}
+/* Tombol geser; dibuat kota.js dan hanya tampil bila deretnya lebih lebar dari layar */
+.sc>.geser{position:absolute;right:var(--px);bottom:36px;z-index:5}
+.geser{display:flex;gap:6px}
+.geser button{width:48px;height:44px;background:var(--cream);color:var(--ink);font-size:26px;line-height:1;transition:background .15s}
+.geser button:hover{background:var(--mustard)}
+.geser [aria-disabled=true]{background:#a9a69d;color:#6b675f;cursor:default}
 
 /* Gedung di kejauhan */
 .jauh{position:absolute;z-index:0;bottom:var(--road);left:50%;width:max(100%,1100px);translate:-50% 0;pointer-events:none}
@@ -51,7 +62,7 @@ svg text{font-family:var(--hand)}svg .m{font-family:var(--mono)}
 .go .kaki+.kaki{animation-direction:alternate-reverse}
 @keyframes langkah{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
 
-.ulang{position:absolute;z-index:4;right:var(--px);bottom:40px;background:var(--cream);color:var(--ink);padding:9px 16px;font-weight:500;font-size:14px}
+.ulang{position:absolute;z-index:4;right:var(--px);bottom:40px;background:var(--cream);color:var(--ink);padding:0 16px;min-height:44px;display:flex;align-items:center;font-weight:500;font-size:14px}
 .ulang:hover{background:var(--mustard)}
 
 /* Jendela dan tautan kecil */
@@ -60,12 +71,23 @@ dialog[open]{animation:show .15s cubic-bezier(.16,1,.3,1)}
 @keyframes show{from{opacity:0;transform:translateY(2%) scale(.96)}}
 dialog::backdrop{background:#ffffffa6}
 dialog button{position:absolute;right:-1px;bottom:100%;width:44px;height:44px;background:var(--ink);color:#fff;font-size:26px}
-.btn{display:inline-block;margin:10px 12px 0 0;padding:8px 14px;background:var(--cream);color:var(--ink);transition:background .15s}
+.btn{display:inline-flex;align-items:center;min-height:44px;margin:10px 12px 0 0;padding:4px 14px;background:var(--cream);color:var(--ink);transition:background .15s}
 .btn:hover{background:var(--tomato)}
-.kait{display:inline-block;border-bottom:1px dotted}
+.kait{display:inline-block;text-decoration:underline dotted 1px;text-underline-offset:5px}
 .kait:hover{color:#b23a1e}
 
+@media(pointer:coarse){.kait{padding-block:11px}}
+@media(max-width:900px){html:has(.open,dialog[open]){overflow:hidden}}
 @media(max-width:600px){.walker{width:96px;margin-left:-48px}}
+/* Ponsel miring: layar pendek, jadi jalan, kepala, dan judul dipadatkan */
+@media(max-height:500px){
+  :root{--h:48px;--road:110px}
+  .sc{padding-top:14px}
+  h2{font-size:30px;white-space:normal}
+  .walker{width:80px;margin-left:-40px;bottom:26px}
+  .sc>.geser,.ulang{bottom:30px}
+}
+@media(min-width:1800px){body{font-size:17px}h2{font-size:56px}.walker{width:150px;margin-left:-75px}.ulang{font-size:16px}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,::before,::after{animation:none!important;transition:none!important}

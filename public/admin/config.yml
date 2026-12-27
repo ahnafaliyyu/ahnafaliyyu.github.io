@@ -102,6 +102,19 @@ collections:
       - include: album
       - include: tautan
       - { name: bahan, label: Teknologi, label_singular: Teknologi, widget: list, required: false, field: { name: isi, label: Teknologi } }
+      - name: pajangan
+        label: Pajangan di dalam toko
+        widget: image
+        multiple: true
+        required: false
+        max: 12
+        choose_url: false
+        accept: image/jpeg,image/png,image/webp,image/avif
+        hint: 'Sertifikat atau foto terkait. Digantung di dinding saat pengunjung masuk ke toko, bersama foto di atas'
+        fields:
+          - { name: gambar, property: src, label: Foto }
+          - { name: ket, property: caption, label: Keterangan foto }
+      - { name: piagam, label: Piagam bertulisan, label_singular: Piagam, widget: list, required: false, max: 6, hint: 'Tulisan pendek berbingkai di dinding toko, misalnya nama juara atau jurnal', field: { name: isi, label: Tulisan } }
       - { name: ruko, label: Nama ruko, required: false, maxlength: 24, hint: 'Tulisan di papan toko. Kosong berarti memakai nama karya' }
       - { name: warna, label: Warna ruko, widget: color, default: '#2f6f8f', hint: 'Pilih warna gelap supaya kusen terlihat' }
       - { name: gambar, label: Gambar etalase, widget: select, default: kode, hint: 'Dipakai bila belum ada foto', options: [ { label: Kode program, value: kode }, { label: Jadwal rumah sakit, value: dok }, { label: Dokumen, value: rag }, { label: Koran, value: berita }, { label: Papan ESP32, value: tinyml }, { label: Grafik jurnal, value: jurnal }, { label: Tempat sampah, value: sampah }, { label: Tabel basis data, value: erd }, { label: Pohon data, value: pohon }, { label: Grafik batang, value: urut } ] }

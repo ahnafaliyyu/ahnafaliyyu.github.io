@@ -11,7 +11,7 @@ const gantung = (x, t, isi) => isi.length ? `<g data-album>${isi.map((f, i) => `
 // Halte melebar mengikuti jumlah peran.
 const lebar = 66 + peran.length * 139, kotak = Math.max(1530, lebar + 630);
 const halte = `${R(60, 316, lebar, 26, INK)}${R(60, 342, lebar, 12, '#f0603f')}${[72, 44 + lebar].map(x => R(x, 354, 12, 412, INK)).join('')}${R(96, 400, lebar - 64, 250, '#dff3f5', 'opacity=".45"')}
-  ${R(lebar / 2 - 40, 262, 200, 54, '#2f6f8f')}${mid(lebar / 2 + 60, 299, 'Halte peran', 32, '#fff')}
+  ${R(96, 262, 200, 54, '#2f6f8f')}${mid(196, 299, 'Halte peran', 32, '#fff')}
   ${peran.map((t, i) => {
     const x = 162 + i * 139, [a, ...b] = t.label.split(' ');
     const papan = `<path d="M${x} 340V372" stroke="${INK}" stroke-width="3"/>${R(x - 64, 372, 128, 58, '#fff1d0', `class="papan" ${LINE}`)}${mid(x, 397, a, 21)}${mid(x, 420, b.join(' '), Math.min(21, 250 / Math.max(1, b.join(' ').length)))}`;
@@ -32,6 +32,8 @@ const halte = `${R(60, 316, lebar, 26, INK)}${R(60, 342, lebar, 12, '#f0603f')}$
 #halte{margin-bottom:-88px;z-index:3;cursor:grab;user-select:none}
 #halte.drag{cursor:grabbing}
 #halte svg{flex:none;width:calc(max(100%,1180px)*var(--k));height:auto;margin:auto 0 0}
+@media(max-width:600px){#halte svg{width:calc(max(1180px,min(1400px,(100svh - 300px)*2.5))*var(--k))}}
+@media(max-height:500px){#halte{margin-top:0}#halte svg{width:calc(max(100%,960px)*var(--k))}}
 .antre{transition:transform .35s var(--jeda)}
 .antre:hover{transform:translateY(-14px)}
 .antre .papan{transition:fill .2s}
