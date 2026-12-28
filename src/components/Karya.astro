@@ -15,7 +15,8 @@ const etalase = new Map(await Promise.all(kategori.flatMap(k => k.karya).map(asy
 const dinding = new Map(await Promise.all(kategori.flatMap(k => k.karya).map(async p => [p, await album([...p.foto, ...p.pajangan], 240, 170, true)])));
 // Demo yang bisa dicoba di dalam toko. Alatnya dibuat scripts/demo/demo.js saat pengunjung masuk.
 const DEMO = {
-  urut: ['Adu cepat pengurutan', 'Empat algoritma mengurutkan 24 batang yang sama. Satu langkah berarti satu perbandingan atau satu pemindahan.']
+  urut: ['Adu cepat pengurutan', 'Empat algoritma mengurutkan 24 batang yang sama. Satu langkah berarti satu perbandingan atau satu pemindahan.'],
+  pohon: ['Kebun pohon biner', 'Tiap buah adalah satu angka. Karena letaknya teratur, mencari satu angka cukup mengikuti satu dahan.']
 };
 const KOTAK = ['#f2c14e', '#7fb3a6', '#f3a9b5', '#fff1d0', '#e58b5f'];
 

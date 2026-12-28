@@ -49,3 +49,32 @@ export const DATA = {
   'Hampir urut': (n, geser = 3) => { const a = Array.from({ length: n }, (_, i) => i + 1); for (let k = 0; k < geser; k++) { const i = Math.floor(Math.random() * (n - 1)); tukar(a, i, i + 1); } return a; },
   Terbalik: n => Array.from({ length: n }, (_, i) => n - i)
 };
+
+/* ---------- Pohon pencarian biner. Simpul: { v, kiri, kanan } ---------- */
+// Jalur yang dilewati saat mencari v; simpul terakhir adalah v itu sendiri bila ada.
+export const telusuri = (akar, v) => {
+  const jalur = [];
+  for (let s = akar; s; s = v < s.v ? s.kiri : s.kanan) { jalur.push(s); if (s.v === v) break; }
+  return jalur;
+};
+export const tanam = (akar, v) => {
+  const baru = { v, kiri: null, kanan: null }, induk = telusuri(akar, v).at(-1);
+  if (!induk) return baru;
+  if (induk.v !== v) induk[v < induk.v ? 'kiri' : 'kanan'] = baru;
+  return akar;
+};
+export const cabut = (s, v) => {
+  if (!s) return null;
+  if (v < s.v) s.kiri = cabut(s.kiri, v);
+  else if (v > s.v) s.kanan = cabut(s.kanan, v);
+  else if (!s.kiri || !s.kanan) return s.kiri || s.kanan;
+  else { let g = s.kanan; while (g.kiri) g = g.kiri; s.v = g.v; s.kanan = cabut(s.kanan, g.v); }
+  return s;
+};
+export const berurutan = s => s ? [...berurutan(s.kiri), s.v, ...berurutan(s.kanan)] : [];
+export const tinggi = s => s ? 1 + Math.max(tinggi(s.kiri), tinggi(s.kanan)) : 0;
+export const seimbang = v => {
+  if (!v.length) return null;
+  const m = v.length >> 1;
+  return { v: v[m], kiri: seimbang(v.slice(0, m)), kanan: seimbang(v.slice(m + 1)) };
+};

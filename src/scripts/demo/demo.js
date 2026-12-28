@@ -1,6 +1,6 @@
 // Demo yang bisa dicoba di dalam toko. Baru diunduh kota.js saat pengunjung masuk ke toko yang punya demo.
 import './demo.css';
-import { URUT, DATA } from './hitung.js';
+import { URUT, DATA, telusuri, tanam, cabut, berurutan, tinggi, seimbang } from './hitung.js';
 
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
 // Memanggil f tiap bingkai sampai f mengembalikan false atau pengunjung keluar dari toko.
@@ -66,5 +66,98 @@ const urut = el => {
   siap();
 };
 
-const DEMO = { urut };
+/* ---------- Kebun Struktur Data: pohon pencarian biner yang tumbuh ke atas dari potnya ---------- */
+const pohon = el => {
+  const MAKS = 12, AWAL = [50, 30, 70, 20, 40, 60, 85], NS = 'http://www.w3.org/2000/svg';
+  el.innerHTML = `<form class="baris"><label>Angka 1–99<input type="number" min="1" max="99" required inputmode="numeric" value="45"></label>
+      <button value="tanam">Tanam</button><button value="cari">Cari</button><button value="cabut">Cabut</button></form>
+    <p class="pesan" role="status"></p>
+    <svg class="kebun" role="img"><g class="dahan"></g><g></g></svg>
+    <div class="baris"><button data-a="panen">Panen dari terkecil</button><button data-a="seimbang">Seimbangkan</button><button data-a="ulang">Tanam ulang</button></div>`;
+  const form = el.children[0], isi = form.querySelector('input'), pesan = el.children[1], svg = el.children[2], [dahan, buah] = svg.children;
+  let akar, urutan, titik = new Map(), nomor = 0;
+  const kata = t => { pesan.textContent = t; };
+  // Letak mendatar mengikuti urutan nilai, letak tegak mengikuti kedalaman.
+  const tata = () => {
+    const v = berurutan(akar), dalam = Math.max(3, tinggi(akar)), L = Math.max(330, v.length * 44 + 30), T = 300, turun = Math.min(66, (T - 78) / (dalam - 1 || 1));
+    svg.setAttribute('viewBox', `0 0 ${L} ${T}`);
+    svg.setAttribute('aria-label', v.length ? `Pohon berisi ${v.join(', ')} dengan ${tinggi(akar)} tingkat` : 'Pot kosong');
+    const baru = new Map(), xAkar = akar ? L / 2 + (v.indexOf(akar.v) - (v.length - 1) / 2) * 44 : L / 2;
+    const taruh = (s, d, induk) => {
+      if (!s) return;
+      const tuju = [L / 2 + (v.indexOf(s.v) - (v.length - 1) / 2) * 44, T - 58 - d * turun];
+      let t = titik.get(s.v);
+      if (!t) {
+        const g = document.createElementNS(NS, 'g');
+        g.innerHTML = `<circle r="19"/><path d="M0-19Q3-29 13-29Q12-19 0-19z"/><text text-anchor="middle" y="7">${s.v}</text>`;
+        buah.append(g);
+        t = { g, kini: induk ? [...induk.tuju] : [xAkar, T - 30] };
+      }
+      t.tuju = tuju; t.induk = induk; t.dari = [...t.kini];
+      baru.set(s.v, t);
+      taruh(s.kiri, d + 1, t); taruh(s.kanan, d + 1, t);
+    };
+    taruh(akar, 0, null);
+    for (const [n, t] of titik) if (!baru.has(n)) t.g.remove();
+    titik = baru;
+    const lukis = f => {
+      const e = 1 - (1 - f) ** 3;
+      for (const t of titik.values()) { t.kini = t.dari.map((a, i) => a + (t.tuju[i] - a) * e); t.g.setAttribute('transform', `translate(${t.kini.map(x => x.toFixed(1)).join(' ')})`); }
+      const pangkal = akar ? titik.get(akar.v).kini[0] : L / 2;
+      dahan.innerHTML = [...titik.values()].map(t => { const [x, y] = t.kini, [a, b] = t.induk?.kini ?? [x, T - 26]; return `<path d="M${a} ${b}Q${x} ${b} ${x} ${y}"/>`; }).join('') + `<path class="pot" d="M${pangkal - 40} ${T - 30}h80l-9 30h-62z"/>`;
+    };
+    const ini = ++nomor;
+    if (calm) return lukis(1);
+    let awal = 0;
+    lukis(0);
+    gerak(el, t => { awal ||= t; const f = Math.min(1, (t - awal) / 420); if (ini !== nomor) return false; lukis(f); return f < 1; });
+  };
+  // Menyorot simpul satu per satu, lalu menjalankan sesudah().
+  let sorotan = 0;
+  const sorot = (nilai, sesudah, jeda = 330) => {
+    const ini = ++sorotan;
+    buah.querySelectorAll('.lewat,.temu').forEach(g => g.classList.remove('lewat', 'temu'));
+    nilai.forEach((v, i) => setTimeout(() => ini === sorotan && titik.get(v)?.g.classList.add('lewat'), calm ? 0 : i * jeda));
+    setTimeout(() => ini === sorotan && sesudah(), calm ? 0 : nilai.length * jeda);
+  };
+  const miring = () => tinggi(akar) > Math.ceil(Math.log2(urutan.length + 1)) + 1;
+  const kerja = (apa, v) => {
+    const jalur = telusuri(akar, v), nilai = jalur.map(s => s.v), ada = nilai.at(-1) === v, n = nilai.length;
+    if (apa === 'tanam') {
+      if (!ada && urutan.length >= MAKS) return kata(`Kebunnya penuh, paling banyak ${MAKS} buah. Cabut satu dulu.`);
+      kata(`Mencari tempat untuk ${v}…`);
+      sorot(nilai, () => {
+        if (ada) return kata(`${v} sudah ada di pohon. Setiap angka hanya ditanam sekali.`);
+        akar = tanam(akar, v); urutan.push(v); tata();
+        kata(!n ? `${v} menjadi akar pohon.` : miring() ? `${v} tertanam, tetapi pohonnya makin miring. Coba tekan Seimbangkan.` : `${v} tertanam di ${v < nilai.at(-1) ? 'kiri' : 'kanan'} ${nilai.at(-1)}, karena nilainya lebih ${v < nilai.at(-1) ? 'kecil' : 'besar'}.`);
+      });
+    } else if (apa === 'cari') {
+      kata(`Mencari ${v}…`);
+      sorot(nilai, () => {
+        if (ada) titik.get(v)?.g.classList.add('temu');
+        kata(ada ? `${v} ketemu dalam ${n} langkah. Kalau diperiksa satu per satu menurut urutan tanam, perlu ${urutan.indexOf(v) + 1} langkah.` : `${v} tidak ada. Itu diketahui setelah memeriksa ${n} dari ${urutan.length} buah.`);
+      });
+    } else {
+      if (!ada) return kata(`${v} tidak ada di pohon.`);
+      kata(`Mencabut ${v}…`);
+      sorot(nilai, () => {
+        akar = cabut(akar, v); urutan = urutan.filter(x => x !== v); tata();
+        kata(urutan.length ? `${v} dicabut, dan pohonnya tetap terurut.` : 'Kebunnya kosong. Tanam satu angka untuk memulai lagi.');
+      });
+    }
+  };
+  form.addEventListener('submit', e => { e.preventDefault(); kerja(e.submitter?.value || 'tanam', +isi.value); isi.select(); });
+  buah.addEventListener('click', e => { const t = e.target.closest('g')?.querySelector('text'); if (t) isi.value = t.textContent; });
+  const awal = () => { sorotan++; akar = null; urutan = [...AWAL]; AWAL.forEach(v => { akar = tanam(akar, v); }); tata(); kata('Angka kecil tumbuh ke kiri, angka besar ke kanan. Tanam angkamu sendiri, atau cari 40.'); };
+  el.lastElementChild.addEventListener('click', e => {
+    const a = e.target.dataset.a;
+    if (a === 'ulang') awal();
+    if (!akar) return a && kata('Kebunnya kosong. Tanam satu angka dulu.');
+    if (a === 'panen') { const v = berurutan(akar); kata('Memanen dari kiri ke kanan…'); sorot(v, () => kata(`Hasil panen sudah urut: ${v.join(', ')}.`), 210); }
+    if (a === 'seimbang') { const d = tinggi(akar); sorotan++; akar = seimbang(berurutan(akar)); tata(); const b = tinggi(akar); kata(b < d ? `Pohonnya turun dari ${d} menjadi ${b} tingkat, jadi pencarian paling lama hanya ${b} langkah.` : `Pohonnya sudah seimbang: ${b} tingkat untuk ${urutan.length} buah.`); }
+  });
+  awal();
+};
+
+const DEMO = { urut, pohon };
 export const pasang = el => DEMO[el.dataset.demo](el);
