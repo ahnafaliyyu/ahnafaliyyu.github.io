@@ -49,7 +49,7 @@ Bila ada isian yang salah, build berhenti dan menyebutkan file serta kolomnya. S
 
 Semua entri punya kolom **Tautan** (sampai 6, tiap tautan punya tulisan sendiri) dan **Foto** (sampai 30, dengan keterangan). Di halte Peran, hanya tautan pertama yang dipakai, dan terbuka lewat papan namanya.
 
-- Karya punya dua kolom tambahan untuk isi tokonya: **Pajangan di dalam toko** (sertifikat atau foto terkait) dan **Piagam bertulisan** (tulisan pendek berbingkai). Keduanya digantung di dinding saat pintu ruko dibuka, bersama foto karya. Tampilannya ada di `src/components/Toko.astro`.
+- Karya punya dua kolom tambahan untuk isi tokonya: **Pajangan di dalam toko** (sertifikat atau foto terkait) dan **Piagam bertulisan** (tulisan pendek berbingkai). Keduanya digantung di dinding saat pintu ruko dibuka, bersama foto karya. **Cerita pembuatannya** (masalah, peran, cara kerja, hasil) tampil sebagai papan bacaan di dinding kanan; bagian yang kosong dilewati. Tampilannya ada di `src/components/Toko.astro`.
 - **Demo di dalam toko** memasang alat yang bisa dicoba (pengurutan, pohon biner, AHP-TOPSIS, atau ESP32 3D) di toko itu.
 - Foto pertama tampil kecil di adegannya, sisanya muncul di pembesar saat diklik. Tanpa foto, gambar kartunnya tetap dipakai.
 - Admin mengecilkan foto ke 1600 px (WebP) sebelum menyimpan ke `src/foto`. Data lokasi GPS ikut hilang. Foto yang disalin manual ke folder itu tidak melewati langkah ini.

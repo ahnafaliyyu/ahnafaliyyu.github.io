@@ -3,6 +3,12 @@
     "nama": "UpdateDok",
     "kategori": "Aplikasi & AI",
     "ket": "Jadwal pasien, dokter, dan antarunit rumah sakit dalam satu sistem. Bersama Tim Uncode, bermitra dengan RS UMS AR Fachruddin.",
+    "cerita": {
+      "masalah": "Di rumah sakit, jadwal dokter, jadwal pasien, dan pekerjaan antarunit harus selalu cocok. UpdateDok mengatur ketiganya dalam satu sistem. Kami membuatnya bersama RS UMS AR Fachruddin sebagai mitra.",
+      "peran": "Saya membuat antarmukanya, yaitu tampilan yang dipakai petugas untuk mengelola jadwal dan antrean. Saya juga mewakili Tim Uncode menjelaskan UpdateDok di Demo Day. Tim kami diketuai Prof. Haviluddin.",
+      "cara": "Kami mulai dengan berdiskusi bersama pihak layanan kesehatan, lalu menyusun mock-up sampai menjadi program utuh. Petugas mengelola antrean, janji temu, kontrol rutin, dan perubahan jadwal dari satu dasbor. Kabar untuk pasien disiapkan lewat WhatsApp.",
+      "hasil": "UpdateDok meraih Harapan II di UMS Health Innovation Hackathon 2026, dari 50 proposal yang masuk. Sistem ini sudah diuji di beberapa rumah sakit, dan kami mengukur kemudahan pakainya dengan System Usability Scale. Untuk dipakai di rumah sakit lain, sistemnya masih perlu disesuaikan dengan aturan setempat."
+    },
     "bahan": [],
     "tautan": [
       {

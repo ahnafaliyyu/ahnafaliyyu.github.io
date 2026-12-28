@@ -50,14 +50,18 @@ const kasir = `<g class="penjaga">${at(110, -8, .62, person({ baju: '#2f6f8f' })
 .rak{list-style:none;margin:0;padding:0 10px 12px;display:flex;flex-wrap:wrap;gap:24px 8px;width:fit-content;overflow:hidden}
 .rak li{position:relative;background:var(--k);border:1px solid var(--ink);border-bottom:0;padding:16px 12px 8px;font:21px/1 var(--hand);text-transform:uppercase;box-shadow:inset 0 9px 0 #0002}
 .rak li::after{content:'';position:absolute;top:100%;left:-100vw;width:200vw;height:12px;background:#7c4430}
-/* Papan demo menempati dinding kanan; pajangannya pindah ke dinding kiri */
-.demo{grid-area:1/2/3/3;background:var(--cream);border:1px solid var(--ink);padding:20px 22px 22px;font-size:15px}
-.isi-toko .demo>h3{font:400 clamp(26px,2.2vw,42px)/1 var(--hand);text-transform:uppercase}
+/* Papan demo dan cerita menempati dinding kanan; pajangannya pindah ke dinding kiri */
+.kanan{grid-area:1/2/3/3;display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.demo,.kisah{background:var(--cream);border:1px solid var(--ink);padding:20px 22px 22px;font-size:15px}
+.isi-toko .demo>h3,.isi-toko .kisah>h3{font:400 clamp(26px,2.2vw,42px)/1 var(--hand);text-transform:uppercase}
+.kisah{display:grid;grid-template-columns:1fr 1fr;gap:20px 34px}
+.isi-toko .kisah>h3{grid-column:1/-1;margin:0}
+.kisah h4{margin:0 0 7px;padding-bottom:5px;border-bottom:3px solid var(--w);font:400 23px/1 var(--hand);text-transform:uppercase}
 .demo [data-demo]{margin-top:14px}
 .demo .catatan{font-weight:500;margin-top:4px}
 .demo .cara{background:var(--mustard);padding:9px 12px;margin-top:12px}.demo .cara b{font-weight:500}
-.isi-toko:has(.demo){align-content:start;align-items:start;grid-template-rows:auto 1fr}
-@media(min-width:901px){.isi-toko:has(.demo) .pajangan{grid-area:2/1;--k:min(var(--n),2);margin-top:14px;gap:34px 18px}}
+.isi-toko:has(.kanan){align-content:start;align-items:start;grid-template-rows:auto 1fr}
+@media(min-width:901px){.isi-toko:has(.kanan) .pajangan{grid-area:2/1;--k:min(var(--n),2);margin-top:14px;gap:34px 18px}}
 /* Dinding pajangan: paling banyak tiga bingkai sebaris; --n = jumlah bingkai */
 .pajangan{--k:min(var(--n),3);display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:center;gap:34px 26px;padding-top:22px}
 .pajangan [data-album]{display:contents}
@@ -77,9 +81,11 @@ a.bingkai:hover{transform:scale(1.04)}
 @keyframes sapa{from{transform:translateY(130px)}}
 @media(max-width:900px){
   .isi-toko{grid-template-columns:minmax(0,1fr);align-content:start;gap:22px}
-  .demo{grid-area:auto;padding:16px 14px 18px}
+  .kanan{grid-area:auto}
+  .demo,.kisah{padding:16px 14px 18px}
 }
 @media(max-width:600px){
+  .kisah{grid-template-columns:1fr}
   .isi-toko h2{font-size:28px;padding:12px 14px 8px}
   .pajangan{gap:32px 14px}
   .bingkai{width:calc(50% - 7px);border-width:6px;padding:5px}
@@ -88,6 +94,6 @@ a.bingkai:hover{transform:scale(1.04)}
   .hiasan{height:58%}
 }
 @media(max-height:500px){.kasir{height:116%}.isi-toko{padding-block:56px 20px}}
-@media(min-width:1800px){.isi-toko h3{font-size:19px}.bingkai small{font-size:14px}.rak li{font-size:25px}}
+@media(min-width:1800px){.isi-toko h3{font-size:19px}.kisah{font-size:18px}.kisah h4{font-size:28px}.bingkai small{font-size:14px}.rak li{font-size:25px}}
 @media(prefers-reduced-motion:reduce){#toko,#toko *{animation:none!important}}
 </style>

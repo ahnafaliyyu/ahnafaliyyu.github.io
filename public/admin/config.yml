@@ -99,6 +99,17 @@ collections:
       - { name: nama, label: Nama karya }
       - { name: kategori, label: Kategori, widget: relation, collection: _singletons, file: kategori, value_field: 'daftar.*.nama', hint: 'Pilihannya diatur di menu Kategori karya' }
       - { name: ket, label: Keterangan, widget: text }
+      - name: cerita
+        label: Cerita pembuatannya
+        widget: object
+        required: false
+        collapsed: true
+        hint: Dibaca pengunjung di dalam toko, dua sampai empat kalimat per bagian. Bagian yang kosong tidak ditampilkan
+        fields:
+          - { name: masalah, label: Masalah, widget: text, required: false }
+          - { name: peran, label: Peran saya, widget: text, required: false }
+          - { name: cara, label: Cara kerja, widget: text, required: false }
+          - { name: hasil, label: Hasil, widget: text, required: false }
       - include: album
       - include: tautan
       - { name: bahan, label: Teknologi, label_singular: Teknologi, widget: list, required: false, field: { name: isi, label: Teknologi } }

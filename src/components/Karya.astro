@@ -14,6 +14,8 @@ const etalase = new Map(await Promise.all(kategori.flatMap(k => k.karya).map(asy
 
 // Isi dinding toko: foto karya, sertifikat terkait, lalu piagam bertulisan.
 const dinding = new Map(await Promise.all(kategori.flatMap(k => k.karya).map(async p => [p, await album([...p.foto, ...p.pajangan], 240, 170, true)])));
+// Cerita pembuatan; bagian yang kosong di admin tidak ditampilkan.
+const kisah = p => [['Masalah', p.cerita?.masalah], ['Peran saya', p.cerita?.peran], ['Cara kerja', p.cerita?.cara], ['Hasil', p.cerita?.hasil]].filter(([, isi]) => isi);
 const KOTAK = ['#f2c14e', '#7fb3a6', '#f3a9b5', '#fff1d0', '#e58b5f'];
 
 const gambarRuko = p => {
@@ -42,7 +44,7 @@ const gambarRuko = p => {
           <div>
             {p.bahan.length > 0 && <strong>{p.bahan.join(' + ')}</strong>}
             <p>{p.ket}</p>
-            <button class="masuk-toko" data-toko-ke={`${c},${i}`} aria-haspopup="dialog">{DEMO[p.demo] ? 'Masuk dan coba' : 'Masuk ke toko'}</button>
+            <button class="masuk-toko" data-toko-ke={`${c},${i}`} aria-haspopup="dialog">{DEMO[p.demo] ? 'Masuk dan coba' : kisah(p).length ? 'Masuk dan baca' : 'Masuk ke toko'}</button>
             <Tautan isi={p.tautan} />
           </div>
           <Album foto={p.foto} nama={p.nama} lebar={240} tinggi={160} />
@@ -65,13 +67,19 @@ const gambarRuko = p => {
         <div class="cerita"><h3>{p.nama}</h3><p>{p.ket}</p><Tautan isi={p.tautan} class="btn" /></div>
         {p.bahan.length > 0 && <ul class="rak" aria-label="Teknologi">{p.bahan.map((b, n) => <li style={`--k:${KOTAK[n % 5]}`}>{b}</li>)}</ul>}
       </div>
+      {(DEMO[p.demo] || kisah(p).length > 0) && <div class="kanan">
       {DEMO[p.demo] && <section class="demo" aria-label={DEMO[p.demo].judul}>
         <h3>{DEMO[p.demo].judul}</h3><p>{DEMO[p.demo].ket}</p>{DEMO[p.demo].catatan && <p class="catatan">{DEMO[p.demo].catatan}</p>}
         <p class="cara"><b>Cara mencoba:</b> {DEMO[p.demo].cara}</p>
         <div data-demo={p.demo}><p>Menyiapkan alatnya…</p></div>
       </section>}
-      <div class:list={['pajangan', { sedikit: dinding.get(p).length < 2 }]} style={`--n:${dinding.get(p).length + p.piagam.length + (p.foto.length || DEMO[p.demo] ? 0 : 1)}`}>
-        {p.foto.length === 0 && !DEMO[p.demo] && <div class="bingkai" style="--i:0" aria-hidden="true"><svg viewBox="-34 0 240 170" set:html={ETALASE[p.gambar]} /></div>}
+      {kisah(p).length > 0 && <section class="kisah">
+        <h3>Cerita pembuatannya</h3>
+        {kisah(p).map(([judul, isi]) => <div><h4>{judul}</h4><p>{isi}</p></div>)}
+      </section>}
+      </div>}
+      <div class:list={['pajangan', { sedikit: dinding.get(p).length < 2 }]} style={`--n:${dinding.get(p).length + p.piagam.length + (p.foto.length || DEMO[p.demo] || kisah(p).length ? 0 : 1)}`}>
+        {p.foto.length === 0 && !DEMO[p.demo] && !kisah(p).length && <div class="bingkai" style="--i:0" aria-hidden="true"><svg viewBox="-34 0 240 170" set:html={ETALASE[p.gambar]} /></div>}
         <div data-album>{dinding.get(p).map((f, n) => <a class="bingkai" href={f.besar} data-ket={f.ket} target="_blank" style={`--i:${n + 1};--r:${n % 2 ? -1.3 : 1.2}deg`} aria-label={`Lihat foto ${f.ket || p.nama}`}><img src={f.kecil} width="240" height="170" alt="" />{f.ket && <small>{f.ket}</small>}</a>)}</div>
         {p.piagam.map((t, n) => <p class="bingkai piagam" style={`--i:${n + 1 + dinding.get(p).length}`}>{t}</p>)}
       </div>
