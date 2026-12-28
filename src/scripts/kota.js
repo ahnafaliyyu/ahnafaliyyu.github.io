@@ -132,7 +132,7 @@ const masuk = (c, i, asal) => {
   toko.showModal();
   $('.ruang').scrollTop = 0;
   const demo = $('[data-demo]', toko);
-  if (demo) import('./demo/demo.js').then(m => m.pasang(demo)).catch(() => { demo.textContent = 'Demonya gagal dimuat. Periksa koneksi, lalu muat ulang halaman.'; });
+  if (demo) (demo.dataset.demo === 'esp32' ? import('./demo/esp32.js') : import('./demo/demo.js')).then(m => m.pasang(demo)).catch(() => { demo.textContent = 'Demonya gagal dimuat. Periksa koneksi, lalu muat ulang halaman.'; });
   if (calm) return;
   jalan[1](x);
   b.classList.add('buka');

@@ -101,7 +101,7 @@
     "ruko": "Bengkel TinyML",
     "warna": "#a8651a",
     "gambar": "tinyml",
-    "demo": "tidak"
+    "demo": "esp32"
   },
   {
     "nama": "Evaluasi AHP-TOPSIS",
