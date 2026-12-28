@@ -278,7 +278,7 @@ export const siapkan = (dialog, kunjungi) => {
     $('h2', akhir).textContent = p.kiriman ? `${p.kiriman} paket terangkut` : 'Perahunya karam';
     const hari = Math.floor(p.waktu / 5) + 1;
     $('[data-hasil]', akhir).textContent = p.kiriman
-      ? `Kamu berlayar sampai ${WAKTU[p.waktu % 5].nama.toLowerCase()}${hari > 1 ? ` hari ke-${hari}` : ''}. ${rekor ? 'Ini rekor barumu.' : `Rekormu ${terbaik} paket.`}`
+      ? `${p.waktu ? `Kamu berlayar sampai ${WAKTU[p.waktu % 5].nama.toLowerCase()}${hari > 1 ? ` hari ke-${hari}` : ''}` : 'Perahunya karam saat hari masih pagi'}. ${rekor ? 'Ini rekor barumu.' : `Rekormu ${terbaik} paket.`}`
       : 'Belum ada paket yang terangkut. Kotak berpita itu paketnya.';
     const daftar = $('[data-ruko]', akhir);
     daftar.parentElement.hidden = !dibawa.size;
