@@ -50,6 +50,7 @@ Bila ada isian yang salah, build berhenti dan menyebutkan file serta kolomnya. S
 Semua entri punya kolom **Tautan** (sampai 6, tiap tautan punya tulisan sendiri) dan **Foto** (sampai 30, dengan keterangan). Di halte Peran, hanya tautan pertama yang dipakai, dan terbuka lewat papan namanya.
 
 - Karya punya dua kolom tambahan untuk isi tokonya: **Pajangan di dalam toko** (sertifikat atau foto terkait) dan **Piagam bertulisan** (tulisan pendek berbingkai). Keduanya digantung di dinding saat pintu ruko dibuka, bersama foto karya. Tampilannya ada di `src/components/Toko.astro`.
+- **Demo di dalam toko** memasang alat yang bisa dicoba (pengurutan) di toko itu.
 - Foto pertama tampil kecil di adegannya, sisanya muncul di pembesar saat diklik. Tanpa foto, gambar kartunnya tetap dipakai.
 - Admin mengecilkan foto ke 1600 px (WebP) sebelum menyimpan ke `src/foto`. Data lokasi GPS ikut hilang. Foto yang disalin manual ke folder itu tidak melewati langkah ini.
 - Saat build, Astro membuat versi kecil dan versi besar (1400 px). Versi besar baru diunduh saat dibuka.
@@ -65,6 +66,7 @@ Semua entri punya kolom **Tautan** (sampai 6, tiap tautan punya tulisan sendiri)
 | Warna, jalan, gaya bersama | `src/styles/kota.css` |
 | Gerak dan interaksi | `src/scripts/kota.js`, pembesar foto di `foto.js` |
 | Mini game Antar kiriman | Jendela di `src/components/Gim.astro`, permainan di `src/scripts/gim.js` (baru diunduh saat dibuka) |
+| Demo di dalam toko | `src/scripts/demo/`: hitungan di `hitung.js`, tampilan di `demo.js` dan `demo.css` (baru diunduh saat masuk toko). Judulnya di `Karya.astro` |
 | Gambar SVG (karakter, topi, etalase) | `src/lib/gambar.js` |
 | Album dan pembesar foto | `Album.astro`, `Lihat.astro`, `src/lib/foto.js` |
 | Aturan pemeriksaan data | `src/lib/data.js` |

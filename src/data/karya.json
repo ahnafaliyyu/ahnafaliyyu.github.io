@@ -18,7 +18,8 @@
     "foto": [],
     "ruko": "Klinik UpdateDok",
     "warna": "#2b7a74",
-    "gambar": "dok"
+    "gambar": "dok",
+    "demo": "tidak"
   },
   {
     "nama": "Mini RAG dokumen keselamatan",
@@ -49,7 +50,8 @@
     "foto": [],
     "ruko": "Pustaka Mini RAG",
     "warna": "#b04a2f",
-    "gambar": "rag"
+    "gambar": "rag",
+    "demo": "tidak"
   },
   {
     "nama": "Analisis sentimen berita",
@@ -72,7 +74,8 @@
     "foto": [],
     "ruko": "Kios Berita",
     "warna": "#2f6f8f",
-    "gambar": "berita"
+    "gambar": "berita",
+    "demo": "tidak"
   },
   {
     "nama": "TinyML di perangkat ESP32",
@@ -97,7 +100,8 @@
     "foto": [],
     "ruko": "Bengkel TinyML",
     "warna": "#a8651a",
-    "gambar": "tinyml"
+    "gambar": "tinyml",
+    "demo": "tidak"
   },
   {
     "nama": "Evaluasi AHP-TOPSIS",
@@ -117,7 +121,8 @@
     "foto": [],
     "ruko": "Bursa AHP-TOPSIS",
     "warna": "#27436b",
-    "gambar": "jurnal"
+    "gambar": "jurnal",
+    "demo": "tidak"
   },
   {
     "nama": "Klasifikasi sampah daur ulang",
@@ -144,7 +149,8 @@
     "foto": [],
     "ruko": "Depo Daur Ulang",
     "warna": "#3d7a56",
-    "gambar": "sampah"
+    "gambar": "sampah",
+    "demo": "tidak"
   },
   {
     "nama": "Basis Data",
@@ -177,7 +183,8 @@
     "foto": [],
     "ruko": "Gudang Basis Data",
     "warna": "#6a4c93",
-    "gambar": "erd"
+    "gambar": "erd",
+    "demo": "tidak"
   },
   {
     "nama": "Struktur Data",
@@ -197,7 +204,8 @@
     "foto": [],
     "ruko": "Kebun Struktur Data",
     "warna": "#a33e58",
-    "gambar": "pohon"
+    "gambar": "pohon",
+    "demo": "tidak"
   },
   {
     "nama": "Algoritma Lanjutan",
@@ -219,7 +227,8 @@
     "foto": [],
     "ruko": "Arena Algoritma",
     "warna": "#3f5fb0",
-    "gambar": "urut"
+    "gambar": "urut",
+    "demo": "urut"
   },
   {
     "nama": "Algoritma Dasar",
@@ -243,6 +252,7 @@
     "foto": [],
     "ruko": "Warung Python",
     "warna": "#2b7a74",
-    "gambar": "kode"
+    "gambar": "kode",
+    "demo": "tidak"
   }
 ]

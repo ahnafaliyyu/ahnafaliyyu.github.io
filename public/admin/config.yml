@@ -118,6 +118,7 @@ collections:
       - { name: ruko, label: Nama ruko, required: false, maxlength: 24, hint: 'Tulisan di papan toko. Kosong berarti memakai nama karya' }
       - { name: warna, label: Warna ruko, widget: color, default: '#2f6f8f', hint: 'Pilih warna gelap supaya kusen terlihat' }
       - { name: gambar, label: Gambar etalase, widget: select, default: kode, hint: 'Dipakai bila belum ada foto', options: [ { label: Kode program, value: kode }, { label: Jadwal rumah sakit, value: dok }, { label: Dokumen, value: rag }, { label: Koran, value: berita }, { label: Papan ESP32, value: tinyml }, { label: Grafik jurnal, value: jurnal }, { label: Tempat sampah, value: sampah }, { label: Tabel basis data, value: erd }, { label: Pohon data, value: pohon }, { label: Grafik batang, value: urut } ] }
+      - { name: demo, label: Demo di dalam toko, widget: select, default: tidak, hint: 'Alat yang bisa dicoba pengunjung. Rukonya otomatis mendapat papan Bisa dicoba', options: [ { label: Tidak ada, value: tidak }, { label: Adu cepat pengurutan, value: urut } ] }
 
   - name: prestasi
     label: Prestasi

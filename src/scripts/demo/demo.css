@@ -1,0 +1,28 @@
+/* Gaya alat demo di dalam toko. Alatnya sendiri dibuat demo.js */
+.demo button{position:static;width:auto;height:auto;min-height:44px;font:500 14px/1.2 var(--mono);color:var(--ink);background:#fff;border:1px solid var(--ink);padding:6px 14px;transition:background .15s,color .15s}
+.demo button:hover{background:var(--mustard)}
+.demo [aria-pressed=true]{background:var(--ink);color:#fff}
+.demo .utama{margin-top:12px;background:var(--ink);color:#fff}
+.demo .utama:hover{background:var(--tomato);color:var(--ink)}
+.demo .pesan{margin:12px 0;min-height:3em}
+.pilih{display:flex;flex-wrap:wrap;gap:8px;align-items:end}
+.pilih[aria-disabled=true] button{opacity:.55;cursor:default}
+
+.lintasan{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.demo .lintasan button{display:grid;grid-template-columns:1fr auto;gap:8px 10px;align-items:baseline;text-align:left;padding:10px 12px 12px}
+.lintasan b{font:400 23px/1 var(--hand);text-transform:uppercase}
+.lintasan small{font-size:13px;font-weight:400}
+.lintasan span{grid-column:1/-1;display:flex;gap:2px;height:clamp(64px,11vh,110px)}
+.lintasan i{flex:1;background:var(--sea);transform-origin:0 100%}
+.lintasan .pegang{background:var(--tomato)}
+.demo .lintasan [aria-disabled]{cursor:default;background:#fff}
+.demo .lintasan .tebakan{box-shadow:0 0 0 3px var(--ink)}
+.demo .lintasan .juara{background:var(--mustard)}
+.lintasan .usai i{background:#2f6148}
+
+@media(max-width:600px){
+  .lintasan{gap:8px}
+  .demo .lintasan button{grid-template-columns:1fr;gap:5px;padding:9px}
+  .lintasan b{font-size:20px}.lintasan span{height:74px;gap:1px}
+
+}

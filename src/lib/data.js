@@ -48,7 +48,7 @@ export const tampilan = satu('tampilan', {
 });
 
 /* ---------- Koleksi: tiap berkas adalah daftar entri, urutannya mengikuti admin ---------- */
-const karya = banyak('karya', { nama: teks, kategori: teks, ruko: bebas, ket: teks, bahan: daftar(teks), tautan, foto, pajangan: foto, piagam: daftar(teks), warna, gambar: salahSatu(ETALASE) });
+const karya = banyak('karya', { nama: teks, kategori: teks, ruko: bebas, ket: teks, bahan: daftar(teks), tautan, foto, pajangan: foto, piagam: daftar(teks), warna, gambar: salahSatu(ETALASE), demo: z.enum(['', 'tidak', 'urut']).nullish() });
 // Kategori mengikuti urutan di admin. Kategori lama yang namanya sudah diganti tetap tampil di belakang.
 const nama = [...new Set([...satu('kategori', { daftar: daftar(z.object({ nama: teks })) }).daftar.map(k => k.nama), ...karya.map(k => k.kategori)])];
 export const kategori = nama.map(n => ({ nama: n, karya: karya.filter(k => k.kategori === n) })).filter(k => k.karya.length);

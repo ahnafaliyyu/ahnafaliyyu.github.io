@@ -131,6 +131,8 @@ const masuk = (c, i, asal) => {
   // Dibuka sejak awal tetapi baru terlihat setelah pintu terbuka, supaya isinya sudah siap saat layar mendekat.
   toko.showModal();
   $('.ruang').scrollTop = 0;
+  const demo = $('[data-demo]', toko);
+  if (demo) import('./demo/demo.js').then(m => m.pasang(demo)).catch(() => { demo.textContent = 'Demonya gagal dimuat. Periksa koneksi, lalu muat ulang halaman.'; });
   if (calm) return;
   jalan[1](x);
   b.classList.add('buka');
