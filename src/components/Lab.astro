@@ -10,6 +10,14 @@ const tuju = (href, label, jeda, gambar, extra = '', data = '') => `<a href="${h
 const pilihan = kategori.flatMap((k, c) => k.karya.map((p, i) => p.gambar === 'berita' ? `${c},${i}` : '')).find(Boolean);
 const piala = R(424, 530, 150, 10, '#7c4430') + [450, 499, 548].map(x => at(x, 530, .28, CUP('#f2c14e', '#d9a02e', '1'))).join('');
 const monitor = R(828, 474, 168, 112, INK) + R(838, 484, 148, 92, '#fff1d0') + T(848, 506, 'Sentimen', 18) + R(848, 516, 104, 12, '#3d8b74') + R(848, 534, 66, 12, '#f2c14e') + R(848, 552, 84, 12, '#f0603f') + R(900, 586, 24, 16, '#3b3a38');
+// Papan bukti di trotoar: ke adegannya, atau langsung membuka daftar di Dermaga.
+const TUJU = { prestasi: 'juara', publikasi: 'kontak', sertifikat: 'kontak', praktikum: 'karya', karya: 'karya', riwayat: 'riwayat' };
+const rak = kategori.findIndex(k => k.nama === 'Praktikum');
+const bukti = tampilan.lab.bukti.slice(0, 3).map(b => ({
+  ...b, ke: '#' + TUJU[b.tuju],
+  buka: TUJU[b.tuju] === 'kontak' ? b.tuju : undefined,
+  pilih: b.tuju === 'praktikum' && rak >= 0 ? `${rak},0` : undefined
+}));
 const papan = `${R(1172, 520, 10, 244, INK)}<path d="M1110 520H1262L1290 548L1262 576H1110Z" fill="#f0603f"/>`;
 const baris = profil.peran.slice(0, 2);
 
@@ -29,15 +37,29 @@ const gedung = `<defs><clipPath id="jendela">${R(400, 422, 640, 226)}</clipPath>
 <section id="lab" class="sc" aria-label="Pagi di lab">
   <Latar jauh="#e7ac92" dekat="#d08f7c" jendela="#f8dcc0" geser={3} />
   <h1 class="sr">{profil.nama}. {profil.peran.join('. ')}</h1>
-  <div class="gedung"><svg viewBox="140 70 1160 694" set:html={gedung} /></div>
+  <div class="gedung">
+    <svg viewBox="140 70 1160 694" set:html={gedung} />
+    {bukti.length > 0 && <ul class="bukti" aria-label="Sekilas tentang saya">{bukti.map(b => (
+      <li><a href={b.ke} data-buka={b.buka} data-pick={b.pilih} aria-haspopup={b.buka && 'dialog'}><b>{b.besar}</b><span>{b.kecil}</span></a></li>
+    ))}</ul>}
+  </div>
   {tampilan.gim.tampil && <button class="pikap" data-gim aria-haspopup="dialog" aria-label={`${tampilan.gim.menu} gim ${tampilan.gim.judul}`}><svg viewBox="0 -10 440 206" aria-hidden="true" set:html={pikap(tampilan.gim.menu, tampilan.gim.judul)} /></button>}
   <a class="ulang turun" href="#karya">Lihat karya</a>
 </section>
 
 <style is:global>
 #lab{padding-top:0}
-.gedung{margin-top:auto;align-self:center;height:max(330px,min(100svh - var(--h) - var(--road) - 12px,112vw));aspect-ratio:1160/694;flex:none}
+.gedung{position:relative;margin-top:auto;align-self:center;height:max(330px,min(100svh - var(--h) - var(--road) - 12px,112vw));aspect-ratio:1160/694;flex:none}
 .gedung svg{width:100%;height:100%;overflow:visible}
+/* Papan bukti: tiga papan tulis berdiri di trotoar, di depan dinding lab */
+.bukti{list-style:none;margin:0;padding:0;position:absolute;left:50%;bottom:-24px;translate:-50% 0;width:min(62%,100vw - 24px);display:flex;gap:clamp(6px,1.4vw,18px)}
+.bukti li{flex:1;position:relative}
+.bukti li::before{content:'';position:absolute;inset:auto 14% -8px;height:10px;border:solid var(--ink);border-width:0 5px}
+.bukti a{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;min-height:78px;padding:9px 10px 7px;background:var(--ink);border:3px solid #7c4430;color:#fff;text-align:center;transition:transform .25s var(--jeda),background .15s}
+.bukti a:hover{transform:translateY(-5px);background:var(--navy)}
+.bukti b{font:400 clamp(21px,2vw,30px)/1 var(--hand);text-transform:uppercase;color:var(--mustard);white-space:nowrap}
+.bukti span{font-size:clamp(12px,.95vw,15px);line-height:1.3;margin-top:3px;text-wrap:balance}
+@media(max-width:900px){.bukti{bottom:4px}}
 /* salinan bentuk yang diputihkan = garis tepi stiker */
 .ol *{stroke:#fff!important;fill:#fff!important;stroke-width:16;stroke-linejoin:round;stroke-linecap:round}
 .glow{opacity:0}
@@ -61,6 +83,17 @@ const gedung = `<defs><clipPath id="jendela">${R(400, 422, 640, 226)}</clipPath>
 /* Tanpa kursor, nama tiap benda muncul bergantian bersama kilaunya */
 @media(hover:none){.live .note{animation:glow 11.5s cubic-bezier(.05,.6,.3,.3) var(--d) infinite}}
 @media(max-height:500px) and (min-width:560px){.turun{display:none}}
+/* Ponsel tegak: dinding diperpanjang ke bawah supaya papannya tidak menutupi jendela */
+@media(max-width:600px) and (min-height:501px){
+  .gedung{margin-bottom:46px;height:max(330px,min(100svh - var(--h) - var(--road) - 58px,112vw))}
+  .gedung::after{content:'';position:absolute;z-index:-1;top:100%;left:17.24%;width:65.52%;height:46px;background:var(--cream)}
+  .bukti{bottom:-46px}.bukti a{padding:8px 3px 6px;min-height:84px}.bukti b{font-size:min(21px,4.7vw)}
+}
 @media(max-width:600px){#lab>.pikap{left:12px;width:min(228px,100vw - 162px)}}
-@media(max-height:500px){#lab>.pikap{width:230px;bottom:24px}.gedung{height:300px;margin-bottom:-36px}}
+@media(max-height:500px){#lab>.pikap{width:230px;bottom:24px}.gedung{height:300px;margin-bottom:-36px}
+  /* Ponsel miring: papannya bertumpuk di langit sebelah kiri gedung */
+  .bukti{left:calc(50% - 50vw + var(--px));translate:0 0;bottom:auto;top:12px;width:calc(50vw - 145px - var(--px));flex-direction:column;align-items:stretch;gap:6px}
+  .bukti li::before{display:none}
+  .bukti a{min-height:44px;padding:6px 3px 4px}.bukti b{font-size:20px}.bukti span{font-size:11px;line-height:1.2;margin:1px 0 0}
+}
 </style>

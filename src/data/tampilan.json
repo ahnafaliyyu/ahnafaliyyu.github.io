@@ -5,7 +5,24 @@
   },
   "lab": {
     "sapaan": "Halo, saya",
-    "papan": "Laboratorium Informatika"
+    "papan": "Laboratorium Informatika",
+    "bukti": [
+      {
+        "besar": "Harapan II",
+        "kecil": "UMS Health Innovation Hackathon 2026",
+        "tuju": "prestasi"
+      },
+      {
+        "besar": "2 publikasi",
+        "kecil": "IJODAS Sinta 2 dan ICITRI IEEE",
+        "tuju": "publikasi"
+      },
+      {
+        "besar": "4 praktikum",
+        "kecil": "Asisten Lab Informatika Unmul",
+        "tuju": "praktikum"
+      }
+    ]
   },
   "karya": {
     "menu": "Karya",

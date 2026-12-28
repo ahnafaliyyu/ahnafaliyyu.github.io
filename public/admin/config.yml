@@ -328,6 +328,28 @@ singletons:
         fields:
           - { name: sapaan, label: Sapaan }
           - { name: papan, label: Papan nama gedung }
+          - name: bukti
+            label: Papan bukti
+            label_singular: Papan
+            widget: list
+            required: false
+            max: 3
+            summary: '{{besar}}, {{kecil}}'
+            hint: Tiga papan di depan gedung, hal pertama yang dibaca perekrut. Angkanya ditulis sendiri, jadi perbarui saat publikasi atau praktikum bertambah
+            fields:
+              - { name: besar, label: Tulisan besar, maxlength: 14 }
+              - { name: kecil, label: Keterangan, maxlength: 40 }
+              - name: tuju
+                label: Saat ditekan, buka
+                widget: select
+                default: prestasi
+                options:
+                  - { label: Gelanggang juara, value: prestasi }
+                  - { label: Daftar publikasi, value: publikasi }
+                  - { label: Jalan Karya bagian Praktikum, value: praktikum }
+                  - { label: Daftar sertifikat, value: sertifikat }
+                  - { label: Jalan Karya, value: karya }
+                  - { label: Riwayat, value: riwayat }
       - name: karya
         label: Karya
         widget: object

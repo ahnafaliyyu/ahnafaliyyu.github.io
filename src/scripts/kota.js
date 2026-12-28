@@ -158,7 +158,7 @@ toko.addEventListener('close', () => {
 });
 deret.forEach((d, c) => d.addEventListener('click', e => { const i = nomor(e, d); if (i >= 0) masuk(c, i, d.children[i]); }));
 $('.resep').addEventListener('click', e => { const b = e.target.closest('.masuk-toko'); if (b) masuk(...b.dataset.tokoKe.split(',').map(Number), b); });
-$('[data-pick]')?.addEventListener('click', e => pilih(...e.currentTarget.dataset.pick.split(',').map(Number)));
+$$('[data-pick]').forEach(a => a.addEventListener('click', () => pilih(...a.dataset.pick.split(',').map(Number))));
 
 /* ---------- Halte: bisa diseret, bus berangkat ke Sangkima ---------- */
 const halte = $('#halte'), bus = $('.bus');
@@ -189,6 +189,9 @@ dialog.forEach(d => d.addEventListener('click', e => {
   const r = d.getBoundingClientRect();
   if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close();
 }));
+
+// Papan bukti di layar pertama membuka daftarnya langsung, tanpa pindah adegan.
+$$('[data-buka]').forEach(a => a.addEventListener('click', e => { const d = $(`#poster-${a.dataset.buka}`); if (d) { e.preventDefault(); d.showModal(); } }));
 
 // Tanpa skrip, atau dengan Ctrl, tautan CV langsung membuka PDF-nya.
 $$('[data-cv]').forEach(a => a.addEventListener('click', e => { if (!e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); $('#cv').showModal(); } }));

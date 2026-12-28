@@ -17,8 +17,8 @@ const PIC = {
 const { kontak: judul, poster: tulisan, gim } = tampilan;
 const poster = [
   { ...tulisan.tentang, pic: 'saya', warna: '#f0603f', foto: profil.foto || tentang.foto[0]?.gambar },
-  { ...tulisan.publikasi, pic: 'kertas', warna: '#f2c14e', isi: publikasi.map(p => ({ ...p, sub: [p.terbit, p.posisi] })) },
-  { ...tulisan.sertifikat, pic: 'piagam', warna: '#7fb3a6', isi: sertifikat.map(p => ({ ...p, judul: p.nama, sub: [p.penerbit] })) }
+  { ...tulisan.publikasi, id: 'publikasi', pic: 'kertas', warna: '#f2c14e', isi: publikasi.map(p => ({ ...p, sub: [p.terbit, p.posisi] })) },
+  { ...tulisan.sertifikat, id: 'sertifikat', pic: 'piagam', warna: '#7fb3a6', isi: sertifikat.map(p => ({ ...p, judul: p.nama, sub: [p.penerbit] })) }
 ].filter(p => !p.isi || p.isi.length)
  .map(p => ({ ...p, foto: p.foto || p.isi?.flatMap(x => x.foto)[0]?.gambar }));
 const muka = await Promise.all(poster.map(p => kecil(p.foto, 180, 130, p.pic === 'saya' ? 'top' : 'attention')));
@@ -69,7 +69,7 @@ const ketinting = perahu + `<path d="M-34 132H280M-10 142H60M150 142H240" stroke
 </section>
 
 {poster.map((p, i) => (
-  <dialog aria-labelledby={`judul-${i}`}>
+  <dialog id={p.id && `poster-${p.id}`} aria-labelledby={`judul-${i}`}>
     <form method="dialog"><button aria-label="Tutup">&times;</button></form>
     <div class="gulung">
       <h2 id={`judul-${i}`}>{p.judul}</h2>

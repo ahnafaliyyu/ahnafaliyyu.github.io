@@ -43,7 +43,7 @@ Bila ada isian yang salah, build berhenti dan menyebutkan file serta kolomnya. S
 | CV | Berkas PDF, judul, keterangan, tanggal diperbarui. Gambar halamannya dibuat otomatis dari PDF | Kosongkan berkasnya untuk menyembunyikan |
 | Tentang saya, Desa Sangkima | Cerita, foto, tautan | Foto dan tautannya |
 | Kategori karya | Papan arah di Jalan Karya | Ya |
-| Judul dan tulisan | Judul adegan, nama menu, judul di Google, mini game (tulisan dan sakelar tampil) | Hanya diubah |
+| Judul dan tulisan | Judul adegan, nama menu, judul di Google, mini game (tulisan dan sakelar tampil), papan bukti di layar pertama | Hanya diubah |
 
 ## Tautan dan foto
 
