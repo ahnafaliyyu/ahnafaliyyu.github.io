@@ -1,0 +1,30 @@
+---
+// Jendela kirim email. mailto saja tidak cukup: tanpa aplikasi email, kliknya tidak memunculkan apa pun.
+// Dibuka oleh semua tautan ber-data-surat.
+import { profil, surat } from '../lib/data.js';
+---
+<dialog id="surat" aria-labelledby="judul-surat">
+  <form method="dialog"><button aria-label="Tutup">&times;</button></form>
+  <div class="gulung">
+    <h2 id="judul-surat">Kirim email</h2>
+    <div class="alamat"><span>{profil.email}</span><button data-salin={profil.email}>Salin alamat</button></div>
+    <p>Atau tulis langsung lewat:</p>
+    <div class="lewat">
+      <a class="btn" href={surat.gmail} target="_blank" rel="noopener">Gmail</a>
+      <a class="btn" href={surat.aplikasi}>Aplikasi email</a>
+    </div>
+  </div>
+</dialog>
+
+<style is:global>
+#surat{width:min(480px,calc(100vw - 32px))}
+.alamat{display:grid;grid-template-columns:1fr auto;border:1px solid var(--ink);margin-bottom:22px}
+.alamat span{display:grid;align-content:center;padding:8px 12px;overflow-wrap:anywhere;user-select:all}
+#surat .alamat button{position:static;width:9.5em;min-height:48px;font-size:15px;font-weight:500;transition:background .15s,color .15s}
+#surat .alamat button:hover{background:var(--tomato);color:var(--ink)}
+.lewat{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:10px}
+.lewat .btn{margin:0;justify-content:center;text-align:center;border:1px solid var(--ink)}
+/* Ponsel hampir selalu punya aplikasi email, jadi pilihan itu didahulukan */
+@media(pointer:coarse){.lewat .btn:last-child{order:-1}}
+@media(max-width:480px){.alamat,.lewat{grid-template-columns:1fr}#surat .alamat button{width:100%}}
+</style>

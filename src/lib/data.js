@@ -34,6 +34,12 @@ export const profil = satu('profil', {
   tautan: daftar(z.object({ teks, tombol: teks, url: z.string().regex(/^https?:\/\//, 'harus diawali http:// atau https://') })),
   studi: daftar(teks), keahlian: daftar(teks)
 });
+// Cara mengirim email, dari yang jalan di semua peramban sampai yang butuh aplikasi.
+const ke = encodeURIComponent(profil.email);
+export const surat = {
+  gmail: `https://mail.google.com/mail/?view=cm&fs=1&to=${ke}`,
+  aplikasi: `mailto:${profil.email}`
+};
 export const tentang = satu('tentang', { isi: z.array(teks).min(1), tautan, foto });
 export const desa = satu('desa', { nama: teks, ket: teks, tautan, foto });
 const bagian = z.object({ menu: teks, judul: teks }), poster = z.object({ judul: teks, kecil: teks });

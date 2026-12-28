@@ -1,6 +1,6 @@
 ---
 import Dasar from '../layouts/Dasar.astro';
-import { profil, kategori, prestasi, riwayat, publikasi, dokumentasi, tampilan, cv, alamat } from '../lib/data.js';
+import { profil, kategori, prestasi, riwayat, publikasi, dokumentasi, tampilan, cv, alamat, surat } from '../lib/data.js';
 import { kecil } from '../lib/foto.js';
 const potret = await kecil(profil.foto, 120, 120, 'top');
 const pendek = url => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
@@ -12,7 +12,7 @@ const pendek = url => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
     <p>{profil.peran.join('. ')}</p>
     <p>{profil.status}</p>
     <ul id="kon">
-      <li><a href={`mailto:${profil.email}`}>{profil.email}</a></li>
+      <li><a href={surat.aplikasi}>{profil.email}</a><button data-salin={profil.email}>Salin</button><a class="gmail" href={surat.gmail} target="_blank" rel="noopener">Tulis di Gmail</a></li>
       {profil.tautan.map(t => <li><a href={t.url} target="_blank" rel="noopener">{pendek(t.url)}</a></li>)}
       <li>{profil.lokasi}</li>
     </ul>
@@ -34,6 +34,7 @@ const pendek = url => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')
     {publikasi.length > 0 && <Fragment><h2>Publikasi</h2><ul id="pub">{publikasi.map(p => <li>{[p.judul, p.terbit, p.posisi].filter(Boolean).join('. ')}.{p.tautan.map(t => <Fragment>{' '}<a href={t.url} target="_blank" rel="noopener">{t.teks}</a></Fragment>)}</li>)}</ul></Fragment>}
   </main>
 </Dasar>
+<script>import '../scripts/salin.js';</script>
 
 <style is:global>
 *{box-sizing:border-box;min-width:0}
@@ -48,6 +49,7 @@ main{padding:12px clamp(20px,5vw,72px) 56px;max-width:1080px}
 #potret{display:block;border:5px solid #fff;outline:1px solid #1b1a19;margin-bottom:20px}
 ul{list-style:none;margin:0;padding:0}
 #kon{margin-top:24px;font-size:14px}#kon li{padding:3px 0;overflow-wrap:anywhere}
+#kon button{font:500 13px/1 var(--mono);border:1px solid #1b1a19;background:#fff;color:inherit;padding:6px 8px;margin:0 10px;cursor:pointer}#kon button:hover{background:#f2c14e}.gmail{display:inline-block}
 .aksi{display:grid;gap:12px;margin-top:28px}
 .aksi>*{font:500 15px/1 var(--mono);border:1px solid #1b1a19;padding:16px;text-align:center;background:#fff;color:#1b1a19;text-decoration:none;cursor:pointer}
 .aksi button{background:#1b1a19;color:#fff}.aksi>*:hover{background:#f2c14e;color:#1b1a19}
@@ -60,5 +62,5 @@ b{font-weight:500}#kar b{display:block;font-size:15px}
 @media(max-width:800px){body{display:block}aside{border:0;border-bottom:2px solid #1b1a19;padding:32px 20px}.t li{grid-template-columns:1fr}.t span:last-child{text-align:left}}
 @media(pointer:coarse){#kon a{display:inline-block;padding-block:9px}main a{padding-block:8px}}
 @media(min-width:1800px){body{font-size:18px;grid-template-columns:480px 1fr}main{max-width:1500px}#kon,#kar li{font-size:17px}#kar b{font-size:18px}}
-@media print{@page{margin:12mm}#kon{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:10px;font-size:11px}#kar b{font-size:12px}aside p{margin-top:5px}body{display:block;font-size:11px}.aksi{display:none}aside{border:0;padding:0;background:none}main{padding:0;max-width:none}h1{font-size:34px}h2{font-size:20px;margin:14px 0 6px}#kar{grid-template-columns:1fr 1fr;gap:6px}#kar li,.t li,#pub li{font-size:11px;padding:4px 8px;break-inside:avoid}.t li{grid-template-columns:1.1fr 1.3fr 150px}#kar li{print-color-adjust:exact}}
+@media print{@page{margin:12mm}#kon button,.gmail{display:none!important}#kon{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:10px;font-size:11px}#kar b{font-size:12px}aside p{margin-top:5px}body{display:block;font-size:11px}.aksi{display:none}aside{border:0;padding:0;background:none}main{padding:0;max-width:none}h1{font-size:34px}h2{font-size:20px;margin:14px 0 6px}#kar{grid-template-columns:1fr 1fr;gap:6px}#kar li,.t li,#pub li{font-size:11px;padding:4px 8px;break-inside:avoid}.t li{grid-template-columns:1.1fr 1.3fr 150px}#kar li{print-color-adjust:exact}}
 </style>

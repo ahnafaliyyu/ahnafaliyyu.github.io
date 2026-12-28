@@ -4,9 +4,10 @@ import Pejalan from './Pejalan.astro';
 import Album from './Album.astro';
 import Tautan from './Tautan.astro';
 import Cv from './Cv.astro';
+import Surat from './Surat.astro';
 import { kecil } from '../lib/foto.js';
 import { INK, LINE, R, person, perahu, kertas } from '../lib/gambar.js';
-import { profil, tentang, publikasi, sertifikat, tampilan, cv } from '../lib/data.js';
+import { profil, tentang, publikasi, sertifikat, tampilan, cv, surat } from '../lib/data.js';
 
 const PIC = {
   saya: ['0 60 340 420', person({ baju: '#2f6f8f' })],
@@ -56,7 +57,7 @@ const ketinting = perahu + `<path d="M-34 132H280M-10 142H60M150 142H240" stroke
         <div class="kabin">
           <p>{profil.lokasi}. {profil.status}</p>
           <div class="boxes">
-            <a href={`mailto:${profil.email}`}><span>{profil.email}</span><b>Kirim email</b></a>
+            <a href={surat.aplikasi} data-surat aria-haspopup="dialog"><span>{profil.email}</span><b>Kirim email</b></a>
             {profil.tautan.map(t => <a href={t.url} target="_blank" rel="noopener"><span>{t.teks}</span><b>{t.tombol}</b></a>)}
           </div>
         </div>
@@ -89,6 +90,7 @@ const ketinting = perahu + `<path d="M-34 132H280M-10 142H60M150 142H240" stroke
   </dialog>
 ))}
 {cv && <Cv />}
+<Surat />
 
 <style is:global>
 #kontak{--air:52%;color:#fff}

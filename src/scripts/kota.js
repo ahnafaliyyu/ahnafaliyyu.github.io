@@ -1,5 +1,6 @@
 // Satu-satunya JavaScript di situs publik: gerak dan interaksi. Isi halaman sudah jadi HTML saat build.
 import './foto.js';
+import './salin.js';
 import { capToko, capDemo, capGim, umumkan } from './paspor.js';
 
 const $ = (s, el = document) => el.querySelector(s);
@@ -200,6 +201,7 @@ $$('[data-buka]').forEach(a => a.addEventListener('click', e => { const d = $(`#
 
 // Tanpa skrip, atau dengan Ctrl, tautan CV langsung membuka PDF-nya.
 $$('[data-cv]').forEach(a => a.addEventListener('click', e => { if (!e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); $('#cv').showModal(); } }));
+$$('[data-surat]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); $('#surat').showModal(); }));
 
 /* ---------- Mini game: mesinnya baru diunduh saat pertama kali dibuka ---------- */
 const gim = $('#gim');

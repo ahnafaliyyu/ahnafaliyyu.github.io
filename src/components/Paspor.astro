@@ -1,7 +1,7 @@
 ---
 // Buku stempel. Daftarnya mengikuti ruko dan demo di data, jadi tidak perlu dirawat sendiri.
 // Tiap stempel juga menjadi jalan pintas ke tempatnya.
-import { kategori, profil, tampilan } from '../lib/data.js';
+import { kategori, surat, tampilan } from '../lib/data.js';
 import { coba } from '../lib/demo.js';
 const { paspor, gim } = tampilan;
 const halaman = [
@@ -27,7 +27,7 @@ const total = halaman.reduce((n, [, isi]) => n + isi.length, 0);
       <p>{paspor.ket}</p>
       <p class="kemajuan"><b data-jumlah>0/{total}</b><span><i></i></span></p>
     </div>
-    <div class="tamat" hidden><p>{paspor.penuh}</p><a class="btn" href={`mailto:${profil.email}`}>Kirim email</a></div>
+    <div class="tamat" hidden><p>{paspor.penuh}</p><a class="btn" href={surat.aplikasi} data-surat aria-haspopup="dialog">Kirim email</a></div>
     {halaman.map(([judul, isi]) => (
       <section>
         <h3>{judul}</h3>
