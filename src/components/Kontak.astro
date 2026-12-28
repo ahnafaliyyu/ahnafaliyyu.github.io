@@ -5,7 +5,7 @@ import Album from './Album.astro';
 import Tautan from './Tautan.astro';
 import Cv from './Cv.astro';
 import { kecil } from '../lib/foto.js';
-import { INK, LINE, R, person, kertas } from '../lib/gambar.js';
+import { INK, LINE, R, at, person, kertas } from '../lib/gambar.js';
 import { profil, tentang, publikasi, sertifikat, tampilan, cv } from '../lib/data.js';
 
 const PIC = {
@@ -14,7 +14,7 @@ const PIC = {
   piagam: ['0 0 194 136', `${R(2, 2, 190, 132, '#fff1d0', LINE)}${R(22, 26, 100, 9, INK)}${R(22, 48, 150, 7, '#a9764a')}${R(22, 66, 130, 7, '#a9764a')}<circle cx="160" cy="102" r="17" fill="#f0603f"/>`]
 };
 // Papan pengumuman: tentang saya, publikasi, dan sertifikat. Poster yang isinya kosong tidak ditempel.
-const { kontak: judul, poster: tulisan } = tampilan;
+const { kontak: judul, poster: tulisan, gim } = tampilan;
 const poster = [
   { ...tulisan.tentang, pic: 'saya', warna: '#f0603f', foto: profil.foto || tentang.foto[0]?.gambar },
   { ...tulisan.publikasi, pic: 'kertas', warna: '#f2c14e', isi: publikasi.map(p => ({ ...p, sub: [p.terbit, p.posisi] })) },
@@ -24,6 +24,11 @@ const poster = [
 const muka = await Promise.all(poster.map(p => kecil(p.foto, 180, 130, p.pic === 'saya' ? 'top' : 'attention')));
 const pesut = `<g class="badan"><path d="M-104 62L-150 66L-122 86L-126 118L-88 80Z" fill="#7488a0"/><path d="M-30 -52L-34 -78L2 -64Z" fill="#7488a0"/><path d="M-120 60C-112 -20 -30 -78 52 -60C96 -50 118 -20 112 6C108 26 86 30 66 22C10 4 -50 22 -92 74Z" fill="#8fa3b8"/><path d="M66 22C10 4 -50 22 -92 74C-60 20 20 -8 108 14Q92 30 66 22Z" fill="#dbe4ec"/><path d="M24 12Q30 50 4 62Q-2 34 2 8Z" fill="#7488a0"/><circle cx="84" cy="-18" r="5" fill="${INK}"/><path d="M84 8Q100 8 108 -2" fill="none" stroke="${INK}" stroke-width="3"/></g>
   <g transform="translate(-96 124) scale(.7)"><path class="percik" d="M-60 0Q-50 -40 -84 -56M-30 0Q-28 -50 -40 -76M10 0Q16 -46 36 -66M44 0Q56 -28 86 -36" fill="none" stroke="#dff3f5" stroke-width="8" stroke-linecap="round"/><ellipse rx="100" ry="13" fill="none" stroke="#dff3f5" stroke-width="5"/></g>`;
+// Ketinting yang ditambatkan di dermaga; menekannya membuka mini game.
+const dus = (x, y, w) => R(x, y, 40, 34, w, LINE) + R(x + 16, y, 8, 34, '#fff1d0');
+const ketinting = `${at(18, 2, .2, person({ baju: '#f0603f' }))}${dus(92, 64, '#2b7a74')}${dus(136, 64, '#f2c14e')}${dus(114, 30, '#b04a2f')}
+  <path d="M4 74L-26 116" stroke="${INK}" stroke-width="5"/><path d="M-6 82Q110 108 262 58Q246 128 190 130H30Q4 128 -6 82Z" fill="#c4453a"/><path d="M-6 82Q110 108 262 58L257 72Q110 120 -2 94Z" fill="#fff1d0"/>
+  <path d="M-34 132H280M-10 142H60M150 142H240" stroke="#dff3f5" stroke-width="4" stroke-linecap="round" opacity=".7"/>`;
 ---
 <section id="kontak" class="sc">
   <Malam />
@@ -45,7 +50,10 @@ const pesut = `<g class="badan"><path d="M-104 62L-150 66L-122 86L-126 118L-88 8
       </a>}
     </div>
     <div class="laut">
-      <button id="pesut" aria-label="Buat pesut melompat"><svg viewBox="-160 -90 290 230" aria-hidden="true" set:html={pesut} /></button>
+      <div class="air">
+        <button id="pesut" aria-label="Buat pesut melompat"><svg viewBox="-160 -90 290 230" aria-hidden="true" set:html={pesut} /></button>
+        {gim.tampil && <button id="perahu" data-gim aria-haspopup="dialog"><svg viewBox="-36 0 320 148" aria-hidden="true" set:html={ketinting} /><span><b>{gim.judul}</b><i>{gim.tombol}</i></span></button>}
+      </div>
       <div class="kapal">
         <h3>{judul.kapal}</h3>
         <div class="kabin">
@@ -107,7 +115,16 @@ const pesut = `<g class="badan"><path d="M-104 62L-150 66L-122 86L-126 118L-88 8
 .posters:has(button:hover) button:not(:hover){opacity:.5}
 .posters button:hover{transform:rotate(var(--r)) scale(1.04)}
 .laut{display:flex;flex-direction:column;margin-bottom:-14px}
-#pesut{width:min(270px,60%);align-self:flex-start}
+/* Pesut di kiri, ketinting mini game di kanan */
+.air{position:relative;z-index:2;display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin-bottom:22px}
+#pesut{flex:0 1 230px}
+#perahu{flex:0 1 270px;color:var(--ink)}
+#perahu svg{width:100%;height:auto;overflow:visible;transition:transform .3s var(--jeda)}
+#perahu:hover svg{transform:translateY(-6px) rotate(-1.5deg)}
+#perahu span{display:flex;flex-wrap:wrap;background:var(--cream);text-align:left;margin-top:4px}
+#perahu b{font:400 25px/1 var(--hand);text-transform:uppercase;white-space:nowrap;flex:1 0 auto;padding:12px 10px 7px 12px}
+#perahu i{font-style:normal;font-weight:500;font-size:14px;background:var(--mustard);flex:1 0 auto;display:grid;place-content:center;min-height:44px;padding:0 12px;transition:background .15s}
+#perahu:hover i{background:var(--tomato)}
 #pesut svg{width:100%;height:auto;overflow:visible}
 .badan{transform-box:view-box;transform-origin:50% 150%}
 .lompat .badan{animation:lompat 1.5s cubic-bezier(.3,.6,.5,1) both}
@@ -146,7 +163,6 @@ dialog p+p{margin-top:10px}
   #kontak{--air:42%}
   .tepi{grid-template-columns:1fr}
   .board{margin-bottom:0}
-  #pesut{width:210px;margin-bottom:-34px}
   .board::before,.board::after{height:0}
 }
 @media(max-width:600px){
@@ -158,6 +174,8 @@ dialog p+p{margin-top:10px}
   #kontak .ulang{right:auto;left:var(--px)}
   .board .geser{justify-content:flex-end}
   .kapal h3{font-size:34px;padding-inline:26px}
+  .air{margin-top:14px}#pesut{flex-basis:42%}#perahu{flex-basis:54%}
+  #perahu b{font-size:22px;padding-inline:10px}
   .kabin{margin:0 3%;padding-inline:10px}
 }
 @media(max-width:359px){.boxes a{grid-template-columns:1fr}.boxes span{text-align:center;min-height:38px}.boxes b{min-height:38px}}

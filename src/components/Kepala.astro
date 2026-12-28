@@ -6,7 +6,7 @@ const menu = [['karya', t.karya], ['juara', t.prestasi], ['peran', t.peran], ['s
 <header class="top">
   <a class="logo" href="#lab">{profil.nama}</a>
   <span id="jam" aria-hidden="true"><b>07.00</b><em>pagi</em></span>
-  <nav id="nav">{menu.map(([id, b]) => <a href={'#' + id}>{b.menu}</a>)}{dokumentasi.length > 0 && <a href={alamat('dokumentasi/')}>{t.dokumentasi.menu}</a>}{cv && <a href={cv.alamat} data-cv aria-haspopup="dialog">CV</a>}</nav>
+  <nav id="nav">{menu.map(([id, b]) => <a href={'#' + id}>{b.menu}</a>)}{dokumentasi.length > 0 && <a href={alamat('dokumentasi/')}>{t.dokumentasi.menu}</a>}{cv && <a href={cv.alamat} data-cv aria-haspopup="dialog">CV</a>}{t.gim.tampil && <a href="#perahu" data-gim aria-haspopup="dialog">{t.gim.menu}</a>}</nav>
   <a class="singkat" href={alamat('ringkas/')}><span>Versi </span>ringkas</a>
   <button id="burger" aria-expanded="false" aria-controls="nav" aria-label="Buka menu"><i></i><i></i><i></i></button>
 </header>

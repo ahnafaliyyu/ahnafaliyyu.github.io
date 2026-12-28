@@ -43,7 +43,7 @@ Bila ada isian yang salah, build berhenti dan menyebutkan file serta kolomnya. S
 | CV | Berkas PDF, judul, keterangan, tanggal diperbarui. Gambar halamannya dibuat otomatis dari PDF | Kosongkan berkasnya untuk menyembunyikan |
 | Tentang saya, Desa Sangkima | Cerita, foto, tautan | Foto dan tautannya |
 | Kategori karya | Papan arah di Jalan Karya | Ya |
-| Judul dan tulisan | Judul adegan, nama menu, judul di Google | Hanya diubah |
+| Judul dan tulisan | Judul adegan, nama menu, judul di Google, mini game (tulisan dan sakelar tampil) | Hanya diubah |
 
 ## Tautan dan foto
 
@@ -64,6 +64,7 @@ Semua entri punya kolom **Tautan** (sampai 6, tiap tautan punya tulisan sendiri)
 | Header, langit, latar kota | `Kepala.astro`, `Langit.astro`, `Latar.astro`, `Malam.astro` |
 | Warna, jalan, gaya bersama | `src/styles/kota.css` |
 | Gerak dan interaksi | `src/scripts/kota.js`, pembesar foto di `foto.js` |
+| Mini game Antar kiriman | Jendela di `src/components/Gim.astro`, permainan di `src/scripts/gim.js` (baru diunduh saat dibuka) |
 | Gambar SVG (karakter, topi, etalase) | `src/lib/gambar.js` |
 | Album dan pembesar foto | `Album.astro`, `Lihat.astro`, `src/lib/foto.js` |
 | Aturan pemeriksaan data | `src/lib/data.js` |

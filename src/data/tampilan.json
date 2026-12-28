@@ -51,5 +51,12 @@
       "judul": "Sertifikat",
       "kecil": "Python, SQL, machine learning, dan lainnya"
     }
+  },
+  "gim": {
+    "tampil": true,
+    "menu": "Main",
+    "judul": "Antar kiriman",
+    "ket": "Kemudikan ketinting menyusuri Mahakam, dan angkut paket untuk ruko-ruko di Jalan Karya. Bisakah kamu berlayar sampai malam?",
+    "tombol": "Main sebentar"
   }
 }

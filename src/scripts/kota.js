@@ -180,7 +180,7 @@ kartu.addEventListener('pointerover', e => sorot(e.target.closest('.card')?.data
 kartu.addEventListener('pointerleave', () => sorot());
 
 /* ---------- Dermaga ---------- */
-const papan = $('.posters'), dialog = $$('dialog:not(#lihat,#toko)');
+const papan = $('.posters'), dialog = $$('dialog:not(#lihat,#toko,#gim)');
 papan.addEventListener('click', e => dialog[nomor(e, papan)]?.showModal());
 dialog.forEach(d => d.addEventListener('click', e => {
   if (e.target !== d) return;
@@ -190,6 +190,29 @@ dialog.forEach(d => d.addEventListener('click', e => {
 
 // Tanpa skrip, atau dengan Ctrl, tautan CV langsung membuka PDF-nya.
 $$('[data-cv]').forEach(a => a.addEventListener('click', e => { if (!e.ctrlKey && !e.metaKey && !e.shiftKey) { e.preventDefault(); $('#cv').showModal(); } }));
+
+/* ---------- Mini game: mesinnya baru diunduh saat pertama kali dibuka ---------- */
+const gim = $('#gim');
+let bukaGim;
+const kunjungi = (c, i) => {
+  jalanKarya.scrollIntoView({ behavior: 'instant' });
+  pilih(c, i);
+  const b = deret[c].children[i];
+  b.scrollIntoView({ behavior: 'instant', block: 'nearest', inline: 'center' });
+  masuk(c, i, b);
+};
+$$('[data-gim]').forEach(a => a.addEventListener('click', async e => {
+  e.preventDefault();
+  gim.showModal();
+  try {
+    bukaGim ??= (await import('./gim.js')).siapkan(gim, kunjungi);
+    $$('[data-mulai]', gim).forEach(b => { b.disabled = false; });
+    bukaGim();
+  } catch {
+    $('[data-terbaik]', gim).textContent = 'Gim gagal dimuat. Periksa koneksi, lalu muat ulang halaman.';
+  }
+}));
+gim?.addEventListener('wheel', e => { if (!e.target.closest('section')) e.preventDefault(); }, { passive: false });
 
 const pesut = $('#pesut');
 const lompat = () => { pesut.classList.remove('lompat'); pesut.getBoundingClientRect(); pesut.classList.add('lompat'); };

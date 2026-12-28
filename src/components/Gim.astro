@@ -1,0 +1,78 @@
+---
+// Jendela mini game. Dibuka oleh semua elemen ber-data-gim; mesinnya ada di scripts/gim.js
+// dan baru diunduh saat jendela ini pertama kali dibuka.
+import { tampilan } from '../lib/data.js';
+const { gim } = tampilan;
+---
+<dialog id="gim" aria-labelledby="judul-gim">
+  <div class="papan-gim">
+    <p><b data-angka>0</b> paket</p>
+    <div class="nyawa" role="img" aria-label="Nyawa 3 dari 3">{[0, 1, 2].map(() => <svg viewBox="-22 -62 44 118"><path d="M0-60C15-40 20-10 19 24L14 54H-14L-19 24C-20-10-15-40 0-60z" /></svg>)}</div>
+    <button data-jeda hidden>Jeda</button>
+    <form method="dialog"><button>Tutup</button></form>
+  </div>
+  <div class="arena">
+    <canvas tabindex="-1" role="img" aria-label="Sungai Mahakam dilihat dari atas, dengan ketinting yang kamu kemudikan"></canvas>
+    <p class="kabar" hidden></p>
+    <section data-panel="awal">
+      <h2 id="judul-gim">{gim.judul}</h2>
+      <p>{gim.ket}</p>
+      <ul>
+        <li class="mouse">Gerakkan mouse, atau tekan tombol panah kiri dan kanan.</li>
+        <li class="jari">Geser jari ke kiri atau kanan di sungai.</li>
+        <li>Paket ditandai kotak berpita. Hindari kayu, pelampung, ponton, dan taksi sungai.</li>
+      </ul>
+      <p data-terbaik></p>
+      <button class="btn utama" data-mulai disabled>Mulai</button>
+    </section>
+    <section data-panel="jeda" hidden>
+      <h2>Berlabuh sebentar</h2>
+      <button class="btn utama" data-lanjut>Lanjutkan</button>
+      <button class="btn" data-mulai>Ulang dari pagi</button>
+    </section>
+    <section data-panel="akhir" hidden>
+      <h2></h2>
+      <p data-hasil></p>
+      <button class="btn utama" data-mulai>Main lagi</button>
+      <div class="tujuan"><h3>Antar paketnya, masuk ke rukonya</h3><div data-ruko></div></div>
+    </section>
+  </div>
+</dialog>
+
+<style is:global>
+#gim{width:100vw;height:100dvh;max-width:none;max-height:none;border:0;background:var(--sea);overflow:hidden}
+#gim[open]{display:flex;flex-direction:column}
+html:has(#gim[open]){overflow:hidden}
+html:has(#gim[open]) .sc *{animation-play-state:paused!important}
+#gim button{position:static;width:auto;height:auto;font:inherit;font-weight:500}
+.papan-gim{flex:none;height:var(--h);background:var(--bar);color:#fff;display:flex;align-items:center;gap:clamp(10px,2vw,20px);padding-inline:var(--px)}
+.papan-gim p{white-space:nowrap}
+.papan-gim b{display:inline-block;min-width:.6em;font:400 32px/1 var(--hand);color:var(--mustard);vertical-align:-3px}
+.nyawa{display:flex;gap:5px;margin-right:auto}
+.nyawa svg{height:32px;width:auto;fill:var(--mustard)}
+.nyawa .habis{fill:none;stroke:#8b979c;stroke-width:5}
+#gim .papan-gim button{min-height:44px;padding:0 14px;font-size:14px;background:var(--cream);color:var(--ink);transition:background .15s}
+#gim .papan-gim button:hover{background:var(--tomato)}
+.arena{flex:1;position:relative;display:grid;place-items:center;min-height:0;padding:12px}
+.arena canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;outline:0}
+.kabar{position:absolute;z-index:1;left:50%;bottom:max(14px,3%);translate:-50% 0;width:max-content;max-width:calc(100% - 24px);background:var(--cream);border:1px solid var(--ink);border-bottom:6px solid var(--w);padding:8px 14px 6px;font-size:14px;text-align:center;pointer-events:none}
+.arena section{position:relative;z-index:2;width:min(480px,100%);max-height:100%;overflow-y:auto;overscroll-behavior:contain;background:var(--cream);border:1px solid var(--ink);padding:26px 26px 24px}
+.arena section>p{margin-top:12px}
+.arena section>p:empty{display:none}
+.arena ul{margin:12px 0 0;padding-left:20px}.arena li+li{margin-top:4px}
+#gim .btn{margin-top:18px;padding:4px 20px;background:#fff;border:1px solid var(--ink)}
+#gim .utama{background:var(--ink);color:#fff}
+#gim .btn:hover{background:var(--tomato);color:var(--ink)}
+#gim .btn:disabled{background:#6b675f;cursor:progress}
+.tujuan{margin-top:22px}
+.tujuan h3{font-size:15px;font-weight:500}
+.tujuan>div{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#gim .tujuan button{min-height:44px;padding:9px 12px 5px;font:20px/1 var(--hand);text-transform:uppercase;background:#fff;color:var(--ink);border:1px solid var(--ink);border-bottom:6px solid var(--w);transition:background .15s}
+#gim .tujuan button:hover{background:var(--mustard)}
+.arena .jari{display:none}
+@media(pointer:coarse){.arena .jari{display:list-item}.arena .mouse{display:none}}
+@media(max-width:600px){.arena section{padding:20px 18px 18px}.papan-gim{padding-inline:14px 8px}#gim .papan-gim button{padding:0 11px}}
+@media(max-width:359px){.papan-gim{gap:8px}.nyawa svg{height:26px}}
+@media(max-height:500px){.arena section{width:min(640px,100%);padding:14px 18px}#gim .btn{margin-top:12px}}
+@media(min-width:1800px){.arena section{width:600px}#gim .papan-gim button,.kabar{font-size:16px}#gim .tujuan button{font-size:25px}}
+</style>

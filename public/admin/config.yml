@@ -379,6 +379,17 @@ singletons:
           - { name: judul, label: Judul, widget: text, hint: Baris baru ikut tampil }
           - { name: papan, label: Judul papan pengumuman }
           - { name: kapal, label: Judul kapal }
+      - name: gim
+        label: Mini game
+        widget: object
+        collapsed: true
+        hint: Paket di dalam gim mengikuti ruko di menu Karya
+        fields:
+          - { name: tampil, label: Tampilkan mini game, widget: boolean, default: true, required: false }
+          - { name: menu, label: Tulisan di menu, maxlength: 14 }
+          - { name: judul, label: Judul }
+          - { name: ket, label: Kalimat pembuka, widget: text }
+          - { name: tombol, label: Tulisan di perahu, maxlength: 18 }
       - name: poster
         label: Poster
         widget: object
