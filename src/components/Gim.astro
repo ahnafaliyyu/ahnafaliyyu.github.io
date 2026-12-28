@@ -20,8 +20,12 @@ const { gim } = tampilan;
       <ul>
         <li class="mouse">Gerakkan mouse, atau tekan tombol panah kiri dan kanan.</li>
         <li class="jari">Geser jari ke kiri atau kanan di sungai.</li>
-        <li>Paket ditandai kotak berpita. Hindari kayu, pelampung, ponton, dan taksi sungai.</li>
       </ul>
+      <dl class="kenali">
+        <div><dt>Ambil</dt><dd><canvas data-benda="paket"></canvas>Paket</dd></div>
+        <div><dt>Penolong</dt><dd><canvas data-benda="pesut"></canvas>Nyawa +1</dd></div>
+        <div class="awas"><dt>Hindari</dt><dd><canvas data-benda="kayu"></canvas>Kayu</dd><dd><canvas data-benda="pelampung"></canvas>Pelampung</dd><dd><canvas data-benda="ponton"></canvas>Ponton</dd><dd><canvas data-benda="taksi"></canvas>Taksi sungai</dd></div>
+      </dl>
       <p data-terbaik></p>
       <button class="btn utama" data-mulai disabled>Mulai</button>
     </section>
@@ -54,14 +58,23 @@ html:has(#gim[open]) .sc *{animation-play-state:paused!important}
 #gim .papan-gim button{min-height:44px;padding:0 14px;font-size:14px;background:var(--cream);color:var(--ink);transition:background .15s}
 #gim .papan-gim button:hover{background:var(--tomato)}
 .arena{flex:1;position:relative;display:grid;place-items:center;min-height:0;padding:12px}
-.arena canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;outline:0}
+.arena>canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;outline:0}
 .kabar{position:absolute;z-index:1;left:50%;bottom:max(14px,3%);translate:-50% 0;width:max-content;max-width:calc(100% - 24px);background:var(--cream);border:1px solid var(--ink);border-bottom:6px solid var(--w);padding:8px 14px 6px;font-size:14px;text-align:center;pointer-events:none}
 .arena section{position:relative;z-index:2;width:min(480px,100%);max-height:100%;overflow-y:auto;overscroll-behavior:contain;background:var(--cream);border:1px solid var(--ink);padding:26px 26px 24px}
 .arena section>p{margin-top:12px}
 .arena section>p:empty{display:none}
 .arena ul{margin:12px 0 0;padding-left:20px}.arena li+li{margin-top:4px}
+/* Pengenalan benda, memakai gambar yang sama dengan di sungai */
+.kenali{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.kenali>div{flex:1 0 auto;display:flex;flex-wrap:wrap;gap:0 6px;background:#79b8b6;border:1px solid var(--ink);padding:0 8px 7px}
+.kenali .awas{flex-basis:100%;justify-content:space-between}
+.kenali dt{flex:0 0 100%;margin:0 -8px 4px;width:calc(100% + 16px);max-width:none;flex-basis:calc(100% + 16px);background:var(--mustard);font:21px/1 var(--hand);text-transform:uppercase;padding:6px 8px 3px}
+.kenali .awas dt{background:var(--tomato)}
+.kenali dd{margin:0 auto;font-size:12px;text-align:center}
+.kenali canvas{display:block;width:60px;height:52px;margin:0 auto}
 #gim .btn{margin-top:18px;padding:4px 20px;background:#fff;border:1px solid var(--ink)}
 #gim .utama{background:var(--ink);color:#fff}
+#gim [data-panel=awal]>.btn{position:sticky;bottom:0}
 #gim .btn:hover{background:var(--tomato);color:var(--ink)}
 #gim .btn:disabled{background:#6b675f;cursor:progress}
 .tujuan{margin-top:22px}
@@ -72,7 +85,7 @@ html:has(#gim[open]) .sc *{animation-play-state:paused!important}
 .arena .jari{display:none}
 @media(pointer:coarse){.arena .jari{display:list-item}.arena .mouse{display:none}}
 @media(max-width:600px){.arena section{padding:20px 18px 18px}.papan-gim{padding-inline:14px 8px}#gim .papan-gim button{padding:0 11px}}
-@media(max-width:359px){.papan-gim{gap:8px}.nyawa svg{height:26px}}
-@media(max-height:500px){.arena section{width:min(640px,100%);padding:14px 18px}#gim .btn{margin-top:12px}}
+@media(max-width:359px){.arena section{padding:14px 14px 12px}.arena section>p,.arena ul,.kenali{margin-top:8px}.kenali{gap:6px}.kenali>div{flex-basis:0;padding:0 5px 4px}.kenali dt{margin-inline:-5px;flex-basis:calc(100% + 10px);width:calc(100% + 10px)}.kenali .awas{flex-basis:100%}.kenali dd{font-size:11px}.kenali canvas{width:46px;height:40px}#gim .btn{margin-top:10px}.papan-gim{gap:8px}.nyawa svg{height:26px}}
+@media(max-height:500px){.arena section{width:min(640px,100%);padding:14px 18px}#gim .btn{margin-top:10px}.arena section>p,.arena ul,.kenali{margin-top:6px}.kenali{flex-wrap:nowrap}.kenali>div{padding-bottom:4px}.kenali .awas{flex:1 1 auto}.kenali canvas{width:46px;height:40px}}
 @media(min-width:1800px){.arena section{width:600px}#gim .papan-gim button,.kabar{font-size:16px}#gim .tujuan button{font-size:25px}}
 </style>

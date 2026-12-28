@@ -52,6 +52,9 @@ const GAMBAR = {
 // Ukuran yang dihitung saat bertabrakan, sedikit lebih kecil daripada gambarnya supaya terasa adil.
 const UKUR = { kayu: [100, 20], pelampung: [30, 30], ponton: [80, 176], taksi: [100, 32], paket: [54, 50], pesut: [56, 90] };
 
+// Label pengenalan untuk pemain baru; angkanya = berapa kali label itu ditampilkan.
+const KENALAN = { paket: ['Ambil', 2], pesut: ['Penolong', 1], kayu: ['Hindari', 1], pelampung: ['Hindari', 1], ponton: ['Hindari', 1], taksi: ['Hindari', 1] };
+
 const cap = (c, gambar) => {
   for (const [w, d, g] of gambar) {
     c.fillStyle = w;
@@ -73,6 +76,7 @@ export const siapkan = (dialog, kunjungi) => {
   /* ---------- Ukuran: sungai di tengah, titik nol di tengah sungai ---------- */
   let skala = 1, T = 760, L = 400, S = 340, main = false, bingkai = 0, lalu = 0;
   let p, benda, darat, riak, jejak, antrean, dibawa;
+  const dikenal = {}; // berapa kali tiap benda sudah diberi label
   const ukur = () => {
     const w = kanvas.clientWidth, h = kanvas.clientHeight, d = Math.min(devicePixelRatio || 1, 2);
     if (!w || !h) return;
@@ -99,7 +103,10 @@ export const siapkan = (dialog, kunjungi) => {
     riak = Array.from({ length: 30 }, () => ({ x: acak(-.5, .5), y: acak(0, 1), l: acak(14, 46), k: Math.random() < .3 }));
     hiasi();
   };
-  const taruh = (j, x, y, lain) => benda.push({ j, x, y, w: UKUR[j]?.[0], h: UKUR[j]?.[1], ...lain });
+  const taruh = (j, x, y, lain) => {
+    const label = !terbaik && KENALAN[j] && (dikenal[j] = (dikenal[j] || 0) + 1) <= KENALAN[j][1] && KENALAN[j][0];
+    benda.push({ j, x, y, w: UKUR[j]?.[0], h: UKUR[j]?.[1], label, ...lain });
+  };
 
   // Satu baris rintangan. Selalu ada satu celah kosong yang bisa dicapai dari celah sebelumnya.
   const baris = () => {
@@ -133,12 +140,12 @@ export const siapkan = (dialog, kunjungi) => {
   };
 
   /* ---------- Satu langkah permainan ---------- */
-  const tulis = (teks, warna) => {
+  const tulis = (teks, warna, lama = 2200) => {
     kabar.textContent = teks;
     kabar.style.setProperty('--w', warna);
     kabar.hidden = false;
     kabar.getAnimations().forEach(a => a.cancel());
-    kabar.animate([{ opacity: 1 }, { opacity: 1, offset: .8 }, { opacity: 0 }], { duration: 2200 }).onfinish = () => { kabar.hidden = true; };
+    kabar.animate([{ opacity: 1 }, { opacity: 1, offset: .8 }, { opacity: 0 }], { duration: lama }).onfinish = () => { kabar.hidden = true; };
   };
   const papan = () => {
     angka.textContent = p.kiriman;
@@ -189,11 +196,12 @@ export const siapkan = (dialog, kunjungi) => {
 
   /* ---------- Menggambar ---------- */
   const pada = (x, y, r, s, f) => { c.save(); c.translate(x, y); if (r) c.rotate(r); if (s !== 1) c.scale(s, s); f(); c.restore(); };
-  const kotak = (w, x, y, l, t) => { c.fillStyle = w; c.fillRect(x, y, l, t); };
-  const paket = (warna, u) => {
+  const kuas = c;
+  const kotak = (w, x, y, l, t, c = kuas) => { c.fillStyle = w; c.fillRect(x, y, l, t); };
+  const paket = (warna, u, c = kuas) => {
     c.lineWidth = 3; c.strokeStyle = INK;
-    c.strokeRect(-u, -u, 2 * u, 2 * u); kotak(warna, -u, -u, 2 * u, 2 * u);
-    kotak('#fff1d0', -u, -u * .2, 2 * u, u * .4); kotak('#fff1d0', -u * .2, -u, u * .4, 2 * u);
+    c.strokeRect(-u, -u, 2 * u, 2 * u); kotak(warna, -u, -u, 2 * u, 2 * u, c);
+    kotak('#fff1d0', -u, -u * .2, 2 * u, u * .4, c); kotak('#fff1d0', -u * .2, -u, u * .4, 2 * u, c);
   };
   const buih = (o, w, h) => { c.strokeStyle = '#ffffff8c'; c.lineWidth = 3; c.beginPath(); c.ellipse(0, 0, w, h, 0, 0, 7); c.stroke(); };
   const gambar = () => {
@@ -228,6 +236,14 @@ export const siapkan = (dialog, kunjungi) => {
       cap(c, GAMBAR.perahu);
       p.muatan.forEach((w, i) => pada(0, 4 - i * 19, 0, 1, () => paket(w, 7.5)));
     });
+
+    // Label pengenalan di atas benda yang baru pertama kali muncul
+    c.font = `25px ${tulisan}`; c.textAlign = 'center';
+    for (const o of benda) if (o.label && o.y < p.y + 40) {
+      const l = c.measureText(o.label.toUpperCase()).width + 22, x = jepit(o.x, l / 2 - S / 2 + 4, S / 2 - l / 2 - 4), y = o.y + o.h / 2 + (o.j === 'ponton' ? 12 : 22);
+      kotak(INK, x - l / 2 - 2, y - 2, l + 4, 36); kotak(o.label === 'Hindari' ? '#f0603f' : '#f2c14e', x - l / 2, y, l, 32);
+      c.fillStyle = INK; c.fillText(o.label.toUpperCase(), x, y + 25);
+    }
 
     // Daratan di kiri dan kanan
     for (const sisi of [-1, 1]) {
@@ -269,7 +285,10 @@ export const siapkan = (dialog, kunjungi) => {
   };
   const jalankan = () => { cancelAnimationFrame(bingkai); main = true; p.arah = 0; tekanan.clear(); panel(); lalu = performance.now(); bingkai = requestAnimationFrame(putar); };
   const berhenti = () => { if (main) { main = false; panel(jeda); } };
-  const mulai = () => { baru(); papan(); kabar.hidden = true; jalankan(); };
+  const mulai = () => {
+    baru(); papan(); kabar.hidden = true; jalankan();
+    if (!terbaik) tulis(matchMedia('(pointer:coarse)').matches ? 'Geser jari ke kiri atau kanan untuk membelok' : 'Gerakkan mouse, atau tekan panah kiri dan kanan', '#f2c14e', 4200);
+  };
   const selesai = () => {
     main = false;
     kabar.hidden = true;
@@ -317,6 +336,15 @@ export const siapkan = (dialog, kunjungi) => {
     if (b) b.matches('[data-lanjut]') ? jalankan() : mulai();
   });
   new ResizeObserver(ukur).observe(kanvas);
+
+  // Gambar pengenalan di panel awal
+  for (const k of dialog.querySelectorAll('[data-benda]')) {
+    const n = k.dataset.benda, g = k.getContext('2d'), s = { ponton: .5, kayu: .92, taksi: .84, pesut: .74 }[n] || 1.15;
+    k.width = 120; k.height = 104;
+    g.setTransform(s, 0, 0, s, 60, 52);
+    if (n === 'taksi') g.translate(-6, 0);
+    n === 'paket' ? paket('#2b7a74', 32, g) : cap(g, GAMBAR[n]);
+  }
 
   // Dipanggil tiap kali gimnya dibuka.
   return () => {

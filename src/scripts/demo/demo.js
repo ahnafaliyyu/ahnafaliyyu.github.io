@@ -27,7 +27,7 @@ const urut = el => {
     mulai = false;
     data = DATA[nama](N);
     jalur.forEach((b, k) => { b.className = ''; b.removeAttribute('aria-disabled'); b.children[1].textContent = 'Pilih jalur ini'; lukis(k, data); });
-    pesan.textContent = 'Semua jalur mendapat data yang sama. Tebak siapa yang paling hemat langkah, lalu klik jalurnya.';
+    pesan.textContent = 'Semua jalur mendapat data yang sama. Siapa yang menang?';
     lagi.hidden = true;
   };
   const balap = tebakan => {
@@ -149,7 +149,7 @@ const pohon = el => {
   };
   form.addEventListener('submit', e => { e.preventDefault(); kerja(e.submitter?.value || 'tanam', +isi.value); isi.select(); });
   buah.addEventListener('click', e => { const t = e.target.closest('g')?.querySelector('text'); if (t) isi.value = t.textContent; });
-  const awal = () => { sorotan++; akar = null; urutan = [...AWAL]; AWAL.forEach(v => { akar = tanam(akar, v); }); tata(); kata('Angka kecil tumbuh ke kiri, angka besar ke kanan. Tanam angkamu sendiri, atau cari 40.'); };
+  const awal = () => { sorotan++; akar = null; urutan = [...AWAL]; AWAL.forEach(v => { akar = tanam(akar, v); }); tata(); kata('Angka kecil tumbuh ke kiri, angka besar ke kanan.'); };
   el.lastElementChild.addEventListener('click', e => {
     const a = e.target.dataset.a;
     if (a === 'ulang') awal();
@@ -189,7 +189,7 @@ const bursa = el => {
     cr.classList.toggle('kacau', !taat);
     cr.textContent = taat ? `Penilaianmu konsisten (CR ${angka(h.cr)}, batasnya 0,10).` : `Penilaianmu saling bertentangan (CR ${angka(h.cr)}, batasnya 0,10). Coba geser salah satunya.`;
     urut.forEach((i, p) => { const l = baris[i]; l.style.setProperty('--p', p); l.classList.toggle('juara', !p); l.setAttribute('aria-posinset', p + 1); l.children[0].textContent = p + 1; l.children[1].lastElementChild.style.transform = `scaleX(${nilai[i]})`; l.children[2].textContent = angka(nilai[i]); });
-    if (teratas !== urut[0]) { pesan.textContent = `${nama[urut[0]]} ${teratas < 0 ? 'ada' : 'naik'} di peringkat satu. Geser kriterianya untuk mengubah urutan.`; teratas = urut[0]; }
+    if (teratas !== urut[0]) { pesan.textContent = `${nama[urut[0]]} ${teratas < 0 ? 'ada' : 'naik'} di peringkat satu.`; teratas = urut[0]; }
   };
   geser.forEach(g => g.addEventListener('input', hitung));
   el.lastElementChild.addEventListener('click', () => { PASANG.forEach((p, k) => { geser[k].value = p[2]; }); hitung(); });

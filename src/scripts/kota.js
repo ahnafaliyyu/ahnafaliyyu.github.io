@@ -203,6 +203,7 @@ const kunjungi = (c, i) => {
   b.scrollIntoView({ behavior: 'instant', block: 'nearest', inline: 'center' });
   masuk(c, i, b);
 };
+$$('[data-coba]').forEach(b => b.addEventListener('click', () => kunjungi(...b.dataset.coba.split(',').map(Number))));
 $$('[data-gim]').forEach(a => a.addEventListener('click', async e => {
   e.preventDefault();
   gim.showModal();

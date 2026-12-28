@@ -15,10 +15,25 @@ const etalase = new Map(await Promise.all(kategori.flatMap(k => k.karya).map(asy
 const dinding = new Map(await Promise.all(kategori.flatMap(k => k.karya).map(async p => [p, await album([...p.foto, ...p.pajangan], 240, 170, true)])));
 // Demo yang bisa dicoba di dalam toko. Alatnya dibuat scripts/demo/demo.js saat pengunjung masuk.
 const DEMO = {
-  urut: ['Adu cepat pengurutan', 'Empat algoritma mengurutkan 24 batang yang sama. Satu langkah berarti satu perbandingan atau satu pemindahan.'],
-  pohon: ['Kebun pohon biner', 'Tiap buah adalah satu angka. Karena letaknya teratur, mencari satu angka cukup mengikuti satu dahan.'],
-  bursa: ['Timbang dan urutkan', 'AHP mengubah perbandinganmu menjadi bobot, lalu TOPSIS mengurutkan perusahaan menurut kedekatannya dengan kondisi ideal. Laba diukur dengan ROE, kas dengan current ratio, dan utang dengan DER.', 'Data contoh untuk peragaan: bukan angka dari makalah, dan bukan saran investasi.']
+  urut: {
+    judul: 'Adu cepat pengurutan', pendek: 'Adu algoritma',
+    ket: 'Empat algoritma mengurutkan 24 batang yang sama. Satu langkah berarti satu perbandingan atau satu pemindahan.',
+    cara: 'pilih susunan data, lalu pilih algoritma yang menurutmu paling hemat langkah.'
+  },
+  pohon: {
+    judul: 'Kebun pohon biner', pendek: 'Pohon biner',
+    ket: 'Tiap buah adalah satu angka. Karena letaknya teratur, mencari satu angka cukup mengikuti satu dahan.',
+    cara: 'tekan Cari untuk mencari 45, lalu Tanam. Buah yang menyala adalah jalur yang diperiksa.'
+  },
+  bursa: {
+    judul: 'Timbang dan urutkan', pendek: 'AHP-TOPSIS',
+    ket: 'AHP mengubah perbandinganmu menjadi bobot, lalu TOPSIS mengurutkan perusahaan menurut kedekatannya dengan kondisi ideal. Laba diukur dengan ROE, kas dengan current ratio, dan utang dengan DER.',
+    cara: 'geser ke arah kriteria yang menurutmu lebih penting, lalu lihat urutan perusahaannya berubah.',
+    catatan: 'Data contoh untuk peragaan: bukan angka dari makalah, dan bukan saran investasi.'
+  }
 };
+// Jalan pintas ke semua toko yang punya demo, supaya terlihat dari kategori mana pun.
+const coba = kategori.flatMap((k, c) => k.karya.map((p, i) => DEMO[p.demo] && { ke: `${c},${i}`, teks: DEMO[p.demo].pendek })).filter(Boolean);
 const KOTAK = ['#f2c14e', '#7fb3a6', '#f3a9b5', '#fff1d0', '#e58b5f'];
 
 const gambarRuko = p => {
@@ -38,6 +53,7 @@ const gambarRuko = p => {
       <div class="arah" role="group" aria-label="Kategori karya">
         {kategori.map((k, c) => <button aria-pressed={String(c === 0)}>{k.nama}</button>)}
       </div>
+      {coba.length > 0 && <div class="coba" role="group" aria-label="Toko yang bisa dicoba"><b>Bisa dicoba</b>{coba.map(t => <button data-coba={t.ke} aria-haspopup="dialog">{t.teks}</button>)}</div>}
     </div>
     <div class="resep" aria-live="polite">
       {kategori.map((k, c) => k.karya.map((p, i) => (
@@ -69,8 +85,9 @@ const gambarRuko = p => {
         <div class="cerita"><h3>{p.nama}</h3><p>{p.ket}</p><Tautan isi={p.tautan} class="btn" /></div>
         {p.bahan.length > 0 && <ul class="rak" aria-label="Teknologi">{p.bahan.map((b, n) => <li style={`--k:${KOTAK[n % 5]}`}>{b}</li>)}</ul>}
       </div>
-      {DEMO[p.demo] && <section class="demo" aria-label={DEMO[p.demo][0]}>
-        <h3>{DEMO[p.demo][0]}</h3><p>{DEMO[p.demo][1]}</p>{DEMO[p.demo][2] && <p class="catatan">{DEMO[p.demo][2]}</p>}
+      {DEMO[p.demo] && <section class="demo" aria-label={DEMO[p.demo].judul}>
+        <h3>{DEMO[p.demo].judul}</h3><p>{DEMO[p.demo].ket}</p>{DEMO[p.demo].catatan && <p class="catatan">{DEMO[p.demo].catatan}</p>}
+        <p class="cara"><b>Cara mencoba:</b> {DEMO[p.demo].cara}</p>
         <div data-demo={p.demo}><p>Menyiapkan alatnya…</p></div>
       </section>}
       <div class:list={['pajangan', { sedikit: dinding.get(p).length < 2 }]} style={`--n:${dinding.get(p).length + p.piagam.length + (p.foto.length || DEMO[p.demo] ? 0 : 1)}`}>
@@ -90,6 +107,12 @@ const gambarRuko = p => {
 .arah button:hover{background:#fff}
 .arah [aria-pressed=true]{background:var(--tomato)}
 .arah button:focus-visible{outline-offset:-4px;outline-color:var(--ink)}
+/* Jalan pintas ke toko yang punya demo */
+.coba{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;font-size:14px;white-space:nowrap}
+.coba>*{flex:none}
+.coba b{font-weight:500}
+.coba button{min-height:40px;padding:0 13px;background:var(--mustard);border:1px solid var(--ink);font-weight:500;transition:background .15s}
+.coba button:hover{background:#fff}
 .resep{scroll-margin-top:12px}
 .resep article{display:grid;grid-template-columns:2fr 4fr;min-height:150px;border:1px solid var(--ink);background:var(--cream)}
 .resep article:has(.album){grid-template-columns:2fr 4fr 2.4fr}
@@ -113,7 +136,7 @@ const gambarRuko = p => {
 .masuk-toko:hover{background:var(--tomato);color:var(--ink)}
 .pajang{transform-box:fill-box;transform-origin:50% 100%;transition:transform .4s var(--jeda)}
 .ruko button:hover .pajang{transform:scale(1.07) rotate(-2deg)}
-@media(pointer:coarse){.masuk-toko{min-height:44px}.resep p~a{padding-block:11px;margin-top:0}}
+@media(pointer:coarse){.masuk-toko,.coba button{min-height:44px}.resep p~a{padding-block:11px;margin-top:0}}
 @media(max-width:1100px){.arah{gap:6px}.arah button{font-size:20px;padding:13px 22px 11px 12px}}
 @media(max-width:900px) and (min-height:501px){
   .atas{grid-template-columns:1fr}
@@ -124,6 +147,7 @@ const gambarRuko = p => {
 }
 @media(max-width:600px){
   .arah{gap:4px;margin-top:14px}.arah button{font-size:18px;padding:14px 18px 12px 10px;clip-path:polygon(0 0,calc(100% - 12px) 0,100% 50%,calc(100% - 12px) 100%,0 100%)}
+  .coba{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:12px calc(var(--px)*-1) 0;padding-inline:var(--px)}
   .atas{gap:14px;min-height:0}
   .resep article,.resep article:has(.album){grid-template-columns:1fr;grid-template-rows:auto 1fr;min-height:176px}
   .resep article>*{padding:10px 12px;font-size:14px}
