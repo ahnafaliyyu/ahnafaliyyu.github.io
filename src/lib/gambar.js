@@ -90,3 +90,14 @@ export const kota = (alas, k, warna, jendela, geser = 0) => {
 // Karakter berdiri lengkap dengan kaki
 export const orang = (o = {}) => `<path class="kaki" d="M84 500H138V640H74V626Q74 612 84 612Z" fill="#27333a"/><path class="kaki" d="M162 500H216V612Q226 612 226 626V640H162Z" fill="#27333a"/>${person({ baju: '#2f6f8f', pose: 'jalan', ...o })}`;
 export const bus = nama => `${R(0, -290, 520, 250, '#f0603f', 'rx="22"')}${R(0, -110, 520, 30, '#fff1d0')}${seq(4, i => R(28 + i * 92, -232, 76, 84, '#dff3f5', 'rx="6"'))}${R(404, -232, 88, 178, '#dff3f5', 'rx="6"')}<path d="M448 -232V-54" stroke="${INK}" stroke-width="5"/>${R(110, -282, 250, 40, INK)}${mid(235, -252, nama, Math.min(30, 380 / nama.length), '#f2c14e')}${[110, 420].map(x => `<circle cx="${x}" cy="-34" r="36" fill="${INK}"/><circle cx="${x}" cy="-34" r="14" fill="#c9d0cf"/>`).join('')}`;
+
+/* ---------- Ketinting bermuatan paket: di dermaga, dan di atas pikap di layar pertama ---------- */
+const dus = (x, y, w) => R(x, y, 40, 34, w, LINE) + R(x + 16, y, 8, 34, '#fff1d0');
+export const perahu = `${at(18, 2, .2, person({ baju: '#f0603f' }))}${dus(92, 64, '#2b7a74')}${dus(136, 64, '#f2c14e')}${dus(114, 30, '#b04a2f')}
+  <path d="M4 74L-26 116" stroke="${INK}" stroke-width="5"/><path d="M-6 82Q110 108 262 58Q246 128 190 130H30Q4 128 -6 82Z" fill="#c4453a"/><path d="M-6 82Q110 108 262 58L257 72Q110 120 -2 94Z" fill="#fff1d0"/>`;
+const roda = x => `<g transform="translate(${x} 168)"><g class="roda"><circle r="25" fill="${INK}"/><circle r="11" fill="#c9b897"/><path d="M-11 0H11M0-11V11" stroke="${INK}" stroke-width="4"/></g></g>`;
+// Pikap pengangkut ketinting; papan di baknya mengajak main.
+export const pikap = (ajak, judul) => `${at(34, -10, .92, perahu)}
+  <path d="M302 164V62H362Q376 62 384 76L402 108H424Q436 108 436 122V164Z" fill="#2f6f8f"/><path d="M322 78H360Q368 78 372 86L384 108H322Z" fill="#dff3f5"/>${R(302, 124, 134, 8, '#fff1d0')}${R(424, 134, 12, 14, '#f2c14e')}
+  ${R(6, 106, 300, 56, '#f2c14e', `stroke="${INK}" stroke-width="4"`)}${R(6, 106, 84, 56, INK)}${mid(48, 145, ajak, Math.min(33, 150 / ajak.length), '#fff')}${mid(197, 145, judul, Math.min(33, 430 / judul.length))}
+  ${roda(72)}${roda(364)}`;

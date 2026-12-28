@@ -333,21 +333,21 @@ singletons:
         widget: object
         collapsed: true
         fields:
-          - { name: menu, label: Tulisan di menu, maxlength: 14 }
+          - { name: menu, label: Tulisan di menu dan pikap, maxlength: 14 }
           - { name: judul, label: Judul, widget: text, hint: Baris baru ikut tampil }
       - name: prestasi
         label: Prestasi
         widget: object
         collapsed: true
         fields:
-          - { name: menu, label: Tulisan di menu, maxlength: 14 }
+          - { name: menu, label: Tulisan di menu dan pikap, maxlength: 14 }
           - { name: judul, label: Judul, widget: text, hint: Baris baru ikut tampil }
       - name: peran
         label: Peran
         widget: object
         collapsed: true
         fields:
-          - { name: menu, label: Tulisan di menu, maxlength: 14 }
+          - { name: menu, label: Tulisan di menu dan pikap, maxlength: 14 }
           - { name: judul, label: Judul, widget: text, hint: Baris baru ikut tampil }
       - name: desa
         label: Desa
@@ -360,7 +360,7 @@ singletons:
         widget: object
         collapsed: true
         fields:
-          - { name: menu, label: Tulisan di menu, maxlength: 14 }
+          - { name: menu, label: Tulisan di menu dan pikap, maxlength: 14 }
           - { name: judul, label: Judul, widget: text, hint: Baris baru ikut tampil }
           - { name: ket, label: Kalimat pembuka, required: false }
       - name: dokumentasi
@@ -368,7 +368,7 @@ singletons:
         widget: object
         collapsed: true
         fields:
-          - { name: menu, label: Tulisan di menu, maxlength: 14 }
+          - { name: menu, label: Tulisan di menu dan pikap, maxlength: 14 }
           - { name: judul, label: Judul }
           - { name: ket, label: Kalimat pembuka, required: false }
       - name: kontak
@@ -376,7 +376,7 @@ singletons:
         widget: object
         collapsed: true
         fields:
-          - { name: menu, label: Tulisan di menu, maxlength: 14 }
+          - { name: menu, label: Tulisan di menu dan pikap, maxlength: 14 }
           - { name: judul, label: Judul, widget: text, hint: Baris baru ikut tampil }
           - { name: papan, label: Judul papan pengumuman }
           - { name: kapal, label: Judul kapal }
@@ -384,10 +384,10 @@ singletons:
         label: Mini game
         widget: object
         collapsed: true
-        hint: Paket di dalam gim mengikuti ruko di menu Karya
+        hint: Muncul sebagai pikap di layar pertama, tombol di menu, dan perahu di Kontak. Paketnya mengikuti ruko di menu Karya
         fields:
           - { name: tampil, label: Tampilkan mini game, widget: boolean, default: true, required: false }
-          - { name: menu, label: Tulisan di menu, maxlength: 14 }
+          - { name: menu, label: Tulisan di menu dan pikap, maxlength: 14 }
           - { name: judul, label: Judul }
           - { name: ket, label: Kalimat pembuka, widget: text }
           - { name: tombol, label: Tulisan di perahu, maxlength: 18 }

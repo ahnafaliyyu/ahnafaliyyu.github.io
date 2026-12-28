@@ -5,7 +5,7 @@ import Album from './Album.astro';
 import Tautan from './Tautan.astro';
 import Cv from './Cv.astro';
 import { kecil } from '../lib/foto.js';
-import { INK, LINE, R, at, person, kertas } from '../lib/gambar.js';
+import { INK, LINE, R, person, perahu, kertas } from '../lib/gambar.js';
 import { profil, tentang, publikasi, sertifikat, tampilan, cv } from '../lib/data.js';
 
 const PIC = {
@@ -25,10 +25,7 @@ const muka = await Promise.all(poster.map(p => kecil(p.foto, 180, 130, p.pic ===
 const pesut = `<g class="badan"><path d="M-104 62L-150 66L-122 86L-126 118L-88 80Z" fill="#7488a0"/><path d="M-30 -52L-34 -78L2 -64Z" fill="#7488a0"/><path d="M-120 60C-112 -20 -30 -78 52 -60C96 -50 118 -20 112 6C108 26 86 30 66 22C10 4 -50 22 -92 74Z" fill="#8fa3b8"/><path d="M66 22C10 4 -50 22 -92 74C-60 20 20 -8 108 14Q92 30 66 22Z" fill="#dbe4ec"/><path d="M24 12Q30 50 4 62Q-2 34 2 8Z" fill="#7488a0"/><circle cx="84" cy="-18" r="5" fill="${INK}"/><path d="M84 8Q100 8 108 -2" fill="none" stroke="${INK}" stroke-width="3"/></g>
   <g transform="translate(-96 124) scale(.7)"><path class="percik" d="M-60 0Q-50 -40 -84 -56M-30 0Q-28 -50 -40 -76M10 0Q16 -46 36 -66M44 0Q56 -28 86 -36" fill="none" stroke="#dff3f5" stroke-width="8" stroke-linecap="round"/><ellipse rx="100" ry="13" fill="none" stroke="#dff3f5" stroke-width="5"/></g>`;
 // Ketinting yang ditambatkan di dermaga; menekannya membuka mini game.
-const dus = (x, y, w) => R(x, y, 40, 34, w, LINE) + R(x + 16, y, 8, 34, '#fff1d0');
-const ketinting = `${at(18, 2, .2, person({ baju: '#f0603f' }))}${dus(92, 64, '#2b7a74')}${dus(136, 64, '#f2c14e')}${dus(114, 30, '#b04a2f')}
-  <path d="M4 74L-26 116" stroke="${INK}" stroke-width="5"/><path d="M-6 82Q110 108 262 58Q246 128 190 130H30Q4 128 -6 82Z" fill="#c4453a"/><path d="M-6 82Q110 108 262 58L257 72Q110 120 -2 94Z" fill="#fff1d0"/>
-  <path d="M-34 132H280M-10 142H60M150 142H240" stroke="#dff3f5" stroke-width="4" stroke-linecap="round" opacity=".7"/>`;
+const ketinting = perahu + `<path d="M-34 132H280M-10 142H60M150 142H240" stroke="#dff3f5" stroke-width="4" stroke-linecap="round" opacity=".7"/>`;
 ---
 <section id="kontak" class="sc">
   <Malam />
