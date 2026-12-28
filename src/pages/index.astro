@@ -11,6 +11,7 @@ import Sangkima from '../components/Sangkima.astro';
 import Riwayat from '../components/Riwayat.astro';
 import Kontak from '../components/Kontak.astro';
 import Gim from '../components/Gim.astro';
+import Paspor from '../components/Paspor.astro';
 import Lihat from '../components/Lihat.astro';
 import { tampilan } from '../lib/data.js';
 ---
@@ -27,6 +28,7 @@ import { tampilan } from '../lib/data.js';
     <Kontak />
   </main>
   {tampilan.gim.tampil && <Gim />}
+  {tampilan.paspor.tampil && <Paspor />}
   <Lihat />
 </Dasar>
 <script>import '../scripts/kota.js';</script>

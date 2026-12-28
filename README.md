@@ -43,7 +43,7 @@ Bila ada isian yang salah, build berhenti dan menyebutkan file serta kolomnya. S
 | CV | Berkas PDF, judul, keterangan, tanggal diperbarui. Gambar halamannya dibuat otomatis dari PDF | Kosongkan berkasnya untuk menyembunyikan |
 | Tentang saya, Desa Sangkima | Cerita, foto, tautan | Foto dan tautannya |
 | Kategori karya | Papan arah di Jalan Karya | Ya |
-| Judul dan tulisan | Judul adegan, nama menu, judul di Google, mini game (tulisan dan sakelar tampil), papan bukti di layar pertama | Hanya diubah |
+| Judul dan tulisan | Judul adegan, nama menu, judul di Google, mini game (tulisan dan sakelar tampil), papan bukti di layar pertama, paspor kota | Hanya diubah |
 
 ## Tautan dan foto
 
@@ -66,7 +66,8 @@ Semua entri punya kolom **Tautan** (sampai 6, tiap tautan punya tulisan sendiri)
 | Warna, jalan, gaya bersama | `src/styles/kota.css` |
 | Gerak dan interaksi | `src/scripts/kota.js`, pembesar foto di `foto.js` |
 | Mini game Antar kiriman | Jendela di `src/components/Gim.astro`, permainan di `src/scripts/gim.js` (baru diunduh saat dibuka) |
-| Demo di dalam toko | `src/scripts/demo/`: hitungan di `hitung.js`, tampilan di `demo.js` dan `demo.css` (baru diunduh saat masuk toko). ESP32 3D terpisah di `esp32.js`. Judulnya di `Karya.astro` |
+| Demo di dalam toko | `src/scripts/demo/`: hitungan di `hitung.js`, tampilan di `demo.js` dan `demo.css` (baru diunduh saat masuk toko). ESP32 3D terpisah di `esp32.js`. Judul dan petunjuknya di `src/lib/demo.js` |
+| Paspor kota | Buku dan stempelnya di `src/components/Paspor.astro`, catatannya di `src/scripts/paspor.js` (disimpan di peramban pengunjung, tidak dikirim ke mana pun) |
 | Gambar SVG (karakter, topi, etalase) | `src/lib/gambar.js` |
 | Album dan pembesar foto | `Album.astro`, `Lihat.astro`, `src/lib/foto.js` |
 | Aturan pemeriksaan data | `src/lib/data.js` |

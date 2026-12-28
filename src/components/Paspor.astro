@@ -1,0 +1,79 @@
+---
+// Buku stempel. Daftarnya mengikuti ruko dan demo di data, jadi tidak perlu dirawat sendiri.
+// Tiap stempel juga menjadi jalan pintas ke tempatnya.
+import { kategori, profil, tampilan } from '../lib/data.js';
+import { coba } from '../lib/demo.js';
+const { paspor, gim } = tampilan;
+const halaman = [
+  ['Toko', kategori.flatMap((k, c) => k.karya.map((p, i) => ({ kunci: `toko:${p.nama}`, nama: p.ruko || p.nama, warna: p.warna, ke: `${c},${i}` })))],
+  ['Demo', coba.filter((t, n) => coba.findIndex(x => x.jenis === t.jenis) === n).map(t => ({ kunci: `demo:${t.jenis}`, nama: t.teks, warna: t.warna, ke: t.ke }))],
+  ['Gim', gim.tampil ? [{ kunci: 'gim', nama: gim.judul, warna: '#2b6480' }] : []]
+].filter(([, isi]) => isi.length);
+const total = halaman.reduce((n, [, isi]) => n + isi.length, 0);
+---
+<div class="saku sembunyi">
+  <p class="cap-baru" role="status" hidden></p>
+  <button id="buka-paspor" aria-haspopup="dialog" aria-label={`${paspor.judul}, 0 dari ${total} stempel`}>
+    <svg viewBox="0 0 30 36" aria-hidden="true"><path d="M3 2h21a4 4 0 0 1 4 4v24a4 4 0 0 1-4 4H3z" fill="#27436b" stroke="#fff1d0" stroke-width="2" /><circle cx="15.5" cy="15" r="6.5" fill="none" stroke="#f2c14e" stroke-width="2" /><path d="M9 15h13M15.5 8.5v13M9 27h13" stroke="#f2c14e" stroke-width="2" /></svg>
+    <span>Paspor</span><b data-jumlah>0/{total}</b>
+  </button>
+</div>
+
+<dialog id="paspor" aria-labelledby="judul-paspor">
+  <form method="dialog"><button aria-label="Tutup">&times;</button></form>
+  <div class="gulung">
+    <div class="sampul">
+      <h2 id="judul-paspor">{paspor.judul}</h2>
+      <p>{paspor.ket}</p>
+      <p class="kemajuan"><b data-jumlah>0/{total}</b><span><i></i></span></p>
+    </div>
+    <div class="tamat" hidden><p>{paspor.penuh}</p><a class="btn" href={`mailto:${profil.email}`}>Kirim email</a></div>
+    {halaman.map(([judul, isi]) => (
+      <section>
+        <h3>{judul}</h3>
+        <ul class="cap-daftar">{isi.map((s, n) => (
+          <li><button class="cap" data-cap={s.kunci} data-nama={s.nama} data-coba={s.ke} data-gim={s.ke ? undefined : ''} style={`--w:${s.warna};--r:${[-7, 5, -3, 8, -5][n % 5]}deg`} aria-label={`${s.nama}, belum distempel`}><span>{s.nama}</span></button></li>
+        ))}</ul>
+      </section>
+    ))}
+    <p class="catatan-paspor">Stempel disimpan di peramban ini saja. <button data-kosongkan>Kosongkan paspor</button></p>
+  </div>
+</dialog>
+
+<style is:global>
+.saku{position:fixed;z-index:40;left:var(--px);bottom:36px;transition:opacity .25s,visibility .25s,transform .25s}
+/* Di layar pertama tempatnya dipakai pikap mini game */
+.saku.sembunyi{opacity:0;visibility:hidden;transform:translateY(20px)}
+#buka-paspor{display:flex;align-items:center;gap:9px;min-height:44px;padding:0 13px 0 9px;background:var(--cream);color:var(--ink);border:1px solid var(--ink);font-size:14px;font-weight:500;transition:background .15s}
+#buka-paspor:hover{background:var(--mustard)}
+#buka-paspor svg{width:25px;height:30px}
+#buka-paspor b{font:400 22px/1 var(--hand);padding-top:3px}
+.saku.dapat svg{animation:cap .5s cubic-bezier(.3,1.8,.5,1) 2}
+@keyframes cap{from{transform:scale(1.5) rotate(-18deg)}}
+.cap-baru{position:absolute;left:0;bottom:calc(100% + 10px);width:max-content;max-width:min(330px,calc(100vw - 2*var(--px)));background:var(--ink);color:#fff;padding:9px 14px;font-size:14px;animation:show .2s cubic-bezier(.16,1,.3,1)}
+.cap-baru::after{content:'';position:absolute;left:18px;top:100%;border:7px solid transparent;border-top-color:var(--ink);border-bottom:0}
+
+#paspor{background:var(--cream)}
+#paspor .gulung{padding-top:0}
+.sampul{margin-inline:-32px;padding:26px 32px 22px;background:var(--navy);color:#fff}
+.sampul h2{color:var(--mustard)}
+.kemajuan{display:flex;align-items:center;gap:14px}
+.kemajuan b{font:400 30px/1 var(--hand);padding-top:4px}
+.kemajuan span{flex:1;height:12px;border:2px solid var(--cream)}
+.kemajuan i{display:block;height:100%;background:var(--mustard);transform:scaleX(var(--maju,0));transform-origin:0 0;transition:transform .5s}
+#paspor .tamat{background:var(--mustard);margin:0 -32px;padding:18px 32px}
+#paspor .btn{background:var(--ink);color:#fff}#paspor .btn:hover{background:#fff;color:var(--ink)}
+#paspor h3{font:400 24px/1 var(--hand);text-transform:uppercase;margin:24px 0 12px}
+.cap-daftar{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:14px 8px;justify-items:center}
+#paspor .cap{position:relative;inset:auto;width:98px;height:98px;padding:4px;border-radius:50%;display:grid;place-content:center;background:none;color:#5c564c;border:2px dashed #8d8471;font:400 17px/1 var(--hand);text-transform:uppercase;text-align:center;transition:background .15s}
+#paspor .cap:hover{background:#fff}
+#paspor .cap.ada{color:var(--w);border:3px solid var(--w);box-shadow:inset 0 0 0 3px var(--cream),inset 0 0 0 5px var(--w);transform:rotate(var(--r))}
+#paspor .cap.baru{animation:tempel .45s .15s cubic-bezier(.3,1.5,.5,1) backwards}
+@keyframes tempel{from{opacity:0;transform:scale(1.9) rotate(var(--r))}}
+.catatan-paspor{margin-top:26px!important;font-size:13px}
+#paspor .catatan-paspor button{position:static;width:auto;height:auto;min-height:44px;background:none;color:var(--ink);font-size:13px;text-decoration:underline dotted 1px;text-underline-offset:5px}
+@media(max-width:600px){.sampul,#paspor .tamat{margin-inline:-18px;padding-inline:18px}.cap-daftar{grid-template-columns:repeat(3,1fr);gap:12px 6px}}
+@media(max-width:359px){#paspor .cap{width:82px;height:82px;font-size:13px;padding:2px 8px}#buka-paspor span{display:none}}
+@media(max-height:500px){.saku{bottom:28px}}
+@media(min-width:1800px){#buka-paspor,.cap-baru{font-size:16px}}
+</style>

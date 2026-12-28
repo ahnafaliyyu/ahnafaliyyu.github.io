@@ -1,5 +1,6 @@
 // Satu-satunya JavaScript di situs publik: gerak dan interaksi. Isi halaman sudah jadi HTML saat build.
 import './foto.js';
+import { capToko, capDemo, capGim, umumkan } from './paspor.js';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -130,6 +131,7 @@ const masuk = (c, i, asal) => {
   toko.style.cssText = `--w:${cetakan.dataset.warna};--x:${x}px;--y:${y}px`;
   // Dibuka sejak awal tetapi baru terlihat setelah pintu terbuka, supaya isinya sudah siap saat layar mendekat.
   toko.showModal();
+  capToko(`${c},${i}`);
   $('.ruang').scrollTop = 0;
   const demo = $('[data-demo]', toko);
   if (demo) (demo.dataset.demo === 'esp32' ? import('./demo/esp32.js') : import('./demo/demo.js')).then(m => m.pasang(demo)).catch(() => { demo.textContent = 'Demonya gagal dimuat. Periksa koneksi, lalu muat ulang halaman.'; });
@@ -146,6 +148,8 @@ const keluar = () => {
   jalanKarya.classList.remove('dekat');
   setTimeout(() => toko.close(), 400);
 };
+// Demo dianggap dicoba begitu alatnya disentuh, bukan saat tokonya dimasuki.
+for (const ev of ['click', 'input']) toko.addEventListener(ev, e => { const d = e.target.closest('[data-demo]'); if (d && e.target.closest('button,input,canvas')) capDemo(d.dataset.demo); });
 // Kota di belakang tidak ikut tergulir ketika isi toko sudah muat di layar.
 toko.addEventListener('wheel', e => { const r = $('.ruang'); if (r.scrollHeight <= r.clientHeight) e.preventDefault(); }, { passive: false });
 $('.keluar').addEventListener('click', keluar);
@@ -155,6 +159,7 @@ toko.addEventListener('close', () => {
   jalanKarya.classList.remove('dekat');
   $$('.buka').forEach(b => b.classList.remove('buka'));
   pulang?.focus({ preventScroll: true });
+  umumkan();
 });
 deret.forEach((d, c) => d.addEventListener('click', e => { const i = nomor(e, d); if (i >= 0) masuk(c, i, d.children[i]); }));
 $('.resep').addEventListener('click', e => { const b = e.target.closest('.masuk-toko'); if (b) masuk(...b.dataset.tokoKe.split(',').map(Number), b); });
@@ -182,9 +187,9 @@ kartu.addEventListener('pointerover', e => sorot(e.target.closest('.card')?.data
 kartu.addEventListener('pointerleave', () => sorot());
 
 /* ---------- Dermaga ---------- */
-const papan = $('.posters'), dialog = $$('dialog:not(#lihat,#toko,#gim)');
+const papan = $('.posters'), dialog = $$('dialog:not(#lihat,#toko,#gim,#paspor)');
 papan.addEventListener('click', e => dialog[nomor(e, papan)]?.showModal());
-dialog.forEach(d => d.addEventListener('click', e => {
+[...dialog, ...$$('#paspor')].forEach(d => d.addEventListener('click', e => {
   if (e.target !== d) return;
   const r = d.getBoundingClientRect();
   if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) d.close();
@@ -218,6 +223,8 @@ $$('[data-gim]').forEach(a => a.addEventListener('click', async e => {
     $('[data-terbaik]', gim).textContent = 'Gim gagal dimuat. Periksa koneksi, lalu muat ulang halaman.';
   }
 }));
+gim?.addEventListener('click', e => { if (e.target.closest('[data-mulai]')) capGim(); });
+gim?.addEventListener('close', umumkan);
 gim?.addEventListener('wheel', e => { if (!e.target.closest('section')) e.preventDefault(); }, { passive: false });
 
 const pesut = $('#pesut');

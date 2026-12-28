@@ -75,5 +75,11 @@
     "judul": "Antar kiriman",
     "ket": "Kemudikan ketinting menyusuri Mahakam, dan angkut paket untuk ruko-ruko di Jalan Karya. Bisakah kamu berlayar sampai malam?",
     "tombol": "Main sebentar"
+  },
+  "paspor": {
+    "tampil": true,
+    "judul": "Paspor kota",
+    "ket": "Kumpulkan stempel dari toko, demo, dan gim yang kamu kunjungi.",
+    "penuh": "Paspormu penuh. Terima kasih sudah berkeliling kota ini. Sekarang giliran saya yang mendengar ceritamu."
   }
 }

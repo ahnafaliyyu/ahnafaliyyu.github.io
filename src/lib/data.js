@@ -44,7 +44,8 @@ export const tampilan = satu('tampilan', {
   riwayat: bagian.extend({ ket: bebas }), dokumentasi: bagian.extend({ ket: bebas }),
   kontak: bagian.extend({ papan: teks, kapal: teks }),
   poster: z.object({ tentang: poster, publikasi: poster, sertifikat: poster }),
-  gim: z.object({ tampil: ya, menu: teks, judul: teks, ket: teks, tombol: teks })
+  gim: z.object({ tampil: ya, menu: teks, judul: teks, ket: teks, tombol: teks }),
+  paspor: z.object({ tampil: ya, judul: teks, ket: teks, penuh: teks })
 });
 
 /* ---------- Koleksi: tiap berkas adalah daftar entri, urutannya mengikuti admin ---------- */

@@ -413,6 +413,16 @@ singletons:
           - { name: judul, label: Judul }
           - { name: ket, label: Kalimat pembuka, widget: text }
           - { name: tombol, label: Tulisan di perahu, maxlength: 18 }
+      - name: paspor
+        label: Paspor kota
+        widget: object
+        collapsed: true
+        hint: Buku stempel di kiri bawah layar. Daftar stempelnya mengikuti ruko dan demo di menu Karya, ditambah mini game
+        fields:
+          - { name: tampil, label: Tampilkan paspor, widget: boolean, default: true, required: false }
+          - { name: judul, label: Judul }
+          - { name: ket, label: Keterangan, widget: text }
+          - { name: penuh, label: Ucapan saat semua stempel terkumpul, widget: text }
       - name: poster
         label: Poster
         widget: object
