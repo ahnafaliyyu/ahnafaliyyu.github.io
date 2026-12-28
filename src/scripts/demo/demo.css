@@ -32,9 +32,32 @@
 .kebun .lewat circle{fill:var(--tomato)}
 .kebun .temu circle{fill:#fff;stroke-width:5}
 
+.bursa{display:grid;grid-template-columns:1fr 1.25fr;gap:18px 30px;margin-top:4px}
+.timbang{display:block;padding-bottom:12px}
+.timbang span{display:flex;justify-content:space-between;gap:10px;font-size:14px}.timbang b{font-weight:500}
+.timbang input{display:block;width:100%;height:36px;margin:0;accent-color:var(--ink);cursor:pointer;touch-action:pan-y}
+.timbang output{display:block;text-align:center;font-size:13px}
+.bobot{display:flex;height:34px;border:1px solid var(--ink)}
+.bobot i{flex:1 1 0;overflow:hidden;display:grid;place-content:center;font:500 14px/1 var(--mono);transition:flex-grow .3s}
+.bobot i:nth-child(1){background:var(--mustard)}.bobot i:nth-child(2){background:#8cc3c8}.bobot i:nth-child(3){background:#f3a9b5}
+.cr{font-size:13px;margin-top:8px;min-height:3em}.cr.kacau{color:#a02c12;font-weight:500}
+.bursa~.pesan{min-height:0}
+.peringkat{list-style:none;margin:0;padding:0;position:relative;height:calc(5*var(--t));--t:64px}
+.peringkat li{position:absolute;inset:0 0 auto;height:calc(var(--t) - 6px);transform:translateY(calc(var(--p)*var(--t)));display:grid;grid-template-columns:34px 1fr 52px;gap:10px;align-items:center;background:#fff;border:1px solid var(--ink);padding:0 10px;transition:transform .45s cubic-bezier(.3,1.2,.5,1),background .3s}
+.peringkat .juara{background:var(--mustard)}
+.peringkat li>b{font:400 30px/1 var(--hand);text-align:center;padding-top:5px}
+.peringkat strong{display:block;font-weight:500;line-height:1.3}
+.peringkat small{display:block;font-size:12px;line-height:1.3}
+.peringkat span i{display:block;height:5px;margin-top:3px;background:var(--ink);transform-origin:0 0;transition:transform .45s}
+.peringkat em{font-style:normal;font-weight:500;text-align:right}
+/* Satu kolom: peringkat di atas, supaya perubahannya terlihat saat penggeser digerakkan */
+@media(max-width:1200px){.bursa{grid-template-columns:1fr}.peringkat{order:-1}}
+@media(max-width:900px) and (max-height:500px){.bursa{grid-template-columns:1fr 1fr}.peringkat{order:0}}
 @media(max-width:600px){
   .lintasan{gap:8px}
   .demo .lintasan button{grid-template-columns:1fr;gap:5px;padding:9px}
   .lintasan b{font-size:20px}.lintasan span{height:74px;gap:1px}
+  .peringkat{--t:62px}.peringkat li{grid-template-columns:26px 1fr 42px;gap:8px;padding:0 8px}
+  .peringkat strong{font-size:14px}.peringkat small{font-size:11px;letter-spacing:-.3px}
   .demo form.baris button{flex:1;padding-inline:8px}.baris input{width:100%}.baris label{flex:1 0 100%}
 }

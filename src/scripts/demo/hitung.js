@@ -78,3 +78,22 @@ export const seimbang = v => {
   const m = v.length >> 1;
   return { v: v[m], kiri: seimbang(v.slice(0, m)), kanan: seimbang(v.slice(m + 1)) };
 };
+
+/* ---------- AHP: matriks perbandingan berpasangan menjadi bobot (rata-rata geometrik) dan rasio konsistensi ---------- */
+const jumlah = a => a.reduce((x, y) => x + y, 0);
+const RI = [0, 0, 0, .58, .9, 1.12, 1.24, 1.32, 1.41]; // indeks acak Saaty
+export const ahp = m => {
+  const n = m.length, g = m.map(b => b.reduce((x, y) => x * y, 1) ** (1 / n)), bobot = g.map(x => x / jumlah(g));
+  const lambda = jumlah(m.map((b, i) => jumlah(b.map((x, j) => x * bobot[j])) / bobot[i])) / n;
+  return { bobot, cr: Math.max(0, (lambda - n) / (n - 1) / RI[n]) };
+};
+
+/* ---------- TOPSIS: nilai 0 sampai 1, makin dekat ke kondisi ideal makin tinggi. makin[j] = false bila makin kecil makin baik ---------- */
+export const topsis = (data, bobot, makin) => {
+  const panjang = bobot.map((_, j) => Math.hypot(...data.map(b => b[j])));
+  const v = data.map(b => b.map((x, j) => x / panjang[j] * bobot[j]));
+  const ujung = f => bobot.map((_, j) => Math[makin[j] === f ? 'max' : 'min'](...v.map(b => b[j])));
+  const jarak = (b, u) => Math.hypot(...b.map((x, j) => x - u[j]));
+  const baik = ujung(true), buruk = ujung(false);
+  return v.map(b => { const p = jarak(b, baik), q = jarak(b, buruk); return q / (p + q); });
+};

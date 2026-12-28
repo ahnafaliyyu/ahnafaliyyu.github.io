@@ -1,8 +1,9 @@
 // Demo yang bisa dicoba di dalam toko. Baru diunduh kota.js saat pengunjung masuk ke toko yang punya demo.
 import './demo.css';
-import { URUT, DATA, telusuri, tanam, cabut, berurutan, tinggi, seimbang } from './hitung.js';
+import { URUT, DATA, telusuri, tanam, cabut, berurutan, tinggi, seimbang, ahp, topsis } from './hitung.js';
 
 const calm = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const angka = (v, n = 2) => v.toLocaleString('id-ID', { minimumFractionDigits: n, maximumFractionDigits: n });
 // Memanggil f tiap bingkai sampai f mengembalikan false atau pengunjung keluar dari toko.
 const gerak = (el, f) => { const putar = t => { if (el.isConnected && el.closest('dialog').open && f(t) !== false) requestAnimationFrame(putar); }; requestAnimationFrame(putar); };
 const pilihan = (el, f) => el.addEventListener('click', e => { const b = e.target.closest('button'); if (b && el.getAttribute('aria-disabled') !== 'true') { [...el.children].forEach(x => x.setAttribute('aria-pressed', x === b)); f(b.textContent); } });
@@ -159,5 +160,41 @@ const pohon = el => {
   awal();
 };
 
-const DEMO = { urut, pohon };
+/* ---------- Bursa AHP-TOPSIS: bandingkan kriteria, lihat peringkatnya berubah ---------- */
+const bursa = el => {
+  const KRITERIA = [['Laba', 'Laba', '%', true, 0], ['Kas lancar', 'Kas', '×', true, 1], ['Utang rendah', 'Utang', '×', false, 1]];
+  const DATA_CONTOH = { 'Perusahaan A': [24, .9, 2.1], 'Perusahaan B': [15, 1.8, .9], 'Perusahaan C': [9, 2.6, .4], 'Perusahaan D': [19, 1.3, 1.5], 'Perusahaan E': [12, 1.1, 1.8] };
+  const PASANG = [[0, 1, -2], [0, 2, -1], [1, 2, 1]], nama = Object.keys(DATA_CONTOH), data = Object.values(DATA_CONTOH);
+  el.innerHTML = `<div class="bursa"><div class="kendali">
+      ${PASANG.map(([a, b, v]) => `<label class="timbang"><span><b>${KRITERIA[a][0]}</b><b>${KRITERIA[b][0]}</b></span><input type="range" min="-8" max="8" value="${v}"><output></output></label>`).join('')}
+      <div class="bobot" role="img">${KRITERIA.map(() => '<i></i>').join('')}</div><p class="cr"></p></div>
+    <ol class="peringkat">${nama.map((n, i) => `<li><b></b><span><strong>${n}</strong><small>${KRITERIA.map((k, j) => `${k[1]} ${angka(data[i][j], k[4])}${k[2]}`).join(' · ')}</small><i></i></span><em></em></li>`).join('')}</ol></div>
+    <p class="pesan" role="status"></p><button class="utama">Kembalikan ke awal</button>`;
+  const geser = [...el.querySelectorAll('input')], batang = el.querySelector('.bobot'), cr = el.querySelector('.cr'), baris = [...el.querySelectorAll('li')], pesan = el.querySelector('.pesan');
+  let teratas = -1;
+  const hitung = () => {
+    const m = [[1, 1, 1], [1, 1, 1], [1, 1, 1]];
+    PASANG.forEach(([a, b], k) => {
+      const v = +geser[k].value, kali = Math.abs(v) + 1, menang = KRITERIA[v < 0 ? a : b][0];
+      m[a][b] = v < 0 ? kali : 1 / kali; m[b][a] = 1 / m[a][b];
+      const teks = v ? `${menang} ${kali}× lebih penting` : 'Sama penting';
+      geser[k].nextElementSibling.textContent = teks;
+      geser[k].setAttribute('aria-valuetext', teks);
+    });
+    const h = ahp(m), nilai = topsis(data, h.bobot, KRITERIA.map(k => k[3])), urut = nilai.map((_, i) => i).sort((a, b) => nilai[b] - nilai[a]);
+    const persen = h.bobot.map(b => Math.round(b * 100));
+    [...batang.children].forEach((i, j) => { i.style.flexGrow = h.bobot[j]; i.textContent = persen[j] >= 14 ? `${persen[j]}%` : ''; });
+    batang.setAttribute('aria-label', `Bobot: ${KRITERIA.map((k, j) => `${k[0]} ${persen[j]}%`).join(', ')}`);
+    const taat = h.cr <= .1;
+    cr.classList.toggle('kacau', !taat);
+    cr.textContent = taat ? `Penilaianmu konsisten (CR ${angka(h.cr)}, batasnya 0,10).` : `Penilaianmu saling bertentangan (CR ${angka(h.cr)}, batasnya 0,10). Coba geser salah satunya.`;
+    urut.forEach((i, p) => { const l = baris[i]; l.style.setProperty('--p', p); l.classList.toggle('juara', !p); l.setAttribute('aria-posinset', p + 1); l.children[0].textContent = p + 1; l.children[1].lastElementChild.style.transform = `scaleX(${nilai[i]})`; l.children[2].textContent = angka(nilai[i]); });
+    if (teratas !== urut[0]) { pesan.textContent = `${nama[urut[0]]} ${teratas < 0 ? 'ada' : 'naik'} di peringkat satu. Geser kriterianya untuk mengubah urutan.`; teratas = urut[0]; }
+  };
+  geser.forEach(g => g.addEventListener('input', hitung));
+  el.lastElementChild.addEventListener('click', () => { PASANG.forEach((p, k) => { geser[k].value = p[2]; }); hitung(); });
+  hitung();
+};
+
+const DEMO = { urut, pohon, bursa };
 export const pasang = el => DEMO[el.dataset.demo](el);
